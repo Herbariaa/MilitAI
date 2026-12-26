@@ -1,0 +1,33 @@
+{
+  "queries": 26,
+  "results": {
+    "bm25": {
+      "recall@1": 0.9615,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9808,
+      "avg_latency_ms": 0.036
+    },
+    "vector": {
+      "recall@1": 0.9615,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9808,
+      "avg_latency_ms": 0.035
+    },
+    "hybrid": {
+      "recall@1": 0.9615,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9808,
+      "avg_latency_ms": 0.085
+    },
+    "hybrid+rerank": {
+      "recall@1": 0.9615,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.9808,
+      "avg_latency_ms": 1.184
+    }
+  }
+}
