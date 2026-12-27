@@ -1,0 +1,236 @@
+[
+  {
+    "query": "尽职调查现场阶段通常访谈哪些对象？",
+    "relevant": [
+      {
+        "doc_id": "01_dd_process",
+        "section": "现场访谈与业务核查"
+      }
+    ]
+  },
+  {
+    "query": "收到尽调材料后怎么做完整性与一致性预审？",
+    "relevant": [
+      {
+        "doc_id": "01_dd_process",
+        "section": "资料清单与预审"
+      }
+    ]
+  },
+  {
+    "query": "尽职调查未关闭的问题在投决会前如何处理？",
+    "relevant": [
+      {
+        "doc_id": "01_dd_process",
+        "section": "财务与法律核查"
+      }
+    ]
+  },
+  {
+    "query": "可比公司法怎么选取可比上市公司并给出估值？",
+    "relevant": [
+      {
+        "doc_id": "02_valuation",
+        "section": "可比公司法"
+      }
+    ]
+  },
+  {
+    "query": "未上市股权为什么要施加流动性折扣？",
+    "relevant": [
+      {
+        "doc_id": "02_valuation",
+        "section": "流动性折扣与期权定价"
+      }
+    ]
+  },
+  {
+    "query": "DCF 估值需要做哪些敏感性分析？",
+    "relevant": [
+      {
+        "doc_id": "02_valuation",
+        "section": "现金流折现法"
+      }
+    ]
+  },
+  {
+    "query": "最大回撤如何计算，恢复期指什么？",
+    "relevant": [
+      {
+        "doc_id": "03_risk_metrics",
+        "section": "最大回撤"
+      }
+    ]
+  },
+  {
+    "query": "CVaR 和 VaR 有什么区别？",
+    "relevant": [
+      {
+        "doc_id": "03_risk_metrics",
+        "section": "VaR 与 CVaR"
+      }
+    ]
+  },
+  {
+    "query": "索提诺比率的分母用的是什么？",
+    "relevant": [
+      {
+        "doc_id": "03_risk_metrics",
+        "section": "风险调整收益指标"
+      }
+    ]
+  },
+  {
+    "query": "赫芬达尔指数 HHI 如何衡量持仓集中度？",
+    "relevant": [
+      {
+        "doc_id": "03_risk_metrics",
+        "section": "相对指标与集中度"
+      }
+    ]
+  },
+  {
+    "query": "个人合格投资者需要满足哪些资产或收入条件？",
+    "relevant": [
+      {
+        "doc_id": "04_compliance",
+        "section": "合格投资者认定"
+      }
+    ]
+  },
+  {
+    "query": "私募基金募集冷静期和回访确认有什么要求？",
+    "relevant": [
+      {
+        "doc_id": "04_compliance",
+        "section": "募集流程与冷静期"
+      }
+    ]
+  },
+  {
+    "query": "关联交易应履行什么决策和披露程序？",
+    "relevant": [
+      {
+        "doc_id": "04_compliance",
+        "section": "关联交易与投资限制"
+      }
+    ]
+  },
+  {
+    "query": "投后风险预警指标分为哪几类？",
+    "relevant": [
+      {
+        "doc_id": "05_post_invest",
+        "section": "风险预警"
+      }
+    ]
+  },
+  {
+    "query": "私募股权项目主要有哪些退出路径？",
+    "relevant": [
+      {
+        "doc_id": "05_post_invest",
+        "section": "退出管理"
+      }
+    ]
+  },
+  {
+    "query": "投后经营监控通常收集哪些经营数据？",
+    "relevant": [
+      {
+        "doc_id": "05_post_invest",
+        "section": "经营监控"
+      }
+    ]
+  },
+  {
+    "query": "TAM、SAM、SOM 分别是什么意思？",
+    "relevant": [
+      {
+        "doc_id": "06_industry_research",
+        "section": "市场规模测算"
+      }
+    ]
+  },
+  {
+    "query": "波特五力模型包括哪五个方面？",
+    "relevant": [
+      {
+        "doc_id": "06_industry_research",
+        "section": "研究框架与边界"
+      }
+    ]
+  },
+  {
+    "query": "专家访谈和渠道调研如何保证结论可靠？",
+    "relevant": [
+      {
+        "doc_id": "06_industry_research",
+        "section": "数据来源与访谈"
+      }
+    ]
+  },
+  {
+    "query": "收入质量分析要检查哪些异常信号？",
+    "relevant": [
+      {
+        "doc_id": "07_financial_analysis",
+        "section": "收入质量"
+      }
+    ]
+  },
+  {
+    "query": "EBITDA 调整通常包括哪些项目？",
+    "relevant": [
+      {
+        "doc_id": "07_financial_analysis",
+        "section": "EBITDA 调整与异常信号"
+      }
+    ]
+  },
+  {
+    "query": "三张表勾稽要看哪些关系？",
+    "relevant": [
+      {
+        "doc_id": "07_financial_analysis",
+        "section": "三张表勾稽"
+      }
+    ]
+  },
+  {
+    "query": "业绩报酬里的高水位线和回拨机制是什么？",
+    "relevant": [
+      {
+        "doc_id": "08_fund_terms",
+        "section": "业绩报酬与门槛收益率"
+      }
+    ]
+  },
+  {
+    "query": "管理费的计提基数通常有哪些？",
+    "relevant": [
+      {
+        "doc_id": "08_fund_terms",
+        "section": "管理费"
+      }
+    ]
+  },
+  {
+    "query": "关键人条款触发后基金会受到什么限制？",
+    "relevant": [
+      {
+        "doc_id": "08_fund_terms",
+        "section": "关键人条款与投委会"
+      }
+    ]
+  },
+  {
+    "query": "自由现金流怎么计算，营运资本看哪些周转天数？",
+    "relevant": [
+      {
+        "doc_id": "07_financial_analysis",
+        "section": "现金流与营运资本"
+      }
+    ]
+  }
+]

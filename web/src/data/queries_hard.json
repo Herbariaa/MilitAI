@@ -1,0 +1,110 @@
+[
+  {
+    "query": "签完基金合同后投资者多久内可以反悔不买？",
+    "relevant": [
+      {
+        "doc_id": "04_compliance",
+        "section": "募集流程与冷静期"
+      }
+    ]
+  },
+  {
+    "query": "公司账上利润不少但经营现金一直流出说明什么？",
+    "relevant": [
+      {
+        "doc_id": "07_financial_analysis",
+        "section": "现金流与营运资本"
+      }
+    ]
+  },
+  {
+    "query": "净值从最高点跌下来最多亏了多少怎么衡量？",
+    "relevant": [
+      {
+        "doc_id": "03_risk_metrics",
+        "section": "最大回撤"
+      }
+    ]
+  },
+  {
+    "query": "投一个项目前，团队要访谈老板和哪些人？",
+    "relevant": [
+      {
+        "doc_id": "01_dd_process",
+        "section": "现场访谈与业务核查"
+      }
+    ]
+  },
+  {
+    "query": "算公司值多少钱时，把未来赚的现金折回现在叫什么方法？",
+    "relevant": [
+      {
+        "doc_id": "02_valuation",
+        "section": "现金流折现法"
+      }
+    ]
+  },
+  {
+    "query": "市场总盘子、能做的市场和能抢到的份额怎么区分？",
+    "relevant": [
+      {
+        "doc_id": "06_industry_research",
+        "section": "市场规模测算"
+      }
+    ]
+  },
+  {
+    "query": "管理人超额收益要怎么抽成，怎么防止同一笔钱重复提成？",
+    "relevant": [
+      {
+        "doc_id": "08_fund_terms",
+        "section": "业绩报酬与门槛收益率"
+      }
+    ]
+  },
+  {
+    "query": "投资以后怎么盯被投企业的经营情况？",
+    "relevant": [
+      {
+        "doc_id": "05_post_invest",
+        "section": "经营监控"
+      }
+    ]
+  },
+  {
+    "query": "极端行情下组合尾部平均亏多少用什么指标？",
+    "relevant": [
+      {
+        "doc_id": "03_risk_metrics",
+        "section": "VaR 与 CVaR"
+      }
+    ]
+  },
+  {
+    "query": "哪些人算有钱人，可以买私募？",
+    "relevant": [
+      {
+        "doc_id": "04_compliance",
+        "section": "合格投资者认定"
+      }
+    ]
+  },
+  {
+    "query": "把一次性费用加回利润算出来的利润指标该怎么调？",
+    "relevant": [
+      {
+        "doc_id": "07_financial_analysis",
+        "section": "EBITDA 调整与异常信号"
+      }
+    ]
+  },
+  {
+    "query": "项目最后怎么把钱收回来？",
+    "relevant": [
+      {
+        "doc_id": "05_post_invest",
+        "section": "退出管理"
+      }
+    ]
+  }
+]
