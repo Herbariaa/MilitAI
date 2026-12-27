@@ -97,16 +97,45 @@ export function runDueDiligenceDemo(approveSend: boolean): DemoRun {
     push({ kind: 'observation', tool: 'search_evidence', detail: `ok = true · ${id}`, tone: 'ok' });
   }
 
-  push({ kind: 'tool_call_requested', tool: 'get_financial_ratio', detail: 'args = { metric: "gross_margin" }', tone: 'info' });
-  push({ kind: 'tool_attempt', tool: 'get_financial_ratio', attempt: 1, detail: 'READ_ONLY · 可重试', tone: 'neutral' });
-  push({ kind: 'tool_result', tool: 'get_financial_ratio', attempt: 1, detail: '毛利率：2024 年 31.2% → 2025 年 29.1%', tone: 'ok' });
+  push({
+    kind: 'tool_call_requested',
+    tool: 'get_financial_ratio',
+    detail: 'args = { metric: "gross_margin" }',
+    tone: 'info',
+  });
+  push({
+    kind: 'tool_attempt',
+    tool: 'get_financial_ratio',
+    attempt: 1,
+    detail: 'READ_ONLY · 可重试',
+    tone: 'neutral',
+  });
+  push({
+    kind: 'tool_result',
+    tool: 'get_financial_ratio',
+    attempt: 1,
+    detail: '毛利率：2024 年 31.2% → 2025 年 29.1%',
+    tone: 'ok',
+  });
   push({ kind: 'observation', tool: 'get_financial_ratio', detail: 'ok = true · FIN-01', tone: 'ok' });
 
   push({ kind: 'tool_call_requested', tool: 'query_registry', detail: 'args = { company: "星河精密" }', tone: 'info' });
   push({ kind: 'tool_attempt', tool: 'query_registry', attempt: 1, detail: 'READ_ONLY · 可重试', tone: 'neutral' });
-  push({ kind: 'tool_error', tool: 'query_registry', attempt: 1, detail: 'TransientToolError: registry timeout (attempt 1)', tone: 'error' });
+  push({
+    kind: 'tool_error',
+    tool: 'query_registry',
+    attempt: 1,
+    detail: 'TransientToolError: registry timeout (attempt 1)',
+    tone: 'error',
+  });
   push({ kind: 'tool_attempt', tool: 'query_registry', attempt: 2, detail: '指数退避后重试', tone: 'neutral' });
-  push({ kind: 'tool_error', tool: 'query_registry', attempt: 2, detail: 'TransientToolError: registry timeout (attempt 2)', tone: 'error' });
+  push({
+    kind: 'tool_error',
+    tool: 'query_registry',
+    attempt: 2,
+    detail: 'TransientToolError: registry timeout (attempt 2)',
+    tone: 'error',
+  });
   push({ kind: 'tool_attempt', tool: 'query_registry', attempt: 3, detail: '最后一次重试', tone: 'neutral' });
   push({
     kind: 'tool_result',

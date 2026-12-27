@@ -1,6 +1,6 @@
 // Optional end-to-end smoke test against a locally served build:
-//   cd web && pnpm build && pnpm preview --host 127.0.0.1 --port 4173
-//   node scripts/e2e.mjs
+//   pnpm build && pnpm preview --host 127.0.0.1 --port 4173
+//   pnpm e2e
 import { chromium } from 'playwright-core';
 import { existsSync } from 'node:fs';
 
@@ -74,17 +74,25 @@ await page.goto(`${base}/#/tools/agent-guard`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(2200); // replay animation (30 events * 46 ms)
 const traceCard = page.locator('section.card').filter({ hasText: '审计轨迹 trace' });
 assert((await traceCard.locator('ol li').count()) === 30, 'agent-guard denied run shows 30 events');
-assert((await page.locator('body').innerText()).includes('未发送（approval_denied）'), 'denied run reports approval_denied');
+assert(
+  (await page.locator('body').innerText()).includes('未发送（approval_denied）'),
+  'denied run reports approval_denied'
+);
 await page.getByRole('button', { name: '审批：通过发送' }).click();
 await page.waitForTimeout(2300);
 assert((await traceCard.locator('ol li').count()) === 32, 'agent-guard approved run shows 32 events');
 const approvedBody = await page.locator('body').innerText();
-assert(approvedBody.includes('MSG-001') && approvedBody.includes('已通过审批并发送'), 'approved run sends memo (MSG-001)');
+assert(
+  approvedBody.includes('MSG-001') && approvedBody.includes('已通过审批并发送'),
+  'approved run sends memo (MSG-001)'
+);
 assert(approvedBody.includes('tool_calls（含重试）'), 'usage metrics present');
 
 // ---------------------------------------------------------------- word2md
 await page.goto(`${base}/#/tools/word2md`, { waitUntil: 'networkidle' });
-await page.locator('input[type=file]').setInputFiles(new URL('../public/samples/sample.docx', import.meta.url).pathname);
+await page
+  .locator('input[type=file]')
+  .setInputFiles(new URL('../public/samples/sample.docx', import.meta.url).pathname);
 await page.waitForTimeout(100);
 assert((await page.locator('body').innerText()).includes('sample.docx'), 'word2md accepts selected file');
 await page.getByRole('button', { name: '转换为 Markdown' }).click();

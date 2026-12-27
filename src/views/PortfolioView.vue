@@ -153,7 +153,11 @@ const chart = computed(() => {
               :key="key"
               type="button"
               class="w-full rounded-xl border px-4 py-3 text-left transition"
-              :class="presetKey === key ? 'border-indigo-300 bg-indigo-50/70 ring-2 ring-indigo-100' : 'border-slate-200 bg-white hover:border-indigo-200'"
+              :class="
+                presetKey === key
+                  ? 'border-indigo-300 bg-indigo-50/70 ring-2 ring-indigo-100'
+                  : 'border-slate-200 bg-white hover:border-indigo-200'
+              "
               @click="presetKey = key as 'demo8' | 'lowvol5'"
             >
               <div class="flex items-center justify-between gap-2">
@@ -169,8 +173,18 @@ const chart = computed(() => {
               <label class="label mb-0" for="risk-aversion">风险厌恶系数 λ</label>
               <span class="font-mono text-sm font-semibold text-indigo-700">{{ riskAversion.toFixed(2) }}</span>
             </div>
-            <input id="risk-aversion" v-model.number="riskAversion" type="range" min="0.1" max="10" step="0.1" class="mt-3 w-full accent-indigo-600" />
-            <div class="mt-1 flex justify-between text-[11px] text-slate-400"><span>0.1 · 更重风险</span><span>10 · 更重收益</span></div>
+            <input
+              id="risk-aversion"
+              v-model.number="riskAversion"
+              type="range"
+              min="0.1"
+              max="10"
+              step="0.1"
+              class="mt-3 w-full accent-indigo-600"
+            />
+            <div class="mt-1 flex justify-between text-[11px] text-slate-400">
+              <span>0.1 · 更重风险</span><span>10 · 更重收益</span>
+            </div>
           </div>
 
           <div class="mt-6">
@@ -178,12 +192,22 @@ const chart = computed(() => {
               <label class="label mb-0" for="upper-bound">单资产权重上限</label>
               <span class="font-mono text-sm font-semibold text-indigo-700">{{ Math.round(upper * 100) }}%</span>
             </div>
-            <input id="upper-bound" v-model.number="upper" type="range" min="0.25" max="1" step="0.05" class="mt-3 w-full accent-indigo-600" />
+            <input
+              id="upper-bound"
+              v-model.number="upper"
+              type="range"
+              min="0.25"
+              max="1"
+              step="0.05"
+              class="mt-3 w-full accent-indigo-600"
+            />
             <div class="mt-1 flex justify-between text-[11px] text-slate-400"><span>25%</span><span>100%</span></div>
           </div>
 
           <div class="mt-5 rounded-xl bg-slate-50 px-4 py-3 text-xs leading-5 text-slate-500">
-            约束：sum(w) = 1，0 ≤ wᵢ ≤ {{ Math.round(upper * 100) }}%；目标：min ½wᵀΣw − λμᵀw。数据为固定随机种子生成的合成收益，协方差经向对角线收缩并年化（δ = {{ preset.shrinkage_delta.toFixed(4) }}）。
+            约束：sum(w) = 1，0 ≤ wᵢ ≤ {{ Math.round(upper * 100) }}%；目标：min ½wᵀΣw −
+            λμᵀw。数据为固定随机种子生成的合成收益，协方差经向对角线收缩并年化（δ =
+            {{ preset.shrinkage_delta.toFixed(4) }}）。
           </div>
         </section>
 
@@ -191,15 +215,30 @@ const chart = computed(() => {
           <h3 class="text-sm font-semibold text-slate-900">Python / C++ 基准（仓库实测）</h3>
           <table class="mt-3 w-full text-left text-xs">
             <thead class="text-[11px] uppercase tracking-wide text-slate-400">
-              <tr class="border-b border-slate-100"><th class="py-2 font-medium">实现</th><th class="py-2 text-right font-medium">中位耗时</th></tr>
+              <tr class="border-b border-slate-100">
+                <th class="py-2 font-medium">实现</th>
+                <th class="py-2 text-right font-medium">中位耗时</th>
+              </tr>
             </thead>
             <tbody class="tabular text-slate-700">
-              <tr class="border-b border-slate-50"><td class="py-2">Python 参考实现</td><td class="py-2 text-right">1.310 ms</td></tr>
-              <tr class="border-b border-slate-50"><td class="py-2">C++17（ctypes）</td><td class="py-2 text-right">0.204 ms</td></tr>
-              <tr><td class="py-2 font-semibold text-slate-900">加速比</td><td class="py-2 text-right font-semibold text-indigo-700">6.41×</td></tr>
+              <tr class="border-b border-slate-50">
+                <td class="py-2">Python 参考实现</td>
+                <td class="py-2 text-right">1.310 ms</td>
+              </tr>
+              <tr class="border-b border-slate-50">
+                <td class="py-2">C++17（ctypes）</td>
+                <td class="py-2 text-right">0.204 ms</td>
+              </tr>
+              <tr>
+                <td class="py-2 font-semibold text-slate-900">加速比</td>
+                <td class="py-2 text-right font-semibold text-indigo-700">6.41×</td>
+              </tr>
             </tbody>
           </table>
-          <p class="mt-2 text-[11px] leading-5 text-slate-500">Apple M4 Pro，8 资产示例，300 次求解中位数；该比例只适用于此小规模问题。本页使用 TypeScript 移植版，结果与 Python 示例一致。</p>
+          <p class="mt-2 text-[11px] leading-5 text-slate-500">
+            Apple M4 Pro，8 资产示例，300 次求解中位数；该比例只适用于此小规模问题。本页使用 TypeScript 移植版，结果与
+            Python 示例一致。
+          </p>
         </section>
       </aside>
 
@@ -209,9 +248,13 @@ const chart = computed(() => {
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 class="text-base font-bold tracking-tight text-slate-950">最优组合</h2>
-              <p class="mt-1 text-xs text-slate-500">{{ preset.name }} · λ = {{ riskAversion.toFixed(2) }} · 上限 {{ Math.round(upper * 100) }}%</p>
+              <p class="mt-1 text-xs text-slate-500">
+                {{ preset.name }} · λ = {{ riskAversion.toFixed(2) }} · 上限 {{ Math.round(upper * 100) }}%
+              </p>
             </div>
-            <span class="chip" :class="result.converged ? 'chip-ok' : 'chip-warn'">{{ result.converged ? '已收敛' : '未收敛' }} · {{ result.iterations }} 次迭代</span>
+            <span class="chip" :class="result.converged ? 'chip-ok' : 'chip-warn'"
+              >{{ result.converged ? '已收敛' : '未收敛' }} · {{ result.iterations }} 次迭代</span
+            >
           </div>
 
           <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -225,7 +268,9 @@ const chart = computed(() => {
             </div>
             <div class="rounded-xl bg-slate-50 px-4 py-3">
               <p class="text-[11px] text-slate-500">Sharpe（无风险利率 0）</p>
-              <p class="tabular mt-1 text-xl font-bold text-slate-950">{{ result.sharpe === null ? '—' : result.sharpe.toFixed(3) }}</p>
+              <p class="tabular mt-1 text-xl font-bold text-slate-950">
+                {{ result.sharpe === null ? '—' : result.sharpe.toFixed(3) }}
+              </p>
             </div>
             <div class="rounded-xl bg-slate-50 px-4 py-3">
               <p class="text-[11px] text-slate-500">KKT 残差</p>
@@ -238,7 +283,12 @@ const chart = computed(() => {
           <div class="mt-3 space-y-3">
             <div v-for="row in assetRows" :key="row.name">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-medium text-slate-700">{{ row.name }} <span class="ml-1 font-normal text-slate-400">μ {{ fmtPct(row.mu, 1) }} · σ {{ fmtPct(row.vol, 1) }}</span></span>
+                <span class="font-medium text-slate-700"
+                  >{{ row.name }}
+                  <span class="ml-1 font-normal text-slate-400"
+                    >μ {{ fmtPct(row.mu, 1) }} · σ {{ fmtPct(row.vol, 1) }}</span
+                  ></span
+                >
                 <span class="tabular font-mono font-semibold text-slate-800">{{ fmtPct(row.weight, 1) }}</span>
               </div>
               <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
@@ -261,37 +311,112 @@ const chart = computed(() => {
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 class="text-base font-bold tracking-tight text-slate-950">有效前沿</h2>
-              <p class="mt-1 text-xs text-slate-500">风险厌恶系数在 0.001–100 之间取 9 个对数等距点；圆点为当前参数对应的组合。</p>
+              <p class="mt-1 text-xs text-slate-500">
+                风险厌恶系数在 0.001–100 之间取 9 个对数等距点；圆点为当前参数对应的组合。
+              </p>
             </div>
             <div class="flex items-center gap-3 text-[11px] text-slate-500">
-              <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-indigo-500"></span>前沿</span>
-              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full border-2 border-rose-500 bg-white"></span>当前</span>
+              <span class="inline-flex items-center gap-1.5"
+                ><span class="h-2 w-2 rounded-full bg-indigo-500"></span>前沿</span
+              >
+              <span class="inline-flex items-center gap-1.5"
+                ><span class="h-2.5 w-2.5 rounded-full border-2 border-rose-500 bg-white"></span>当前</span
+              >
             </div>
           </div>
 
           <div v-if="chart" class="mt-4">
-            <svg :viewBox="`0 0 ${chart.W} ${chart.H}`" class="h-auto w-full" role="img" aria-label="有效前沿：年化波动率与年化收益">
+            <svg
+              :viewBox="`0 0 ${chart.W} ${chart.H}`"
+              class="h-auto w-full"
+              role="img"
+              aria-label="有效前沿：年化波动率与年化收益"
+            >
               <!-- grid -->
               <g>
                 <template v-for="tick in chart.ticksY" :key="`y-${tick.label}`">
-                  <line :x1="chart.padL" :x2="chart.W - chart.padR" :y1="tick.y" :y2="tick.y" stroke="#eef1f7" stroke-width="1" />
-                  <text :x="chart.padL - 8" :y="tick.y + 3.5" text-anchor="end" font-size="10" fill="#94a3b8">{{ tick.label }}</text>
+                  <line
+                    :x1="chart.padL"
+                    :x2="chart.W - chart.padR"
+                    :y1="tick.y"
+                    :y2="tick.y"
+                    stroke="#eef1f7"
+                    stroke-width="1"
+                  />
+                  <text :x="chart.padL - 8" :y="tick.y + 3.5" text-anchor="end" font-size="10" fill="#94a3b8">
+                    {{ tick.label }}
+                  </text>
                 </template>
                 <template v-for="tick in chart.ticksX" :key="`x-${tick.label}`">
-                  <line :x1="tick.x" :x2="tick.x" :y1="chart.padT" :y2="chart.H - chart.padB" stroke="#eef1f7" stroke-width="1" />
-                  <text :x="tick.x" :y="chart.H - chart.padB + 16" text-anchor="middle" font-size="10" fill="#94a3b8">{{ tick.label }}</text>
+                  <line
+                    :x1="tick.x"
+                    :x2="tick.x"
+                    :y1="chart.padT"
+                    :y2="chart.H - chart.padB"
+                    stroke="#eef1f7"
+                    stroke-width="1"
+                  />
+                  <text :x="tick.x" :y="chart.H - chart.padB + 16" text-anchor="middle" font-size="10" fill="#94a3b8">
+                    {{ tick.label }}
+                  </text>
                 </template>
               </g>
               <!-- axes -->
-              <line :x1="chart.padL" :x2="chart.padL" :y1="chart.padT" :y2="chart.H - chart.padB" stroke="#cbd5e1" stroke-width="1" />
-              <line :x1="chart.padL" :x2="chart.W - chart.padR" :y1="chart.H - chart.padB" :y2="chart.H - chart.padB" stroke="#cbd5e1" stroke-width="1" />
+              <line
+                :x1="chart.padL"
+                :x2="chart.padL"
+                :y1="chart.padT"
+                :y2="chart.H - chart.padB"
+                stroke="#cbd5e1"
+                stroke-width="1"
+              />
+              <line
+                :x1="chart.padL"
+                :x2="chart.W - chart.padR"
+                :y1="chart.H - chart.padB"
+                :y2="chart.H - chart.padB"
+                stroke="#cbd5e1"
+                stroke-width="1"
+              />
               <!-- frontier -->
-              <polyline :points="chart.line" fill="none" stroke="#6366f1" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
-              <circle v-for="(dot, i) in chart.dots" :key="i" :cx="dot.cx" :cy="dot.cy" r="3.2" fill="#fff" stroke="#6366f1" stroke-width="2" />
+              <polyline
+                :points="chart.line"
+                fill="none"
+                stroke="#6366f1"
+                stroke-width="2.5"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              />
+              <circle
+                v-for="(dot, i) in chart.dots"
+                :key="i"
+                :cx="dot.cx"
+                :cy="dot.cy"
+                r="3.2"
+                fill="#fff"
+                stroke="#6366f1"
+                stroke-width="2"
+              />
               <!-- current -->
-              <circle :cx="chart.current.cx" :cy="chart.current.cy" r="6" fill="#fff" stroke="#f43f5e" stroke-width="3" />
+              <circle
+                :cx="chart.current.cx"
+                :cy="chart.current.cy"
+                r="6"
+                fill="#fff"
+                stroke="#f43f5e"
+                stroke-width="3"
+              />
               <text :x="chart.padL" :y="chart.H - 6" font-size="10" fill="#94a3b8">年化波动率 →</text>
-              <text :x="10" :y="chart.padT - 4" font-size="10" fill="#94a3b8" transform="rotate(-90 10 40)" text-anchor="end">年化收益 ↑</text>
+              <text
+                :x="10"
+                :y="chart.padT - 4"
+                font-size="10"
+                fill="#94a3b8"
+                transform="rotate(-90 10 40)"
+                text-anchor="end"
+              >
+                年化收益 ↑
+              </text>
             </svg>
           </div>
         </section>
@@ -299,13 +424,33 @@ const chart = computed(() => {
         <section class="card p-6">
           <h3 class="text-sm font-semibold text-slate-900">实现说明与限制</h3>
           <ul class="mt-3 space-y-2 text-xs leading-5 text-slate-600">
-            <li>· 求解器：精确的箱约束 + 单纯形欧氏投影（二分求平移量）+ FISTA 加速 + 自适应重启；步长取 Σ 最大特征值的倒数，用幂迭代估计。</li>
-            <li>· 收敛判断使用投影梯度映射的 KKT 残差；示例数据上 6 次迭代收敛，与 Python 参考实现和 C++ 动态库结果一致。</li>
-            <li>· 只支持预算约束与箱约束，没有行业或因子暴露约束；回测是简化模型，合成数据上的结果不能用于判断策略在真实市场中的表现。</li>
+            <li>
+              · 求解器：精确的箱约束 + 单纯形欧氏投影（二分求平移量）+ FISTA 加速 + 自适应重启；步长取 Σ
+              最大特征值的倒数，用幂迭代估计。
+            </li>
+            <li>
+              · 收敛判断使用投影梯度映射的 KKT 残差；示例数据上 6 次迭代收敛，与 Python 参考实现和 C++ 动态库结果一致。
+            </li>
+            <li>
+              ·
+              只支持预算约束与箱约束，没有行业或因子暴露约束；回测是简化模型，合成数据上的结果不能用于判断策略在真实市场中的表现。
+            </li>
           </ul>
           <div class="mt-4 flex flex-wrap gap-2">
-            <a href="https://github.com/Herbariaa/invest-opt-engine" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">仓库源码 ↗</a>
-            <a href="https://herbaria.blog/posts/401-invest-opt-engine-python-cpp/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">实现文章 ↗</a>
+            <a
+              href="https://github.com/Herbariaa/invest-opt-engine"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary btn-sm"
+              >仓库源码 ↗</a
+            >
+            <a
+              href="https://herbaria.blog/posts/401-invest-opt-engine-python-cpp/"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary btn-sm"
+              >实现文章 ↗</a
+            >
           </div>
         </section>
       </div>

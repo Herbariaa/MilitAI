@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import tailwindcss from '@tailwindcss/vite';
 
-// Cloudflare Pages builds from web/ and serves the dist/ output directory.
+// Cloudflare Pages builds from the repository root and serves the dist/ output directory.
 export default defineConfig({
   plugins: [vue(), tailwindcss()],
   base: '/',

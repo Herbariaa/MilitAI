@@ -26,13 +26,27 @@ const topK = ref(5);
 const examples = [
   { label: '最大回撤怎么算', query: '最大回撤如何计算？', mode: 'hybrid' as RetrievalMode, rerank: true },
   { label: 'TAM / SAM / SOM', query: 'TAM、SAM、SOM 分别是什么意思？', mode: 'hybrid' as RetrievalMode, rerank: true },
-  { label: '冷静期', query: '签完基金合同后投资者多久内可以反悔不买？', mode: 'hybrid' as RetrievalMode, rerank: false },
+  {
+    label: '冷静期',
+    query: '签完基金合同后投资者多久内可以反悔不买？',
+    mode: 'hybrid' as RetrievalMode,
+    rerank: false,
+  },
   { label: '索提诺比率', query: '索提诺比率的分母用的是什么？', mode: 'hybrid' as RetrievalMode, rerank: true },
-  { label: '利润与现金流背离', query: '公司账上利润不少但经营现金一直流出说明什么？', mode: 'hybrid' as RetrievalMode, rerank: true },
+  {
+    label: '利润与现金流背离',
+    query: '公司账上利润不少但经营现金一直流出说明什么？',
+    mode: 'hybrid' as RetrievalMode,
+    rerank: true,
+  },
 ];
 
 const result = computed(() =>
-  pipeline.answer(query.value, { topK: topK.value, mode: mode.value, rerank: mode.value === 'hybrid' ? rerank.value : false }),
+  pipeline.answer(query.value, {
+    topK: topK.value,
+    mode: mode.value,
+    rerank: mode.value === 'hybrid' ? rerank.value : false,
+  })
 );
 
 function pickExample(example: (typeof examples)[number]) {
@@ -94,7 +108,7 @@ function fmtScore(value: number | undefined) {
 const openChunkDoc = ref('');
 const docTitles = [...new Set(chunks.map((chunk) => chunk.doc_id))];
 const visibleChunks = computed(() =>
-  openChunkDoc.value ? chunks.filter((chunk) => chunk.doc_id === openChunkDoc.value) : chunks,
+  openChunkDoc.value ? chunks.filter((chunk) => chunk.doc_id === openChunkDoc.value) : chunks
 );
 </script>
 
@@ -162,8 +176,12 @@ const visibleChunks = computed(() =>
             </div>
           </div>
 
-          <div class="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-sm leading-6 text-slate-700">
-            <span class="mr-2 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-600">extractive</span>
+          <div
+            class="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-sm leading-6 text-slate-700"
+          >
+            <span class="mr-2 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-600"
+              >extractive</span
+            >
             {{ result.answer }}
           </div>
           <p class="mt-2 text-xs leading-5 text-slate-500">
@@ -182,10 +200,15 @@ const visibleChunks = computed(() =>
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
-                  <span class="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-indigo-600 px-1.5 text-xs font-semibold text-white">[{{ index + 1 }}]</span>
+                  <span
+                    class="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-indigo-600 px-1.5 text-xs font-semibold text-white"
+                    >[{{ index + 1 }}]</span
+                  >
                   <h3 class="truncate text-sm font-semibold text-slate-900">
                     {{ hit.chunk.title }}
-                    <span v-if="hit.chunk.heading_path" class="font-normal text-slate-500"> · {{ hit.chunk.heading_path }}</span>
+                    <span v-if="hit.chunk.heading_path" class="font-normal text-slate-500">
+                      · {{ hit.chunk.heading_path }}</span
+                    >
                   </h3>
                 </div>
                 <p class="mt-1.5 font-mono text-[11px] text-slate-400">{{ hit.chunk.chunk_id }}</p>
@@ -194,7 +217,9 @@ const visibleChunks = computed(() =>
                 <span v-if="hit.bm25 !== undefined" class="chip">bm25 {{ fmtScore(hit.bm25) }}</span>
                 <span v-if="hit.vector !== undefined" class="chip">vector {{ fmtScore(hit.vector) }}</span>
                 <span class="chip">rrf {{ hit.score.toFixed(4) }}</span>
-                <span v-if="hit.rerankScore !== undefined" class="chip chip-brand">rerank {{ hit.rerankScore.toFixed(4) }}</span>
+                <span v-if="hit.rerankScore !== undefined" class="chip chip-brand"
+                  >rerank {{ hit.rerankScore.toFixed(4) }}</span
+                >
               </div>
             </div>
             <p class="mt-3 text-sm leading-7 text-slate-600">{{ hit.chunk.text }}</p>
@@ -257,7 +282,9 @@ const visibleChunks = computed(() =>
           </div>
 
           <p class="mt-3 text-xs leading-5 text-slate-500">
-            上表由本页面即时计算，数值与 Python 仓库离线评测一致；耗时是本机浏览器内的单次查询均值，不代表服务器性能。改写集上重排使 hybrid 的 R@3 从 0.8333 提高到 0.9167（多命中 1 条），样本量小，仅作参考。
+            上表由本页面即时计算，数值与 Python
+            仓库离线评测一致；耗时是本机浏览器内的单次查询均值，不代表服务器性能。改写集上重排使 hybrid 的 R@3 从 0.8333
+            提高到 0.9167（多命中 1 条），样本量小，仅作参考。
           </p>
         </section>
 
@@ -272,9 +299,15 @@ const visibleChunks = computed(() =>
             <option v-for="docId in docTitles" :key="docId" :value="docId">{{ docId }}</option>
           </select>
           <div class="scroll-thin mt-3 max-h-72 space-y-2 overflow-auto pr-1">
-            <div v-for="chunk in visibleChunks" :key="chunk.chunk_id" class="rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-2">
+            <div
+              v-for="chunk in visibleChunks"
+              :key="chunk.chunk_id"
+              class="rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-2"
+            >
               <p class="font-mono text-[10px] text-slate-400">{{ chunk.chunk_id }}</p>
-              <p class="mt-0.5 text-xs font-medium text-slate-700">{{ chunk.title }}<span v-if="chunk.heading_path"> · {{ chunk.heading_path }}</span></p>
+              <p class="mt-0.5 text-xs font-medium text-slate-700">
+                {{ chunk.title }}<span v-if="chunk.heading_path"> · {{ chunk.heading_path }}</span>
+              </p>
               <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-slate-500">{{ chunk.text }}</p>
             </div>
           </div>
@@ -288,8 +321,20 @@ const visibleChunks = computed(() =>
             <li>· 向量通道只捕捉词面重叠，不是语义模型；替换为 BGE 等 embedding 后需在同一评测集上重跑。</li>
           </ul>
           <div class="mt-4 flex flex-wrap gap-2">
-            <a href="https://github.com/Herbariaa/docrag" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">仓库源码 ↗</a>
-            <a href="https://herbaria.blog/posts/400-docrag-rag-evaluation/" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">实现文章 ↗</a>
+            <a
+              href="https://github.com/Herbariaa/docrag"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary btn-sm"
+              >仓库源码 ↗</a
+            >
+            <a
+              href="https://herbaria.blog/posts/400-docrag-rag-evaluation/"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary btn-sm"
+              >实现文章 ↗</a
+            >
           </div>
         </section>
       </aside>
