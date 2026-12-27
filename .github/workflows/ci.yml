@@ -28,4 +28,4 @@ jobs:
       - name: Type-check and build
         run: pnpm build
       - name: Check build output
-        run: test -f ../index.html && test -d ../assets/app
+        run: test -f dist/index.html && test -d dist/assets/app && test -f dist/assets/brand/icon-64x64.png && test -f dist/samples/sample.docx
