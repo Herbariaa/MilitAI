@@ -1,5 +1,5 @@
 // Optional end-to-end smoke test against a locally served build:
-//   python -m http.server 4173 --bind 127.0.0.1   (from repository root)
+//   cd web && pnpm build && pnpm preview --host 127.0.0.1 --port 4173
 //   node scripts/e2e.mjs
 import { chromium } from 'playwright-core';
 import { existsSync } from 'node:fs';

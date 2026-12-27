@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vue-tsc --noEmit && node scripts/clean-output.mjs && vite build",
+    "build": "vue-tsc --noEmit && vite build",
     "preview": "vite preview",
     "verify": "tsx scripts/verify.ts"
   },

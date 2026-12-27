@@ -32,8 +32,8 @@ MilitAI 把几个独立项目整理成可以直接在浏览器里试用的工具
         └─ Agent 护栏页面 → src/lib/agentDemo.ts（与 examples/due_diligence_demo.py 对应的确定性回放）
 ```
 
-- 构建产物直接输出到仓库根目录：`index.html`、`assets/app/*`（带 hash 的 JS/CSS）、`assets/brand/`、`samples/sample.docx`。静态托管无需构建命令即可上线；源码在 `web/`。
-- 构建流程会把 `web/public/` 拷贝到根目录（品牌图标与示例 docx）。
+- 构建产物输出到 `web/dist/`（不提交到 Git）：`index.html`、`assets/app/*`（带 hash 的 JS/CSS）、`assets/brand/`、`samples/sample.docx`，由 Cloudflare Pages 在构建时从 `web/` 生成。
+- 构建流程会把 `web/public/` 拷贝到 `dist/`（品牌图标与示例 docx）。
 - 本阶段没有后端、数据库或用户系统；所有检索、优化、护栏逻辑都在浏览器内完成，不收集用户输入。Word2MD 的文件直接发送到 Word2MD 服务，不经过本站服务器。
 
 ## 本地开发
@@ -44,14 +44,15 @@ pnpm install
 pnpm dev          # http://127.0.0.1:5173
 
 pnpm verify       # 数值与逻辑核对：与 Python 仓库的结果逐项比对
-pnpm build        # 类型检查 + 构建，产物写入仓库根目录
+pnpm build        # 类型检查 + 构建，产物写入 web/dist
 ```
 
 可选的端到端冒烟测试（需要本地静态服务器与 Edge / Chromium）：
 
 ```bash
-# 在仓库根目录启动静态服务
-python3 -m http.server 4173 --bind 127.0.0.1
+cd web
+pnpm build
+pnpm preview --host 127.0.0.1 --port 4173   # 或 python3 -m http.server 4173 --bind 127.0.0.1 -d dist
 
 # 另开终端
 cd web
@@ -80,11 +81,6 @@ python scripts/generate_data.py
 
 ```text
 .
-├── index.html                 # 构建产物（仓库根目录即静态站点根）
-├── assets/
-│   ├── app/                   # 构建产物：带 hash 的 JS/CSS
-│   └── brand/                 # favicon 等
-├── samples/sample.docx        # Word2MD 示例文件
 ├── web/                       # 源码
 │   ├── src/
 │   │   ├── views/             # Home / Word2MD / docrag / Portfolio / AgentGuard / About
@@ -97,9 +93,23 @@ python scripts/generate_data.py
 │   │   ├── verify.ts          # 数值与逻辑核对
 │   │   └── e2e.mjs            # Playwright-core 端到端冒烟测试
 │   ├── public/                # 品牌图标、示例 docx
-│   └── vite.config.ts         # outDir 指向仓库根目录
+│   ├── dist/                  # 构建产物（gitignored）
+│   └── vite.config.ts         # outDir 指向 web/dist
 └── .github/workflows/ci.yml   # pnpm verify + pnpm build
 ```
+
+## 部署（Cloudflare Pages）
+
+站点是纯静态页面，直接由 Cloudflare Pages 托管，不需要 Cloudflare Worker。Pages 项目设置：
+
+- Production branch：`main`
+- Root directory：`web`
+- Build command：`pnpm verify && pnpm build`
+- Build output directory：`dist`
+- 环境变量：`NODE_VERSION=24`、`PNPM_VERSION=12.30.1`
+- 自定义域名：`www.militai.top`
+
+构建产物在 Pages 上生成，不再提交到 Git；仓库根目录只保留源码与配置。
 
 ## 技术栈
 

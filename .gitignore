@@ -1,5 +1,25 @@
-.DS_Store
-web/node_modules/
+# dependencies
+node_modules/
+
+# front-end build and cache
 web/dist/
 web/.vite/
+*.tsbuildinfo
+
+# local env
+.env
+.env.*
+!.env.example
+
+# Python scripts
+__pycache__/
+*.py[cod]
+.venv/
+
+# editor and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
 *.log
