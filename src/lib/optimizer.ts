@@ -79,7 +79,13 @@ function objective(w: number[], mu: number[], cov: number[][], riskAversion: num
   return 0.5 * dot(w, matVec(cov, w)) - riskAversion * dot(mu, w);
 }
 
-export function validateProblem(mu: number[], cov: number[][], lower: number[], upper: number[], riskAversion: number): string | null {
+export function validateProblem(
+  mu: number[],
+  cov: number[][],
+  lower: number[],
+  upper: number[],
+  riskAversion: number
+): string | null {
   const n = mu.length;
   if (!n) return 'mu 不能为空';
   if (cov.length !== n || cov.some((row) => row.length !== n)) return 'cov 必须是 n×n 矩阵';
@@ -119,13 +125,21 @@ export function solveMeanVariance(mu: number[], cov: number[][], options: SolveO
   for (let iteration = 1; iteration <= maxIter; iteration++) {
     iterations = iteration;
     let gradient = matVec(cov, y).map((g, i) => g - riskAversion * mu[i]);
-    let candidate = projectBoxSimplex(y.map((yi, i) => yi - step * gradient[i]), lower, upper);
+    let candidate = projectBoxSimplex(
+      y.map((yi, i) => yi - step * gradient[i]),
+      lower,
+      upper
+    );
     let candidateObjective = objective(candidate, mu, cov, riskAversion);
     if (candidateObjective > previousObjective + 1e-12) {
       y = [...w];
       momentum = 1;
       gradient = matVec(cov, y).map((g, i) => g - riskAversion * mu[i]);
-      candidate = projectBoxSimplex(y.map((yi, i) => yi - step * gradient[i]), lower, upper);
+      candidate = projectBoxSimplex(
+        y.map((yi, i) => yi - step * gradient[i]),
+        lower,
+        upper
+      );
       candidateObjective = objective(candidate, mu, cov, riskAversion);
     }
     let diff = 0;
@@ -152,7 +166,11 @@ export function solveMeanVariance(mu: number[], cov: number[][], options: SolveO
   }
 
   const gradient = matVec(cov, w).map((g, i) => g - riskAversion * mu[i]);
-  const projected = projectBoxSimplex(w.map((wi, i) => wi - step * gradient[i]), lower, upper);
+  const projected = projectBoxSimplex(
+    w.map((wi, i) => wi - step * gradient[i]),
+    lower,
+    upper
+  );
   let kkt = 0;
   for (let i = 0; i < n; i++) kkt = Math.max(kkt, Math.abs(w[i] - projected[i]) / step);
   const expectedReturn = dot(mu, w);
@@ -173,7 +191,7 @@ export function solveMeanVariance(mu: number[], cov: number[][], options: SolveO
 export function traceFrontier(
   mu: number[],
   cov: number[][],
-  options: SolveOptions & { nPoints?: number; minRiskAversion?: number; maxRiskAversion?: number } = {},
+  options: SolveOptions & { nPoints?: number; minRiskAversion?: number; maxRiskAversion?: number } = {}
 ): OptimizationResult[] {
   const nPoints = options.nPoints ?? 8;
   const min = options.minRiskAversion ?? 1e-3;

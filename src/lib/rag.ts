@@ -36,17 +36,70 @@ export type RetrievalMode = 'bm25' | 'vector' | 'hybrid';
 const CJK = '\\u3400-\\u4dbf\\u4e00-\\u9fff\\uf900-\\ufaff';
 const WORD_RE = new RegExp(`([${CJK}]+)|([a-z0-9]+(?:[._-][a-z0-9]+)*)`, 'g');
 const STOP_ZH = new Set([
-  '的', '了', '是', '在', '和', '与', '及', '对', '为', '中', '可', '以',
-  '或', '等', '将', '按', '其', '之', '有', '并', '被', '由', '于', '从',
-  '到', '把', '也', '都', '就', '而', '这', '那', '个', '们',
+  '的',
+  '了',
+  '是',
+  '在',
+  '和',
+  '与',
+  '及',
+  '对',
+  '为',
+  '中',
+  '可',
+  '以',
+  '或',
+  '等',
+  '将',
+  '按',
+  '其',
+  '之',
+  '有',
+  '并',
+  '被',
+  '由',
+  '于',
+  '从',
+  '到',
+  '把',
+  '也',
+  '都',
+  '就',
+  '而',
+  '这',
+  '那',
+  '个',
+  '们',
 ]);
 const STOP_EN = new Set([
-  'a', 'an', 'the', 'of', 'to', 'in', 'on', 'for', 'and', 'or', 'is',
-  'are', 'be', 'by', 'with', 'as', 'at', 'from', 'that', 'this', 'it',
+  'a',
+  'an',
+  'the',
+  'of',
+  'to',
+  'in',
+  'on',
+  'for',
+  'and',
+  'or',
+  'is',
+  'are',
+  'be',
+  'by',
+  'with',
+  'as',
+  'at',
+  'from',
+  'that',
+  'this',
+  'it',
 ]);
 
 export function normalizeText(text: string): string {
-  return (text || '').normalize('NFKC').toLowerCase().replace(/[ \t\r\f\v]+/g, ' ');
+  return (text || '')
+    .normalize('NFKC')
+    .toLowerCase()
+    .replace(/[ \t\r\f\v]+/g, ' ');
 }
 
 export function tokenize(text: string): string[] {
@@ -130,25 +183,22 @@ function windowText(text: string, maxChars: number, overlap: number): string[] {
   const windows: string[] = [];
   let current: string[] = [];
   let currentLen = 0;
-  let lastUnits: string[] = [];
 
   for (const unit of units) {
     if (unit.length > maxChars) {
       if (current.length) {
         windows.push(current.join('').trim());
-        lastUnits = [...current];
         current = [];
         currentLen = 0;
       }
       for (const piece of hardSplit(unit, maxChars, overlap)) {
         windows.push(piece);
-        lastUnits = [piece];
       }
       continue;
     }
     if (currentLen + unit.length > maxChars && current.length) {
       windows.push(current.join('').trim());
-      lastUnits = [...current];
+      const lastUnits = [...current];
       const tail: string[] = [];
       let tailLen = 0;
       for (let i = lastUnits.length - 1; i >= 0; i--) {
@@ -186,12 +236,7 @@ export function chunkDocument(doc: RagDocument, options: ChunkOptions = {}): Chu
       headingPath = section.headingPath.slice(1).join(' > ');
     }
     const previous = chunks[chunks.length - 1];
-    if (
-      body.length < minChars &&
-      previous &&
-      previous.doc_id === doc.doc_id &&
-      previous.heading_path === headingPath
-    ) {
+    if (body.length < minChars && previous && previous.doc_id === doc.doc_id && previous.heading_path === headingPath) {
       const merged = `${previous.text}\n${body}`.trim();
       if (merged.length <= maxChars) {
         chunks[chunks.length - 1] = { ...previous, text: merged };
@@ -408,7 +453,7 @@ export class HybridRetriever {
   constructor(chunks: Chunk[], embedder?: HashingEmbedder) {
     this.chunks = chunks;
     const indexed = chunks.map((c) =>
-      c.heading_path ? `${c.title} ${c.heading_path} ${c.text}` : `${c.title} ${c.text}`,
+      c.heading_path ? `${c.title} ${c.heading_path} ${c.text}` : `${c.title} ${c.text}`
     );
     this.bm25 = new BM25Index().fit(indexed.map(tokenize));
     this.embedder = (embedder ?? new HashingEmbedder()).fit(indexed);
@@ -546,7 +591,7 @@ export function evaluateRetrieval(
   pipeline: RagPipeline,
   samples: EvalQuery[],
   mode: RetrievalMode,
-  rerank: boolean,
+  rerank: boolean
 ): RetrievalEval {
   const key = `${mode}${rerank ? '+rerank' : ''}`;
   let r1 = 0;

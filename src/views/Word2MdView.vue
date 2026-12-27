@@ -153,7 +153,11 @@ function downloadMarkdown() {
 
           <div
             class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-10 text-center transition"
-            :class="dragging ? 'border-indigo-400 bg-indigo-50/70' : 'border-slate-200 bg-slate-50/60 hover:border-indigo-300 hover:bg-indigo-50/40'"
+            :class="
+              dragging
+                ? 'border-indigo-400 bg-indigo-50/70'
+                : 'border-slate-200 bg-slate-50/60 hover:border-indigo-300 hover:bg-indigo-50/40'
+            "
             role="button"
             tabindex="0"
             @click="openPicker"
@@ -163,7 +167,11 @@ function downloadMarkdown() {
             @dragleave.prevent="dragging = false"
             @drop.prevent="onDrop"
           >
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-xl font-bold text-indigo-600 shadow-sm ring-1 ring-slate-200">W</div>
+            <div
+              class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-xl font-bold text-indigo-600 shadow-sm ring-1 ring-slate-200"
+            >
+              W
+            </div>
             <p class="mt-4 text-sm font-semibold text-slate-800">
               {{ file ? file.name : '拖拽 .docx 到这里，或点击选择文件' }}
             </p>
@@ -172,7 +180,10 @@ function downloadMarkdown() {
             </p>
           </div>
 
-          <div v-if="error" class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-700">
+          <div
+            v-if="error"
+            class="mt-4 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-6 text-rose-700"
+          >
             {{ error }}
           </div>
 
@@ -180,8 +191,12 @@ function downloadMarkdown() {
             <button type="button" class="btn btn-primary" :disabled="!file || loading" @click="convert">
               {{ loading ? '正在转换…' : '转换为 Markdown' }}
             </button>
-            <span v-if="loading" class="text-xs text-slate-500">Render 免费实例可能正在冷启动，首次请求需要 30–60 秒，请稍候。</span>
-            <span v-else-if="elapsedMs !== null" class="text-xs text-emerald-600">转换完成，用时 {{ (elapsedMs / 1000).toFixed(2) }} 秒</span>
+            <span v-if="loading" class="text-xs text-slate-500"
+              >Render 免费实例可能正在冷启动，首次请求需要 30–60 秒，请稍候。</span
+            >
+            <span v-else-if="elapsedMs !== null" class="text-xs text-emerald-600"
+              >转换完成，用时 {{ (elapsedMs / 1000).toFixed(2) }} 秒</span
+            >
           </div>
         </section>
 
@@ -195,12 +210,16 @@ function downloadMarkdown() {
               </p>
             </div>
             <div class="flex items-center gap-2">
-              <button type="button" class="btn btn-secondary btn-sm" @click="copyMarkdown">{{ copied ? '已复制' : '复制 Markdown' }}</button>
+              <button type="button" class="btn btn-secondary btn-sm" @click="copyMarkdown">
+                {{ copied ? '已复制' : '复制 Markdown' }}
+              </button>
               <button type="button" class="btn btn-primary btn-sm" @click="downloadMarkdown">下载 .md</button>
             </div>
           </div>
           <div class="scroll-thin max-h-[520px] overflow-auto bg-slate-50/60 p-5">
-            <pre class="whitespace-pre-wrap break-words font-mono text-[13px] leading-7 text-slate-800">{{ markdown }}</pre>
+            <pre class="whitespace-pre-wrap break-words font-mono text-[13px] leading-7 text-slate-800">{{
+              markdown
+            }}</pre>
           </div>
         </section>
       </div>
@@ -216,8 +235,20 @@ function downloadMarkdown() {
             <li>· 文件直接发送到 Word2MD 服务，不经过本站服务器。</li>
           </ul>
           <div class="mt-4 flex flex-wrap gap-2">
-            <a href="https://word2md-online.onrender.com" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">打开原工具 ↗</a>
-            <a href="https://github.com/Herbariaa/word2md-online" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">查看源码 ↗</a>
+            <a
+              href="https://word2md-online.onrender.com"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary btn-sm"
+              >打开原工具 ↗</a
+            >
+            <a
+              href="https://github.com/Herbariaa/word2md-online"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-secondary btn-sm"
+              >查看源码 ↗</a
+            >
           </div>
         </div>
 
@@ -226,7 +257,9 @@ function downloadMarkdown() {
           <ol class="mt-3 space-y-2.5 text-sm leading-6 text-slate-600">
             <li><span class="font-semibold text-slate-800">1.</span> 点击「下载示例 .docx」，再把它上传回来。</li>
             <li><span class="font-semibold text-slate-800">2.</span> 检查输出里的标题、表格和段落是否保留。</li>
-            <li><span class="font-semibold text-slate-800">3.</span> 复制或下载 Markdown，用于文档检索、知识库或静态站点。</li>
+            <li>
+              <span class="font-semibold text-slate-800">3.</span> 复制或下载 Markdown，用于文档检索、知识库或静态站点。
+            </li>
           </ol>
         </div>
       </aside>

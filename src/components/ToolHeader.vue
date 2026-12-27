@@ -21,7 +21,9 @@ defineProps<{
       <div class="max-w-3xl">
         <h1 class="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
           {{ title }}
-          <span class="ml-2 align-middle font-mono text-sm font-medium tracking-normal text-slate-400">{{ subtitle }}</span>
+          <span class="ml-2 align-middle font-mono text-sm font-medium tracking-normal text-slate-400">{{
+            subtitle
+          }}</span>
         </h1>
         <p class="mt-3 text-[15px] leading-7 text-slate-600">{{ description }}</p>
       </div>

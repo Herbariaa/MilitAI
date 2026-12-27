@@ -2,8 +2,8 @@
 node_modules/
 
 # front-end build and cache
-web/dist/
-web/.vite/
+dist/
+.vite/
 *.tsbuildinfo
 
 # local env
@@ -23,3 +23,8 @@ Thumbs.db
 .vscode/
 *.swp
 *.log
+
+# test output
+coverage/
+playwright-report/
+test-results/

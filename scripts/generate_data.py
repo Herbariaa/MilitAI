@@ -1,8 +1,8 @@
 """Generate frontend demo data from the sibling open-source repositories.
 
-Run from web/:  python scripts/generate_data.py
+Run from the repository root:  python scripts/generate_data.py
 Requires numpy (for portfolio presets). Paths assume the layout used during development:
-  <workspace>/open-source/{docrag,invest-opt-engine} and this web/ directory.
+  <workspace>/open-source/{docrag,invest-opt-engine} and this repository directory.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 WEB = HERE.parent
 OUT = WEB / "src" / "data"
 OUT.mkdir(parents=True, exist_ok=True)
-WORKSPACE = WEB.parent.parent / "Training Course Project"
+WORKSPACE = WEB.parent / "Training Course Project"
 
 # ------------------------------------------------------------------ docrag
 docrag_dir = WORKSPACE / "open-source" / "docrag"
