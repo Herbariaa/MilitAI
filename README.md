@@ -8,12 +8,12 @@ MilitAI 把几个独立项目整理成可以直接在浏览器里试用的工具
 
 ## 在线工具
 
-| 工具 | 路由 | 源码 | 说明 |
-| --- | --- | --- | --- |
-| Word 转 Markdown | `#/tools/word2md` | [word2md-online](https://github.com/Herbariaa/word2md-online) | 上传 `.docx`（≤10 MB），保留标题、表格与段落结构，输出 Markdown；图片由原服务上传到图床并替换为链接 |
-| 文档检索问答 | `#/tools/docrag` | [docrag](https://github.com/Herbariaa/docrag) | 8 篇投研示例文档、40 个 chunk；BM25 与特征哈希向量的 RRF 融合检索，可开关词面重排，展示引用片段与两套评测集的实时结果 |
-| 投资组合优化 | `#/tools/portfolio` | [invest-opt-engine](https://github.com/Herbariaa/invest-opt-engine) | 带预算约束与单资产上限的均值-方差优化：箱约束投影 + FISTA，展示权重、有效前沿、KKT 残差与 Python / C++ 基准 |
-| Agent 护栏演练 | `#/tools/agent-guard` | [agent-guard](https://github.com/Herbariaa/agent-guard) | 回放尽调助手：只读检索、外部接口瞬时失败后重试、写操作审批；切换审批结果查看 trace、预算计数与 outbox 变化 |
+| 工具             | 路由                  | 源码                                                                | 说明                                                                                                                  |
+| ---------------- | --------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Word 转 Markdown | `#/tools/word2md`     | [word2md-online](https://github.com/Herbariaa/word2md-online)       | 上传 `.docx`（≤10 MB），保留标题、表格与段落结构，输出 Markdown；图片由原服务上传到图床并替换为链接                   |
+| 文档检索问答     | `#/tools/docrag`      | [docrag](https://github.com/Herbariaa/docrag)                       | 8 篇投研示例文档、40 个 chunk；BM25 与特征哈希向量的 RRF 融合检索，可开关词面重排，展示引用片段与两套评测集的实时结果 |
+| 投资组合优化     | `#/tools/portfolio`   | [invest-opt-engine](https://github.com/Herbariaa/invest-opt-engine) | 带预算约束与单资产上限的均值-方差优化：箱约束投影 + FISTA，展示权重、有效前沿、KKT 残差与 Python / C++ 基准           |
+| Agent 护栏演练   | `#/tools/agent-guard` | [agent-guard](https://github.com/Herbariaa/agent-guard)             | 回放尽调助手：只读检索、外部接口瞬时失败后重试、写操作审批；切换审批结果查看 trace、预算计数与 outbox 变化            |
 
 相关实现说明：
 
@@ -32,36 +32,37 @@ MilitAI 把几个独立项目整理成可以直接在浏览器里试用的工具
         └─ Agent 护栏页面 → src/lib/agentDemo.ts（与 examples/due_diligence_demo.py 对应的确定性回放）
 ```
 
-- 构建产物直接输出到仓库根目录：`index.html`、`assets/app/*`（带 hash 的 JS/CSS）、`assets/brand/`、`samples/sample.docx`。静态托管无需构建命令即可上线；源码在 `web/`。
-- 构建流程会把 `web/public/` 拷贝到根目录（品牌图标与示例 docx）。
+- 构建产物输出到根目录的 `dist/`（不提交到 Git）：`index.html`、`assets/app/*`（带 hash 的 JS/CSS）、`assets/brand/`、`samples/sample.docx`，由 Cloudflare Pages 在构建时生成。
+- 构建流程会把 `public/` 拷贝到 `dist/`（品牌图标与示例 docx）。
 - 本阶段没有后端、数据库或用户系统；所有检索、优化、护栏逻辑都在浏览器内完成，不收集用户输入。Word2MD 的文件直接发送到 Word2MD 服务，不经过本站服务器。
 
 ## 本地开发
 
 ```bash
-cd web
 pnpm install
 pnpm dev          # http://127.0.0.1:5173
 
 pnpm verify       # 数值与逻辑核对：与 Python 仓库的结果逐项比对
-pnpm build        # 类型检查 + 构建，产物写入仓库根目录
+pnpm typecheck    # vue-tsc 类型检查
+pnpm lint         # ESLint
+pnpm format       # Prettier 格式化
+pnpm build        # 类型检查 + 构建，产物写入 dist/
+pnpm check        # verify + typecheck + lint + format:check + build
 ```
 
 可选的端到端冒烟测试（需要本地静态服务器与 Edge / Chromium）：
 
 ```bash
-# 在仓库根目录启动静态服务
-python3 -m http.server 4173 --bind 127.0.0.1
+pnpm build
+pnpm preview --host 127.0.0.1 --port 4173   # 或 python3 -m http.server 4173 --bind 127.0.0.1 -d dist
 
 # 另开终端
-cd web
-node scripts/e2e.mjs        # 可用 BROWSER_PATH / BASE_URL 覆盖默认值
+pnpm e2e                      # 可用 BROWSER_PATH / BASE_URL 覆盖默认值
 ```
 
 重新生成演示数据（需要 numpy，并假设 docrag 与 invest-opt-engine 仓库位于同级工作区）：
 
 ```bash
-cd web
 python scripts/generate_data.py
 ```
 
@@ -80,26 +81,41 @@ python scripts/generate_data.py
 
 ```text
 .
-├── index.html                 # 构建产物（仓库根目录即静态站点根）
-├── assets/
-│   ├── app/                   # 构建产物：带 hash 的 JS/CSS
-│   └── brand/                 # favicon 等
-├── samples/sample.docx        # Word2MD 示例文件
-├── web/                       # 源码
-│   ├── src/
-│   │   ├── views/             # Home / Word2MD / docrag / Portfolio / AgentGuard / About
-│   │   ├── lib/               # rag.ts / optimizer.ts / agentDemo.ts
-│   │   ├── data/              # 语料、评测查询、组合优化预设（由脚本生成）
-│   │   ├── components/        # ToolHeader
-│   │   ├── App.vue · router.ts · style.css · main.ts
-│   ├── scripts/
-│   │   ├── generate_data.py   # 从 docrag / invest-opt-engine 生成前端数据
-│   │   ├── verify.ts          # 数值与逻辑核对
-│   │   └── e2e.mjs            # Playwright-core 端到端冒烟测试
-│   ├── public/                # 品牌图标、示例 docx
-│   └── vite.config.ts         # outDir 指向仓库根目录
-└── .github/workflows/ci.yml   # pnpm verify + pnpm build
+├── index.html                 # Vite 源码入口
+├── package.json               # 根目录依赖与脚本
+├── pnpm-lock.yaml
+├── eslint.config.mjs          # ESLint 9 flat config
+├── .prettierrc.json
+├── src/
+│   ├── views/                 # Home / Word2MD / docrag / Portfolio / AgentGuard / About
+│   ├── lib/                   # rag.ts / optimizer.ts / agentDemo.ts
+│   ├── data/                  # 语料、评测查询、组合优化预设（由脚本生成）
+│   ├── components/            # ToolHeader
+│   └── App.vue · main.ts · router.ts · style.css
+├── scripts/
+│   ├── generate_data.py       # 从 docrag / invest-opt-engine 生成前端数据
+│   ├── verify.ts              # 数值与逻辑核对
+│   └── e2e.mjs                # Playwright-core 端到端冒烟测试
+├── public/                    # 品牌图标、示例 docx
+├── dist/                      # 构建产物（gitignored）
+├── vite.config.ts             # outDir 指向 dist
+├── tsconfig.json
+├── CONTRIBUTING.md            # 分支、PR、提交规范
+└── .github/workflows/ci.yml   # pnpm verify / typecheck / lint / format:check / build
 ```
+
+## 部署（Cloudflare Pages）
+
+站点是纯静态页面，直接由 Cloudflare Pages 托管，不需要 Cloudflare Worker。Pages 项目设置：
+
+- Production branch：`main`
+- Root directory：留空（仓库根目录）
+- Build command：`pnpm verify && pnpm build`
+- Build output directory：`dist`
+- 环境变量：`NODE_VERSION=24`、`PNPM_VERSION=12.30.1`
+- 自定义域名：`www.militai.top`
+
+构建产物在 Pages 上生成，不再提交到 Git；仓库根目录只保留源码与配置。
 
 ## 技术栈
 
