@@ -26,6 +26,11 @@ const repos = [
     desc: 'Any2MD（原 Word2MD）：DOCX / PDF / 图片 / 音视频转 Markdown，支持在线与本地安装包。',
     href: 'https://github.com/Herbariaa/any2md',
   },
+  {
+    name: 'militai-gateway',
+    desc: 'Spring Boot 网关 v0.1.0：工具注册表、MySQL 调用记录、Redis / 内存限流；工具代理与鉴权在 roadmap。',
+    href: 'https://github.com/Herbariaa/militai-gateway',
+  },
 ];
 
 const roadmap = [
@@ -37,8 +42,8 @@ const roadmap = [
   {
     stage: '第二阶段',
     items: [
-      'Spring Boot 网关：用户、工具注册、限流与调用记录',
-      'MySQL 存元数据与调用日志，Redis 做缓存与限流',
+      'Spring Boot 网关 v0.1.0：工具注册、限流与调用记录（工具代理与鉴权进行中）',
+      'MySQL 存调用日志，Redis / 内存做限流（已接入 docker-compose）',
       'FastAPI 工具服务容器化，Docker Compose 本地编排',
     ],
     done: false,

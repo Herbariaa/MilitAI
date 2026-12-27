@@ -331,7 +331,7 @@ const posts = [
             </div>
             <div class="p-6">
               <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span> 规划架构（未实现）
+                <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span> 第二阶段架构（网关基础版已实现）
               </p>
               <div class="mt-4 space-y-2 font-mono text-[12px] leading-6 text-slate-500">
                 <p class="rounded-lg border border-dashed border-slate-200 px-3 py-2">
