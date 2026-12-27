@@ -14,7 +14,7 @@ function goTools() {
 }
 
 const toolLinks = [
-  { label: 'Word2MD · Word 转 Markdown', to: '/tools/word2md' },
+  { label: 'Any2MD · 任意文件转 Markdown', to: '/tools/word2md' },
   { label: '文档检索问答 · docrag', to: '/tools/docrag' },
   { label: '投资组合优化 · invest-opt-engine', to: '/tools/portfolio' },
   { label: 'Agent 护栏演练 · agent-guard', to: '/tools/agent-guard' },

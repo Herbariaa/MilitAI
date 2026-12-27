@@ -7,7 +7,7 @@ const routes: RouteRecordRaw[] = [
     path: '/tools/word2md',
     name: 'word2md',
     component: () => import('./views/Word2MdView.vue'),
-    meta: { title: 'Word2MD · Word 转 Markdown · MilitAI' },
+    meta: { title: 'Any2MD · 任意文件转 Markdown · MilitAI' },
   },
   {
     path: '/tools/docrag',

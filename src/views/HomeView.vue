@@ -19,13 +19,13 @@ interface ToolCard {
 const tools: ToolCard[] = [
   {
     no: '01',
-    name: 'Word 转 Markdown',
-    en: 'Word2MD',
-    desc: '上传 .docx，保留标题层级、表格和段落结构，输出可直接使用的 Markdown。图片由原服务上传到图床并替换为链接。',
-    tags: ['Python', 'FastAPI', 'docx → Markdown'],
+    name: '任意文件转 Markdown',
+    en: 'Any2MD',
+    desc: '上传 DOCX / PDF / 图片 / 音频 / 视频，输出可继续处理的 Markdown。支持 OCR 与语音转写，并提供本地安装包。',
+    tags: ['Python', 'FastAPI', 'OCR', 'faster-whisper'],
     path: '/tools/word2md',
-    repo: 'https://github.com/Herbariaa/word2md-online',
-    mark: 'W',
+    repo: 'https://github.com/Herbariaa/any2md',
+    mark: 'A',
     accent: 'from-sky-500 to-blue-600',
   },
   {
@@ -209,7 +209,7 @@ const posts = [
           <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">Tools</p>
           <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">四个工具，四种 AI 工程能力</h2>
           <p class="mt-4 text-[15px] leading-7 text-slate-600">
-            全部可以直接打开使用，不需要注册。检索、优化和护栏演示在浏览器内计算；Word2MD 调用现有的转换服务。
+            全部可以直接打开使用，不需要注册。检索、优化和护栏演示在浏览器内计算；Any2MD 调用现有的转换服务。
           </p>
         </div>
 
@@ -325,7 +325,7 @@ const posts = [
               <div class="mt-4 space-y-2 font-mono text-[12px] leading-6 text-slate-600">
                 <p class="rounded-lg bg-slate-50 px-3 py-2">浏览器（Vue 3 / Vite / TS）</p>
                 <p class="pl-2 text-slate-400">↓ 检索 · 优化 · 护栏（浏览器内计算）</p>
-                <p class="rounded-lg bg-slate-50 px-3 py-2">Word2MD 转换服务（FastAPI）</p>
+                <p class="rounded-lg bg-slate-50 px-3 py-2">Any2MD 转换服务（FastAPI）</p>
                 <p class="rounded-lg bg-slate-50 px-3 py-2">GitHub 仓库 · 博客文章</p>
               </div>
             </div>
@@ -339,7 +339,7 @@ const posts = [
                 </p>
                 <p class="pl-2 text-slate-400">↓</p>
                 <p class="rounded-lg border border-dashed border-slate-200 px-3 py-2">
-                  FastAPI 工具服务（word2md / docrag / opt / guard）
+                  FastAPI 工具服务（any2md / docrag / opt / guard）
                 </p>
                 <p class="pl-2 text-slate-400">↓</p>
                 <p class="rounded-lg border border-dashed border-slate-200 px-3 py-2">

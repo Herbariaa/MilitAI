@@ -22,9 +22,9 @@ const repos = [
     href: 'https://github.com/Herbariaa/agent-guard',
   },
   {
-    name: 'word2md-online',
-    desc: 'Word 转 Markdown 在线工具，保留标题、表格与图片位置。',
-    href: 'https://github.com/Herbariaa/word2md-online',
+    name: 'any2md',
+    desc: 'Any2MD（原 Word2MD）：DOCX / PDF / 图片 / 音视频转 Markdown，支持在线与本地安装包。',
+    href: 'https://github.com/Herbariaa/any2md',
   },
 ];
 
@@ -130,7 +130,7 @@ const roadmap = [
           <ul class="mt-3 space-y-2 text-xs leading-5 text-slate-600">
             <li>· 所有演示数据均为合成或虚构内容，不来自真实机构或客户。</li>
             <li>· 投资组合优化页面仅用于演示算法，不构成任何投资建议。</li>
-            <li>· 本站源码与各工具仓库均使用 MIT 协议；Word2MD 的转换由独立服务完成。</li>
+            <li>· 本站源码与各工具仓库均使用 MIT 协议；Any2MD 的转换由独立服务完成。</li>
             <li>· 当前为纯静态站点，检索、优化与护栏算法在浏览器内运行，不收集或保存用户输入。</li>
           </ul>
         </section>
