@@ -34,16 +34,16 @@
 
 ## 项目矩阵
 
-| #   | 项目                                                                    | 现场               | 状态         | 核心证据                                                                     |
-| --- | ----------------------------------------------------------------------- | ------------------ | ------------ | ---------------------------------------------------------------------------- |
-| 01  | [Any2MD](https://www.militai.top/projects/any2md)                       | 浏览器内转换       | `LIVE DEMO`  | DOCX / PDF 文本层 / 图片 OCR；文件不上传                                     |
-| 02  | [docrag](https://www.militai.top/projects/docrag)                       | 实时检索与评测     | `LIVE DEMO`  | 8 docs / 40 chunks；困难集 R@3 0.8333 → 0.9167；16 tests                     |
-| 03  | [invest-opt-engine](https://www.militai.top/projects/invest-opt-engine) | 实时优化与前沿图   | `LIVE DEMO`  | 23 tests；Python → C++ 6.41×（8 资产示例）；KKT 残差 < 1e-9                  |
-| 04  | [agent-guard](https://www.militai.top/projects/agent-guard)             | 审批与 trace 回放  | `LIVE DEMO`  | 27 tests；审批 fail-closed；30 / 32 条 trace 事件                            |
-| 05  | [ai-prod-bench](https://www.militai.top/projects/ai-prod-bench)         | Benchmark 控制台   | `BENCHMARK`  | CUDA 69.80×、RAG +0.070、TensorRT 1.0014×（合成实测）；vLLM 待跑             |
-| 06  | [militai-gateway](https://www.militai.top/projects/militai-gateway)     | Runbook 与构建状态 | `BUILDING`   | Spring Boot 3.3 / Java 17；v0.3.0；17 tests；代理与 API Key / JWT 鉴权已实现 |
-| 07  | [finetune-lab](https://www.militai.top/projects/finetune-lab)           | Runbook 与实验状态 | `EXPERIMENT` | QLoRA 4-bit NF4；5 tests；真实 GPU 结果待跑                                  |
-| 08  | [Herbaria's Blog](https://www.militai.top/projects/herbariaa-blog)      | 精选文章入口       | `LIVE SITE`  | 74 篇文章；项目复盘 400–408                                                  |
+| #   | 项目                                                                    | 现场               | 状态         | 核心证据                                                                                      |
+| --- | ----------------------------------------------------------------------- | ------------------ | ------------ | --------------------------------------------------------------------------------------------- |
+| 01  | [Any2MD](https://www.militai.top/projects/any2md)                       | 浏览器内转换       | `LIVE DEMO`  | DOCX / PDF 文本层 / 图片 OCR；文件不上传                                                      |
+| 02  | [docrag](https://www.militai.top/projects/docrag)                       | 实时检索与评测     | `LIVE DEMO`  | 8 docs / 40 chunks；困难集 R@3 0.8333 → 0.9167；16 tests                                      |
+| 03  | [invest-opt-engine](https://www.militai.top/projects/invest-opt-engine) | 实时优化与前沿图   | `LIVE DEMO`  | 23 tests；Python → C++ 6.41×（8 资产示例）；KKT 残差 < 1e-9                                   |
+| 04  | [agent-guard](https://www.militai.top/projects/agent-guard)             | 审批与 trace 回放  | `LIVE DEMO`  | 27 tests；审批 fail-closed；30 / 32 条 trace 事件                                             |
+| 05  | [ai-prod-bench](https://www.militai.top/projects/ai-prod-bench)         | Benchmark 控制台   | `BENCHMARK`  | CUDA 69.80×、RAG +0.070、TensorRT 1.0014×（合成实测）；vLLM 待跑                              |
+| 06  | [militai-gateway](https://www.militai.top/projects/militai-gateway)     | Runbook 与构建状态 | `BUILDING`   | Spring Boot 3.3 / Java 17；v0.4.0；20 tests；代理、鉴权与 Prometheus / Grafana 可观测性已实现 |
+| 07  | [finetune-lab](https://www.militai.top/projects/finetune-lab)           | Runbook 与实验状态 | `EXPERIMENT` | QLoRA 4-bit NF4；5 tests；真实 GPU 结果待跑                                                   |
+| 08  | [Herbaria's Blog](https://www.militai.top/projects/herbariaa-blog)      | 精选文章入口       | `LIVE SITE`  | 74 篇文章；项目复盘 400–408                                                                   |
 
 ### 口径边界
 
