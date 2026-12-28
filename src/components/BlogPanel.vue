@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { writingPieces } from '../data/posts';
+import { writingExcerpt, writingTitle } from '../data/localize';
 </script>
 
 <template>
@@ -22,9 +23,9 @@ import { writingPieces } from '../data/posts';
       <h3
         class="mt-4 text-lg font-semibold leading-7 tracking-[-0.01em] text-slate-100 transition group-hover:text-white"
       >
-        {{ piece.title }}
+        {{ writingTitle(piece) }}
       </h3>
-      <p class="mt-2 flex-1 text-sm leading-6 text-slate-400">{{ piece.excerpt }}</p>
+      <p class="mt-2 flex-1 text-sm leading-6 text-slate-400">{{ writingExcerpt(piece) }}</p>
       <span
         class="mt-5 inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.08em]"
         :style="{ color: piece.accent }"

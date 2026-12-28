@@ -2,6 +2,14 @@
 
 > 这是公开路线图，不是承诺清单。状态只在有可验证证据后改变。
 
+## Shipped — v0.4.0 “Bilingual / Brand”
+
+- [x] 由原 icon 重绘的 `Milit` 字标 SVG，替换 header / footer / favicon / OG
+- [x] 默认英文 + 中文切换；顶部 `EN / 中` 控件取代写作入口
+- [x] 项目文案、文章标题、About、项目子页、四个 Demo 的 UI 双语化
+- [x] 伙伴资料数据结构；邀请 @linox1953 提交个人介绍（issue #14，可用化名）
+- [x] 更新 README / AGENTS / CONTRIBUTING / CHANGELOG / E2E
+
 ## Shipped — v0.3.0 “Against the odds”
 
 - [x] 新品牌：`MilitAI | Militate against the odds`

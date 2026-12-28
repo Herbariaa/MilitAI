@@ -2,6 +2,27 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 的格式，版本号使用语义化版本。
 
+## [0.4.0] - 2026-12-28
+
+### Added
+
+- 由原 `icon-64x64.png` 重绘的 `Milit` 字标 SVG（青蓝→紫渐变；深灰 `lit` 在深色主题下改为浅色），用于 header / footer、favicon 与 OG 封面。
+- 默认英文、可切换中文的双语界面：顶部 `EN / 中` 按钮、`src/i18n/index.ts`、`localStorage` 记忆、`<html lang>` 与页面标题同步。
+- `projectsEn.ts` 项目英文文案 overlay、`localize.ts`、`posts.ts` 中英文字段、`partners.ts` 伙伴资料结构。
+- About 页伙伴资料区（仅有经本人确认的 profile 时渲染）；给 `@linox1953` 的伙伴介绍征集 issue #14。
+
+### Changed
+
+- 顶部导航移除 Writing / 写作入口，改为语言切换按钮；写作入口保留在首页 Field Notes 与页脚。
+- 四个在线 Demo、项目详情、项目索引、About 与页脚全部接入双语；tool 页面的中文语料 / 输入示例保持原文（中文 RAG 语料）、UI chrome 翻译。
+- 旧工具页的 ToolHeader 完全删除，统一由项目详情页承载标题。
+- agent-guard 回放支持中英文 trace / memo，切换语言时自动重播。
+
+### Fixed
+
+- Any2MD 转换中边框表头提升与单元格压平的问题（上一版修复的延续）。
+- 顶部 brand 标识由通用 `M` 方块替换为原品牌字标；favicon 链接与 OG 图同步更新。
+
 ## [0.3.0] - 2026-12-28
 
 ### Added

@@ -9,7 +9,7 @@
 
 > 把 AI 做成能被运行、评测与复现的系统。
 
-**MilitAI** 是一个长期主义的开源 AI 工程实验室。它把数学模型、算法工程与 LLM 应用做成可在线验证的作品：一个暗色项目矩阵、八个项目子页、四个浏览器内 Demo，以及一份把生产参考与公开合成基准分开写的性能记录。
+**MilitAI** 是一个长期主义的开源 AI 工程实验室。它把数学模型、算法工程与 LLM 应用做成可在线验证的作品：一个暗色项目矩阵、八个项目子页、四个浏览器内 Demo，以及一份把生产参考与公开合成基准分开写的性能记录。网站默认英文，右上角 `EN / 中` 可随时切换中文。
 
 在线地址：**[www.militai.top](https://www.militai.top/)**
 
@@ -27,6 +27,8 @@
 | GitHub   | [github.com/Herbariaa](https://github.com/Herbariaa)         | 源码、issues、benchmark 原始数据     |
 
 旧版 Hash 链接（如 `/#/tools/docrag`）仍会在浏览器中重定向到新路径；无需改收藏夹。
+
+> **Brand**：网页 header/footer 使用由原 `icon-64x64.png` 重绘的 `Milit` 字标 SVG（保留青蓝→紫渐变，并把深灰的 `lit` 调整为适合深色背景的浅色）。Favicon 是同一字标的深色圆角方块版本。
 
 ---
 
@@ -76,6 +78,7 @@
 - **Any2MD 不再依赖 Render。** 在线页面处理 DOCX、PDF 文本层与图片 OCR；音频 / 视频转写仍由独立 Python 项目与本地安装包提供。
 - **首次图片 OCR** 会在浏览器内加载 Tesseract.js 的中英文模型（需联网下载模型）；文件本身不上传。
 - **路由**使用 `createWebHistory()`；`public/_redirects` 为 Cloudflare Pages 提供 SPA fallback，`src/router.ts` 兼容旧 Hash 路径。
+- **双语**：默认 `en`，`src/i18n/index.ts` 提供 `locale` / `tr(en, zh)` / `toggleLocale()`；语言偏好写入 `localStorage`，切换时同步 `<html lang>` 与页面标题。
 
 ### Any2MD 在线边界
 
@@ -117,7 +120,7 @@ pnpm preview --host 127.0.0.1 --port 4173
 pnpm e2e
 ```
 
-它覆盖：新品牌标题、8 张卡片轮播与点击、旧 Hash 路由重定向、docrag 的检索与评测、invest-opt-engine 的预设与滑杆、agent-guard 的审批分支、Any2MD 的本地 DOCX 转换（并断言不请求 Render）、benchmark 标签切换、项目筛选与关于页。可用 `BASE_URL` / `BROWSER_PATH` 覆盖默认值。E2E 目前是本地可选检查，不在 CI 中运行。
+它覆盖：新品牌标题与原字标、默认英文、EN/中切换、顶部无 Writing 入口、8 张卡片轮播与点击、旧 Hash 路由重定向、docrag 的检索与评测、invest-opt-engine 的预设与滑杆、agent-guard 的审批分支、Any2MD 的本地 DOCX 转换（并断言不请求 Render）、benchmark 标签切换、项目筛选与关于页。可用 `BASE_URL` / `BROWSER_PATH` 覆盖默认值。E2E 目前是本地可选检查，不在 CI 中运行。
 
 ### `pnpm verify`
 
@@ -152,16 +155,21 @@ pnpm e2e
 ├── public/
 │   ├── _redirects             # Cloudflare Pages SPA fallback
 │   ├── samples/sample.docx    # Any2MD 示例文件
-│   └── assets/brand/          # 品牌图标与分享封面
+│   └── assets/brand/          # 原字标重绘 SVG、深色 favicon / OG 封面
 ├── src/
 │   ├── App.vue                # 全局 header / footer / mobile nav
 │   ├── router.ts              # history 路由 + 旧 hash 兼容
 │   ├── style.css              # 暗色主题、卡片、轮播、终端与 tool-shell 适配
+│   ├── i18n/index.ts          # 默认英文、中文切换、tr(en, zh) 与 localStorage
 │   ├── data/
 │   │   ├── projects.ts        # 8 个项目的事实、指标、资源与状态
-│   │   ├── posts.ts           # 6 篇精选文章
+│   │   ├── projectsEn.ts      # 项目英文文案 overlay
+│   │   ├── localize.ts        # 项目 / 文章本地化选择器
+│   │   ├── posts.ts           # 6 篇精选文章（中英）
+│   │   ├── partners.ts        # 经本人确认的伙伴资料
 │   │   └── *.json             # 生成的数据（不要手改）
 │   ├── components/
+│   │   ├── LanguageToggle.vue # EN / 中 切换按钮
 │   │   ├── ProjectCarousel.vue
 │   │   ├── ProjectCard.vue
 │   │   ├── ProjectCover.vue
@@ -204,7 +212,7 @@ pnpm e2e
 2. **可复现 > 只截图**：数据、脚本、口径与失败分析一起公开；生产与合成不混写。
 3. **长期维护 > 一次性发布**：内容有版本，接口有 contract，贡献有流程。
 
-视觉上使用暗色实验室、终端与网格语言，与 [GitHub 主页](https://github.com/Herbariaa) 的工程展示保持同一套气质。页面上的姓名、求职方向与经历只放在“关于我们”，首页保持项目实验室的公共叙事。
+视觉上使用暗色实验室、终端与网格语言，与 [GitHub 主页](https://github.com/Herbariaa) 的工程展示保持同一套气质。品牌字标来自原 icon，按深色场景重绘为 SVG；页面上的姓名、求职方向与经历只放在“关于我们”，首页保持项目实验室的公共叙事。语言默认英文，切换按钮在顶部导航中替代了旧的写作入口；写作入口保留在页脚与首页 Field Notes。
 
 ---
 

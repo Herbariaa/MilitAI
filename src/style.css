@@ -439,6 +439,96 @@ textarea {
     0 0 0 1px rgba(224, 242, 254, 0.22),
     0 0 28px -8px rgba(56, 189, 248, 0.8);
 }
+.brand-ai {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.1rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 0.4rem;
+  background: rgba(15, 23, 42, 0.5);
+  padding: 0.16rem 0.32rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  color: #cbd5e1;
+}
+
+/* ----------------------------------------------------------- language toggle */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2.3rem;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
+  background: rgba(10, 17, 34, 0.62);
+  padding: 0.22rem 0.28rem 0.22rem 0.42rem;
+  color: #94a3b8;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+.lang-toggle:hover {
+  border-color: rgba(103, 232, 249, 0.46);
+  background: rgba(15, 28, 52, 0.82);
+  box-shadow: 0 0 26px -12px rgba(56, 189, 248, 0.6);
+}
+.lang-globe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  color: #7dd3fc;
+}
+.lang-options {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  border-radius: 999px;
+  background: rgba(2, 6, 23, 0.58);
+  padding: 0.14rem;
+}
+.lang-opt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.65rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  padding: 0 0.36rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.lang-opt.is-on {
+  color: #03111d;
+  background: linear-gradient(120deg, #67e8f9, #818cf8 58%, #c084fc);
+  box-shadow: 0 0 18px -5px rgba(103, 232, 249, 0.65);
+}
+.lang-sep {
+  width: 1px;
+  height: 0.65rem;
+  background: rgba(100, 116, 139, 0.3);
+}
+@media (max-width: 640px) {
+  .lang-globe {
+    display: none;
+  }
+  .lang-toggle {
+    padding-left: 0.2rem;
+  }
+}
 .site-footer {
   border-top: 1px solid rgba(148, 163, 184, 0.12);
   background: rgba(4, 7, 15, 0.7);

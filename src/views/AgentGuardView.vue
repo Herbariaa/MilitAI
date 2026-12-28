@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { runDueDiligenceDemo, type DemoRun, type TraceTone } from '../lib/agentDemo';
+import { locale, tr } from '../i18n';
 
 const approveSend = ref(false);
 const run = ref<DemoRun>(runDueDiligenceDemo(false));
@@ -41,20 +42,63 @@ const toneClasses: Record<TraceTone, string> = {
 };
 
 const facts = [
-  { label: '客户集中度', value: '前五大客户收入占比 61%，第一大客户 28%', ref: 'EV-02' },
-  { label: '利润与现金流', value: '净利润 5100 万元，经营现金流净额 -3200 万元', ref: 'EV-03' },
-  { label: '合规处罚', value: '2024 年环保设施未验收，被罚 8 万元并整改', ref: 'EV-05' },
-  { label: '盈利能力', value: '毛利率由 31.2% 降至 29.1%（-2.1 个百分点）', ref: 'FIN-01' },
+  {
+    labelEn: 'Customer concentration',
+    labelZh: '客户集中度',
+    valueEn: 'Top five customers account for 61% of revenue; the largest is 28%.',
+    valueZh: '前五大客户收入占比 61%，第一大客户 28%',
+    ref: 'EV-02',
+  },
+  {
+    labelEn: 'Profit vs. cash flow',
+    labelZh: '利润与现金流',
+    valueEn: 'Net profit RMB 51M; operating cash flow RMB -32M.',
+    valueZh: '净利润 5100 万元，经营现金流净额 -3200 万元',
+    ref: 'EV-03',
+  },
+  {
+    labelEn: 'Compliance penalty',
+    labelZh: '合规处罚',
+    valueEn: 'RMB 80k fine in 2024 for an uninspected environmental facility; remediated.',
+    valueZh: '2024 年环保设施未验收，被罚 8 万元并整改',
+    ref: 'EV-05',
+  },
+  {
+    labelEn: 'Profitability',
+    labelZh: '盈利能力',
+    valueEn: 'Gross margin fell from 31.2% to 29.1% (-2.1 pp).',
+    valueZh: '毛利率由 31.2% 降至 29.1%（-2.1 个百分点）',
+    ref: 'FIN-01',
+  },
 ];
 
 const rules = [
-  { level: 'READ_ONLY = 0', retry: '可重试', example: '检索、读取指标、查询登记信息' },
-  { level: 'SIDE_EFFECT = 1', retry: '不自动重试', example: '发送邮件、写 CRM、提交工单' },
-  { level: 'IRREVERSIBLE = 2', retry: '不自动重试', example: '删除数据、付款、发布' },
+  {
+    level: 'READ_ONLY = 0',
+    retryEn: 'Retryable',
+    retryZh: '可重试',
+    exampleEn: 'Search, read metrics, query registry',
+    exampleZh: '检索、读取指标、查询登记信息',
+  },
+  {
+    level: 'SIDE_EFFECT = 1',
+    retryEn: 'No auto-retry',
+    retryZh: '不自动重试',
+    exampleEn: 'Send email, write CRM, submit ticket',
+    exampleZh: '发送邮件、写 CRM、提交工单',
+  },
+  {
+    level: 'IRREVERSIBLE = 2',
+    retryEn: 'No auto-retry',
+    retryZh: '不自动重试',
+    exampleEn: 'Delete data, pay, publish',
+    exampleZh: '删除数据、付款、发布',
+  },
 ];
 
 onMounted(() => play(false));
 onBeforeUnmount(stopTimer);
+watch(locale, () => play(approveSend.value));
 </script>
 
 <template>
@@ -63,12 +107,25 @@ onBeforeUnmount(stopTimer);
     <section class="card p-6 sm:p-7">
       <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div class="max-w-2xl">
-          <h2 class="text-base font-bold tracking-tight text-slate-950">场景：星河精密尽调资料核查（虚构公司）</h2>
+          <h2 class="text-base font-bold tracking-tight text-slate-950">
+            {{
+              tr(
+                'Scenario: Xinghe Precision due-diligence review (fictional company)',
+                '场景：星河精密尽调资料核查（虚构公司）'
+              )
+            }}
+          </h2>
           <p class="mt-2 text-sm leading-6 text-slate-600">
-            目标：核查客户集中度、现金流、处罚、毛利率和上市辅导状态，生成带证据编号的备忘录，并尝试调用
-            <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">send_memo</code> 外发。
+            {{
+              tr(
+                'Goal: verify customer concentration, cash flow, penalties, gross margin and IPO-coaching status; produce a memo with evidence IDs; then try to send it with',
+                '目标：核查客户集中度、现金流、处罚、毛利率和上市辅导状态，生成带证据编号的备忘录，并尝试调用'
+              )
+            }}
+            <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">send_memo</code>
+            {{ tr('.', ' 外发。') }}
             <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-700">query_registry</code>
-            前两次会超时。
+            {{ tr('times out on its first two attempts.', ' 前两次会超时。') }}
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -79,7 +136,7 @@ onBeforeUnmount(stopTimer);
               :class="!approveSend ? 'bg-white text-rose-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'"
               @click="play(false)"
             >
-              审批：拒绝发送
+              {{ tr('Approval: deny send', '审批：拒绝发送') }}
             </button>
             <button
               type="button"
@@ -87,16 +144,18 @@ onBeforeUnmount(stopTimer);
               :class="approveSend ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'"
               @click="play(true)"
             >
-              审批：通过发送
+              {{ tr('Approval: approve send', '审批：通过发送') }}
             </button>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" @click="play(approveSend)">重新运行</button>
+          <button type="button" class="btn btn-secondary btn-sm" @click="play(approveSend)">
+            {{ tr('Run again', '重新运行') }}
+          </button>
         </div>
       </div>
 
       <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div class="rounded-xl bg-slate-50 px-4 py-3">
-          <p class="text-[11px] text-slate-500">运行状态</p>
+          <p class="text-[11px] text-slate-500">{{ tr('Run status', '运行状态') }}</p>
           <p class="mt-1 text-sm font-bold text-emerald-700">{{ run.status }}</p>
         </div>
         <div class="rounded-xl bg-slate-50 px-4 py-3">
@@ -104,7 +163,7 @@ onBeforeUnmount(stopTimer);
           <p class="tabular mt-1 text-sm font-bold text-slate-900">{{ run.steps }}</p>
         </div>
         <div class="rounded-xl bg-slate-50 px-4 py-3">
-          <p class="text-[11px] text-slate-500">tool_calls（含重试）</p>
+          <p class="text-[11px] text-slate-500">tool_calls {{ tr('(incl. retries)', '（含重试）') }}</p>
           <p class="tabular mt-1 text-sm font-bold text-slate-900">{{ run.toolCalls }}</p>
         </div>
         <div class="rounded-xl bg-slate-50 px-4 py-3">
@@ -125,11 +184,18 @@ onBeforeUnmount(stopTimer);
       <section class="card overflow-hidden">
         <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-6 py-4">
           <div>
-            <h2 class="text-base font-bold tracking-tight text-slate-950">审计轨迹 trace</h2>
-            <p class="mt-0.5 text-xs text-slate-500">JSONL 事件流 · 每条包含 seq / run_id / kind / 脱敏参数</p>
+            <h2 class="text-base font-bold tracking-tight text-slate-950">{{ tr('Audit trace', '审计轨迹 trace') }}</h2>
+            <p class="mt-0.5 text-xs text-slate-500">
+              {{
+                tr(
+                  'JSONL event stream · every row has seq / run_id / kind / redacted args',
+                  'JSONL 事件流 · 每条包含 seq / run_id / kind / 脱敏参数'
+                )
+              }}
+            </p>
           </div>
           <span class="chip" :class="isPlaying ? 'chip-brand' : 'chip-ok'">{{
-            isPlaying ? '回放中…' : `${run.events.length} 条事件`
+            isPlaying ? tr('Replaying…', '回放中…') : `${run.events.length} ${tr('events', '条事件')}`
           }}</span>
         </div>
         <div class="scroll-thin max-h-[640px] overflow-auto p-4 sm:p-5">
@@ -174,9 +240,11 @@ onBeforeUnmount(stopTimer);
       <div class="space-y-5">
         <section class="card p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-base font-bold tracking-tight text-slate-950">生成的备忘录</h2>
+            <h2 class="text-base font-bold tracking-tight text-slate-950">
+              {{ tr('Generated memo', '生成的备忘录') }}
+            </h2>
             <span class="chip" :class="approveSend ? 'chip-ok' : 'chip-warn'">{{
-              approveSend ? '已发送' : '仅本地保留'
+              approveSend ? tr('Sent', '已发送') : tr('Local only', '仅本地保留')
             }}</span>
           </div>
           <pre
@@ -196,7 +264,7 @@ onBeforeUnmount(stopTimer);
             v-if="run.outboxMessage"
             class="mt-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs leading-5 text-slate-600"
           >
-            <p class="font-semibold text-slate-800">outbox 记录</p>
+            <p class="font-semibold text-slate-800">{{ tr('Outbox record', 'outbox 记录') }}</p>
             <p class="mt-1 font-mono text-[11px]">
               {{ run.outboxMessage.messageId }} → {{ run.outboxMessage.recipient }}
             </p>
@@ -205,7 +273,9 @@ onBeforeUnmount(stopTimer);
         </section>
 
         <section class="card p-6">
-          <h3 class="text-sm font-semibold text-slate-900">本地证据（合成）</h3>
+          <h3 class="text-sm font-semibold text-slate-900">
+            {{ tr('Local evidence (synthetic)', '本地证据（合成）') }}
+          </h3>
           <ul class="mt-3 space-y-2.5">
             <li
               v-for="fact in facts"
@@ -213,37 +283,49 @@ onBeforeUnmount(stopTimer);
               class="rounded-xl border border-slate-100 bg-slate-50/60 px-3.5 py-2.5"
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-slate-800">{{ fact.label }}</span>
+                <span class="text-xs font-semibold text-slate-800">{{ tr(fact.labelEn, fact.labelZh) }}</span>
                 <span class="font-mono text-[10px] text-slate-400">{{ fact.ref }}</span>
               </div>
-              <p class="mt-1 text-xs leading-5 text-slate-600">{{ fact.value }}</p>
+              <p class="mt-1 text-xs leading-5 text-slate-600">{{ tr(fact.valueEn, fact.valueZh) }}</p>
             </li>
           </ul>
         </section>
 
         <section class="card p-6">
-          <h3 class="text-sm font-semibold text-slate-900">风险等级与重试规则</h3>
+          <h3 class="text-sm font-semibold text-slate-900">
+            {{ tr('Risk tiers & retry rules', '风险等级与重试规则') }}
+          </h3>
           <table class="mt-3 w-full text-left text-xs">
             <thead class="text-[11px] uppercase tracking-wide text-slate-400">
               <tr class="border-b border-slate-100">
-                <th class="py-2 font-medium">等级</th>
-                <th class="py-2 font-medium">默认</th>
-                <th class="py-2 font-medium">示例</th>
+                <th class="py-2 font-medium">{{ tr('Tier', '等级') }}</th>
+                <th class="py-2 font-medium">{{ tr('Default', '默认') }}</th>
+                <th class="py-2 font-medium">{{ tr('Example', '示例') }}</th>
               </tr>
             </thead>
             <tbody class="text-slate-600">
               <tr v-for="rule in rules" :key="rule.level" class="border-b border-slate-50 last:border-0">
                 <td class="py-2 pr-2 font-mono text-[11px] text-slate-700">{{ rule.level }}</td>
-                <td class="py-2 pr-2 whitespace-nowrap">{{ rule.retry }}</td>
-                <td class="py-2">{{ rule.example }}</td>
+                <td class="py-2 pr-2 whitespace-nowrap">{{ tr(rule.retryEn, rule.retryZh) }}</td>
+                <td class="py-2">{{ tr(rule.exampleEn, rule.exampleZh) }}</td>
               </tr>
             </tbody>
           </table>
           <p class="mt-3 text-xs leading-5 text-slate-500">
-            审批器缺失、拒绝或抛异常时一律按拒绝处理；被拒绝的调用作为
-            <code class="rounded bg-slate-100 px-1 font-mono text-[11px]">ok=false</code> 的 Observation 回传，planner
-            可以调整后续动作。写操作默认不自动重试，每次尝试都计入
-            <code class="rounded bg-slate-100 px-1 font-mono text-[11px]">max_tool_calls</code>。
+            {{
+              tr(
+                'A missing, rejecting or throwing approver always means denial; the denied call returns as an Observation with',
+                '审批器缺失、拒绝或抛异常时一律按拒绝处理；被拒绝的调用作为'
+              )
+            }}
+            <code class="rounded bg-slate-100 px-1 font-mono text-[11px]">ok=false</code>
+            {{
+              tr(
+                'so the planner can adapt. Write tools are not auto-retried; every attempt counts toward',
+                ' 的 Observation 回传，planner 可以调整后续动作。写操作默认不自动重试，每次尝试都计入'
+              )
+            }}
+            <code class="rounded bg-slate-100 px-1 font-mono text-[11px]">max_tool_calls</code>{{ tr('.', '。') }}
           </p>
           <div class="mt-4 flex flex-wrap gap-2">
             <a
@@ -251,14 +333,14 @@ onBeforeUnmount(stopTimer);
               target="_blank"
               rel="noopener"
               class="btn btn-secondary btn-sm"
-              >仓库源码 ↗</a
+              >{{ tr('Repository source', '仓库源码') }} ↗</a
             >
             <a
               href="https://herbaria.blog/posts/402-agent-guard-tool-calling/"
               target="_blank"
               rel="noopener"
               class="btn btn-secondary btn-sm"
-              >实现文章 ↗</a
+              >{{ tr('Implementation notes', '实现文章') }} ↗</a
             >
           </div>
         </section>

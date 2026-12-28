@@ -9,10 +9,20 @@
   - `src/lib/convert.ts` — browser-native Any2MD: mammoth + Turndown for DOCX, pdf.js for PDF text layer, Tesseract.js for image OCR.
 - Any2MD no longer calls `word2md-online.onrender.com`. Audio/video remain in the local Any2MD installer; the site does not pretend they work online.
 - Routing is `createWebHistory()` in `src/router.ts`; public URLs are `/projects/:slug`. `public/_redirects` is required for Cloudflare Pages SPA fallback. Legacy hash URLs are redirected in `router.ts` at startup.
-- Project content lives in `src/data/projects.ts`; writing list lives in `src/data/posts.ts`. Generated corpus/eval JSON in `src/data/*.json` must not be hand-edited.
-- Demo wiring: `src/views/ProjectDetailView.vue` maps `project.demo` to async components. Adding a new demo requires updating that map, `Project` type, project data, e2e, and README.
+- Project content lives in `src/data/projects.ts` (Chinese source) with English overlay in `src/data/projectsEn.ts`; select localized data through `src/data/localize.ts`. Writing pieces live in `src/data/posts.ts` with `titleEn` / `excerptEn`; partner profiles live in `src/data/partners.ts` and must only contain approved entries. Generated corpus/eval JSON in `src/data/*.json` must not be hand-edited.
+- Demo wiring: `src/views/ProjectDetailView.vue` maps `project.demo` to async components. Adding a new demo requires updating that map, `Project` type, project data, English overlay, e2e, and README.
 - Demo corpus, companies, and portfolio data are synthetic/fictional; production metrics in About/README/bench notes are private company references and must stay clearly separated from public synthetic results.
 - `MY01-MilitAI.md` is a local Obsidian working note, not tracked; do not edit, format, or include it in commits. Use `.prettierignore` for local-only files.
+
+## Brand & i18n
+
+- Brand source is the original `public/assets/brand/icon-64x64.png` wordmark. The site uses `militai-wordmark.svg` (recreated from the original icon: cyan→blue→purple gradient on the `Milit` mark, light-gray `lit` for the dark theme), plus `favicon.svg`, `icon-64x64.png`, `apple-touch-icon.png` and `og-cover.png`. Do not replace the wordmark with a generic gradient square.
+- Site default locale is English; `src/i18n/index.ts` exposes `locale`, `setLocale`, `toggleLocale` and `tr(en, zh)`. Do not use browser-language detection for the initial default. The chosen locale persists in `localStorage` under `militai.locale`.
+- Every user-facing string needs English and Chinese; use `tr('English', '中文')`. Project copy uses `projectsEn.ts`; posts use `titleEn` / `excerptEn`.
+- The top navigation has no Writing entry. The `EN / 中` LanguageToggle sits there instead; writing links remain in Field Notes and the footer.
+- `App.vue` owns `document.title` (route name + localized title) and `<html lang>` is set by `setLocale`. Don't add competing title writers in router or page components.
+- Chinese RAG corpus, sample queries and Chinese demo data may stay Chinese (they are the data); UI chrome and explanatory copy must be translated.
+- Partner profiles: only publish what the person explicitly approves. A pseudonym is valid; never publish real names, photos or contact details without consent. Issue #14 is the current outreach for `@linox1953`.
 
 ## Commands (run from the repository root)
 
@@ -38,8 +48,8 @@ pnpm check        # verify + typecheck + lint + format:check + build
 
 ## Tests
 
-- `pnpm verify` is required; CI runs `pnpm verify`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm build`, and asserts `dist/index.html`, `dist/assets/app`, `dist/assets/brand/icon-64x64.png`, and `dist/samples/sample.docx` exist.
-- E2E is optional and not in CI: `pnpm build`, serve `dist` (`pnpm preview --host 127.0.0.1 --port 4173`, or `python3 -m http.server 4173 --bind 127.0.0.1 -d dist`), then `pnpm e2e`. Uses playwright-core; needs a local Edge/Chromium, override with `BROWSER_PATH` and `BASE_URL`. It asserts exact UI strings/numbers and carousel/project navigation, so UI copy changes require updating it.
+- `pnpm verify` is required; CI runs `pnpm verify`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm build`, and asserts `dist/index.html`, `dist/assets/app`, `dist/assets/brand/icon-64x64.png`, `dist/samples/sample.docx`, `dist/_redirects` and `dist/assets/brand/og-cover.png` exist.
+- E2E is optional and not in CI: `pnpm build`, serve `dist` (`pnpm preview --host 127.0.0.1 --port 4173`, or `python3 -m http.server 4173 --bind 127.0.0.1 -d dist`), then `pnpm e2e`. Uses playwright-core; needs a local Edge/Chromium, override with `BROWSER_PATH` and `BASE_URL`. It asserts exact UI strings/numbers, carousel/project navigation, favicon/wordmark, default English, EN/中 toggle, the absence of the top Writing entry, and all demo interactions.
 - Any2MD e2e uploads `public/samples/sample.docx` and asserts the result contains a Markdown table plus zero requests to `word2md-online.onrender.com`.
 - Browser-level console errors fail e2e. Tesseract.js emits some internal console errors during OCR; if you add an image OCR e2e case, filter only those known `Parameter not found` messages explicitly, do not ignore all console errors.
 
@@ -50,7 +60,7 @@ pnpm check        # verify + typecheck + lint + format:check + build
 ## Conventions
 
 - Path alias `@/*` -> `src/*` (vite + tsconfig).
-- UI copy and comments are in Chinese; brand line is English (`MilitAI | Militate against the odds`).
+- UI copy and comments are in Chinese; brand line is English (`MilitAI | Militate against the odds`). User-facing copy is bilingual via `tr`.
 - Home is the public lab narrative; personal job-intent / history only belongs on `/about`. Don't add phone, birth date or raw resume PDF to the public site.
 - Never merge production company metrics and synthetic benchmark numbers. Use labels like `PRODUCTION REFERENCE`, `PUBLIC SYNTHETIC BENCHMARK`, `BUILDING`, `EXPERIMENT`, `待跑`.
 - Git workflow: short-lived branches, rebase onto `origin/main`, squash-merge PRs, linear history; see `CONTRIBUTING.md`.

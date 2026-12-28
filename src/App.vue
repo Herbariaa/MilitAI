@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { computed, ref, watch, watchEffect } from 'vue';
 import { useRoute } from 'vue-router';
-import { projects } from './data/projects';
+import LanguageToggle from './components/LanguageToggle.vue';
+import { localizedProjectBySlug, localizedProjects } from './data/localize';
+import { tr } from './i18n';
 
 const route = useRoute();
 const menuOpen = ref(false);
 
-const featured = projects.slice(0, 4);
+const featured = computed(() => localizedProjects().slice(0, 4));
+const brandName = 'MilitAI | Militate against the odds';
 
 watch(
   () => route.fullPath,
@@ -14,6 +17,19 @@ watch(
     menuOpen.value = false;
   }
 );
+
+watchEffect(() => {
+  if (route.name === 'projects') {
+    document.title = `${tr('Projects', '项目矩阵')} · ${brandName}`;
+  } else if (route.name === 'about') {
+    document.title = `${tr('About', '关于我们')} · ${brandName}`;
+  } else if (route.name === 'project') {
+    const project = localizedProjectBySlug(String(route.params.slug));
+    document.title = `${project?.name ?? tr('Project', '项目')} · ${brandName}`;
+  } else {
+    document.title = brandName;
+  }
+});
 
 function toggleMenu() {
   menuOpen.value = !menuOpen.value;
@@ -32,35 +48,42 @@ function toggleMenu() {
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-cyan-300 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
-      >跳到主要内容</a
+      >{{ tr('Skip to main content', '跳到主要内容') }}</a
     >
 
     <header class="site-header">
       <div class="mx-auto flex h-[4.25rem] w-full max-w-7xl items-center justify-between gap-4 px-5">
-        <router-link to="/" class="group flex items-center gap-3 text-inherit no-underline" aria-label="MilitAI 首页">
-          <span class="brand-mark transition group-hover:rotate-[-4deg]">M</span>
-          <span class="leading-none">
-            <span class="block text-[1.06rem] font-bold tracking-[-0.02em] text-white">MilitAI</span>
-            <span class="mt-1 hidden font-mono text-[8px] tracking-[0.2em] text-slate-500 sm:block"
-              >MILITATE AGAINST THE ODDS</span
-            >
-          </span>
+        <router-link
+          to="/"
+          class="group flex items-center gap-2.5 text-inherit no-underline"
+          :aria-label="tr('MilitAI home', 'MilitAI 首页')"
+        >
+          <img
+            src="/assets/brand/militai-wordmark.svg"
+            alt="Milit"
+            class="h-[1.55rem] w-auto transition duration-300 group-hover:drop-shadow-[0_0_12px_rgba(34,211,238,0.55)] sm:h-[1.75rem]"
+          />
+          <span class="brand-ai" aria-hidden="true">AI</span>
         </router-link>
 
-        <nav class="hidden items-center gap-1 md:flex" aria-label="主导航">
-          <router-link to="/" class="nav-link" exact-active-class="router-link-exact-active">首页</router-link>
-          <router-link to="/projects" class="nav-link" :class="{ 'is-current': route.path.startsWith('/projects') }"
-            >项目</router-link
-          >
-          <router-link to="/about" class="nav-link" exact-active-class="router-link-exact-active">关于我们</router-link>
-          <a href="https://herbaria.blog" target="_blank" rel="noopener" class="nav-link">写作 ↗</a>
+        <nav class="hidden items-center gap-1 md:flex" :aria-label="tr('Main navigation', '主导航')">
+          <router-link to="/" class="nav-link" exact-active-class="router-link-exact-active">{{
+            tr('Home', '首页')
+          }}</router-link>
+          <router-link to="/projects" class="nav-link" :class="{ 'is-current': route.path.startsWith('/projects') }">{{
+            tr('Projects', '项目')
+          }}</router-link>
+          <router-link to="/about" class="nav-link" exact-active-class="router-link-exact-active">{{
+            tr('About us', '关于我们')
+          }}</router-link>
+          <LanguageToggle class="ml-1" />
           <span class="mx-2 h-4 w-px bg-slate-700/70" aria-hidden="true"></span>
           <a
             href="https://github.com/Herbariaa"
             target="_blank"
             rel="noopener"
             class="btn btn-secondary btn-sm"
-            aria-label="打开 GitHub 主页"
+            :aria-label="tr('Open GitHub profile', '打开 GitHub 主页')"
           >
             <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="currentColor" aria-hidden="true">
               <path
@@ -71,19 +94,22 @@ function toggleMenu() {
           </a>
         </nav>
 
-        <button
-          type="button"
-          class="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-700/60 bg-slate-900/50 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-300 md:hidden"
-          :aria-expanded="menuOpen"
-          aria-controls="mobile-nav"
-          @click="toggleMenu"
-        >
-          {{ menuOpen ? 'CLOSE' : 'MENU' }}
-          <span class="flex flex-col gap-1" aria-hidden="true">
-            <span class="block h-px w-4 bg-current"></span>
-            <span class="block h-px w-4 bg-current"></span>
-          </span>
-        </button>
+        <div class="flex items-center gap-2 md:hidden">
+          <LanguageToggle />
+          <button
+            type="button"
+            class="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-700/60 bg-slate-900/50 px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-300"
+            :aria-expanded="menuOpen"
+            aria-controls="mobile-nav"
+            @click="toggleMenu"
+          >
+            {{ menuOpen ? tr('CLOSE', '关闭') : tr('MENU', '菜单') }}
+            <span class="flex flex-col gap-1" aria-hidden="true">
+              <span class="block h-px w-4 bg-current"></span>
+              <span class="block h-px w-4 bg-current"></span>
+            </span>
+          </button>
+        </div>
       </div>
 
       <div
@@ -91,11 +117,10 @@ function toggleMenu() {
         id="mobile-nav"
         class="border-t border-slate-700/30 bg-[#050914]/95 px-5 py-4 backdrop-blur-xl md:hidden"
       >
-        <nav class="flex flex-col gap-1" aria-label="移动端导航">
-          <router-link to="/" class="nav-link">首页</router-link>
-          <router-link to="/projects" class="nav-link">项目</router-link>
-          <router-link to="/about" class="nav-link">关于我们</router-link>
-          <a href="https://herbaria.blog" target="_blank" rel="noopener" class="nav-link">写作 ↗</a>
+        <nav class="flex flex-col gap-1" :aria-label="tr('Mobile navigation', '移动端导航')">
+          <router-link to="/" class="nav-link">{{ tr('Home', '首页') }}</router-link>
+          <router-link to="/projects" class="nav-link">{{ tr('Projects', '项目') }}</router-link>
+          <router-link to="/about" class="nav-link">{{ tr('About us', '关于我们') }}</router-link>
           <a href="https://github.com/Herbariaa" target="_blank" rel="noopener" class="nav-link">GitHub ↗</a>
         </nav>
       </div>
@@ -112,17 +137,18 @@ function toggleMenu() {
     <footer class="site-footer relative z-10 mt-20">
       <div class="mx-auto grid w-full max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.25fr_0.75fr_0.75fr_0.75fr]">
         <div class="max-w-sm">
-          <router-link to="/" class="flex items-center gap-3 text-inherit no-underline">
-            <span class="brand-mark">M</span>
-            <span>
-              <span class="block text-lg font-bold tracking-[-0.02em] text-white">MilitAI</span>
-              <span class="mt-1 block font-mono text-[9px] tracking-[0.2em] text-slate-500"
-                >MILITATE AGAINST THE ODDS</span
-              >
-            </span>
+          <router-link to="/" class="flex items-center gap-2.5 text-inherit no-underline">
+            <img src="/assets/brand/militai-wordmark.svg" alt="Milit" class="h-7 w-auto" />
+            <span class="brand-ai" aria-hidden="true">AI</span>
           </router-link>
+          <p class="mt-3 font-mono text-[9px] tracking-[0.2em] text-slate-500">MILITATE AGAINST THE ODDS</p>
           <p class="mt-5 text-sm leading-7 text-slate-500">
-            一个长期主义的开源 AI 工程实验室。把数学模型、算法工程与 LLM 应用做成可运行、可评测、可复现的作品。
+            {{
+              tr(
+                'A long-horizon open-source AI engineering lab. We turn mathematical models, algorithm engineering and LLM applications into systems that can be run, measured and reproduced.',
+                '一个长期主义的开源 AI 工程实验室。把数学模型、算法工程与 LLM 应用做成可运行、可评测、可复现的作品。'
+              )
+            }}
           </p>
           <a
             href="mailto:dclls@foxmail.com"
@@ -132,27 +158,37 @@ function toggleMenu() {
         </div>
 
         <div>
-          <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500">EXPLORE</p>
+          <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500">{{ tr('EXPLORE', '探索') }}</p>
           <ul class="mt-4 space-y-2.5 text-sm">
-            <li><router-link to="/" class="text-slate-400 transition hover:text-white">首页</router-link></li>
             <li>
-              <router-link to="/projects" class="text-slate-400 transition hover:text-white">全部项目</router-link>
+              <router-link to="/" class="text-slate-400 transition hover:text-white">{{
+                tr('Home', '首页')
+              }}</router-link>
             </li>
-            <li><router-link to="/about" class="text-slate-400 transition hover:text-white">关于我们</router-link></li>
+            <li>
+              <router-link to="/projects" class="text-slate-400 transition hover:text-white">{{
+                tr('All projects', '全部项目')
+              }}</router-link>
+            </li>
+            <li>
+              <router-link to="/about" class="text-slate-400 transition hover:text-white">{{
+                tr('About us', '关于我们')
+              }}</router-link>
+            </li>
             <li>
               <a
                 href="https://herbaria.blog"
                 target="_blank"
                 rel="noopener"
                 class="text-slate-400 transition hover:text-white"
-                >技术写作 ↗</a
+                >{{ tr('Technical writing', '技术写作') }} ↗</a
               >
             </li>
           </ul>
         </div>
 
         <div>
-          <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500">FEATURED</p>
+          <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500">{{ tr('FEATURED', '精选') }}</p>
           <ul class="mt-4 space-y-2.5 text-sm">
             <li v-for="project in featured" :key="project.slug">
               <router-link :to="`/projects/${project.slug}`" class="text-slate-400 transition hover:text-white">{{
@@ -163,7 +199,7 @@ function toggleMenu() {
         </div>
 
         <div>
-          <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500">OPEN SOURCE</p>
+          <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500">{{ tr('OPEN SOURCE', '开源') }}</p>
           <ul class="mt-4 space-y-2.5 text-sm">
             <li>
               <a
@@ -171,7 +207,7 @@ function toggleMenu() {
                 target="_blank"
                 rel="noopener"
                 class="text-slate-400 transition hover:text-white"
-                >GitHub 主页 ↗</a
+                >{{ tr('GitHub profile', 'GitHub 主页') }} ↗</a
               >
             </li>
             <li>
@@ -180,7 +216,7 @@ function toggleMenu() {
                 target="_blank"
                 rel="noopener"
                 class="text-slate-400 transition hover:text-white"
-                >本站源码 ↗</a
+                >{{ tr('Site source', '本站源码') }} ↗</a
               >
             </li>
             <li>
@@ -189,7 +225,7 @@ function toggleMenu() {
                 target="_blank"
                 rel="noopener"
                 class="text-slate-400 transition hover:text-white"
-                >参与贡献 ↗</a
+                >{{ tr('Contribute', '参与贡献') }} ↗</a
               >
             </li>
             <li>
@@ -208,8 +244,8 @@ function toggleMenu() {
         <div
           class="mx-auto flex w-full max-w-7xl flex-col gap-2 px-5 py-5 font-mono text-[10px] tracking-[0.06em] text-slate-600 sm:flex-row sm:items-center sm:justify-between"
         >
-          <span>© 2026 MilitAI · v0.3 “Against the odds”</span>
-          <span>Built in the open. Demos use synthetic data.</span>
+          <span>© 2026 MilitAI · v0.4 “Against the odds”</span>
+          <span>{{ tr('Built in the open. Demos use synthetic data.', '公开构建。演示数据均为合成内容。') }}</span>
         </div>
       </div>
     </footer>

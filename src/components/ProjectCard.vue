@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ProjectCover from './ProjectCover.vue';
 import type { Project } from '../data/projects';
+import { tr } from '../i18n';
 
 defineProps<{
   project: Project;
@@ -11,7 +12,7 @@ defineProps<{
   <router-link
     :to="`/projects/${project.slug}`"
     class="group flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-slate-700/40 bg-[#091020]/90 text-inherit no-underline shadow-[0_30px_80px_-46px_rgba(0,0,0,0.95)] transition duration-300 hover:-translate-y-1 hover:border-cyan-300/35 hover:shadow-[0_34px_90px_-40px_rgba(56,189,248,0.35)]"
-    :aria-label="`查看项目：${project.name} — ${project.tagline}`"
+    :aria-label="`${tr('View project:', '查看项目：')} ${project.name} — ${project.tagline}`"
   >
     <div class="p-3 pb-0 sm:p-4 sm:pb-0">
       <ProjectCover :project="project" />
@@ -46,7 +47,7 @@ defineProps<{
 
       <div class="mt-6 flex items-center justify-between border-t border-slate-700/35 pt-4">
         <span class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-200">
-          进入项目
+          {{ tr('Enter project', '进入项目') }}
           <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span>
         </span>
         <span class="font-mono text-[10px] text-slate-500">OPEN ↗</span>

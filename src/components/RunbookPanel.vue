@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { Project } from '../data/projects';
+import { tr } from '../i18n';
 
 const props = defineProps<{
   project: Project;
@@ -28,7 +29,9 @@ async function copyCommand() {
         <span class="terminal-dot bg-rose-400/80"></span>
         <span class="terminal-dot bg-amber-300/80"></span>
         <span class="terminal-dot bg-emerald-400/80"></span>
-        <span class="ml-2 font-mono text-[10px] text-slate-500">{{ project.commandTitle ?? 'run locally' }}</span>
+        <span class="ml-2 font-mono text-[10px] text-slate-500">{{
+          project.commandTitle ?? tr('run locally', '本地运行')
+        }}</span>
         <button
           type="button"
           class="ml-auto rounded-md border border-slate-700/50 px-2 py-1 font-mono text-[9px] tracking-[0.1em] text-slate-400 transition hover:border-cyan-300/40 hover:text-cyan-100"
@@ -50,7 +53,9 @@ async function copyCommand() {
       <div class="flex items-center justify-between gap-3">
         <div>
           <p class="font-mono text-[10px] tracking-[0.18em] text-slate-500">BUILD STATE</p>
-          <h2 class="mt-2 text-lg font-bold tracking-[-0.02em] text-white">实现到哪一步了</h2>
+          <h2 class="mt-2 text-lg font-bold tracking-[-0.02em] text-white">
+            {{ tr('How far is it built?', '实现到哪一步了') }}
+          </h2>
         </div>
         <span class="chip" :class="project.status === 'building' ? 'chip-warn' : 'chip-brand'">{{
           project.statusLabel

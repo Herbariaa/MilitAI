@@ -1,25 +1,30 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import ProjectCard from '../components/ProjectCard.vue';
-import { projects, type ProjectStatus } from '../data/projects';
+import { localizedProjects } from '../data/localize';
+import type { ProjectStatus } from '../data/projects';
+import { tr } from '../i18n';
 
 type FilterKey = 'all' | ProjectStatus;
 
-const filters: Array<{ key: FilterKey; label: string }> = [
-  { key: 'all', label: 'ALL' },
-  { key: 'live', label: 'LIVE DEMOS' },
-  { key: 'research', label: 'RESEARCH' },
-  { key: 'building', label: 'BUILDING' },
-  { key: 'writing', label: 'WRITING' },
+const filters: Array<{ key: FilterKey; en: string; zh: string }> = [
+  { key: 'all', en: 'ALL', zh: '全部' },
+  { key: 'live', en: 'LIVE DEMOS', zh: '在线演示' },
+  { key: 'research', en: 'RESEARCH', zh: '研究实验' },
+  { key: 'building', en: 'BUILDING', zh: '建设中' },
+  { key: 'writing', en: 'WRITING', zh: '写作' },
 ];
 
+const projects = computed(() => localizedProjects());
 const activeFilter = ref<FilterKey>('all');
 const visibleProjects = computed(() =>
-  activeFilter.value === 'all' ? projects : projects.filter((project) => project.status === activeFilter.value)
+  activeFilter.value === 'all'
+    ? projects.value
+    : projects.value.filter((project) => project.status === activeFilter.value)
 );
 
 function countBy(key: FilterKey) {
-  return key === 'all' ? projects.length : projects.filter((project) => project.status === key).length;
+  return key === 'all' ? projects.value.length : projects.value.filter((project) => project.status === key).length;
 }
 </script>
 
@@ -32,16 +37,20 @@ function countBy(key: FilterKey) {
       <div class="bg-grid pointer-events-none absolute inset-0 opacity-50"></div>
       <div class="relative">
         <p class="eyebrow">INDEX / {{ String(projects.length).padStart(2, '0') }} BUILDS</p>
-        <h1 class="display mt-5 max-w-3xl text-4xl text-white sm:text-6xl">项目索引</h1>
+        <h1 class="display mt-5 max-w-3xl text-4xl text-white sm:text-6xl">{{ tr('Projects', '项目索引') }}</h1>
         <p class="mt-5 max-w-2xl text-[15px] leading-8 text-slate-400">
-          每一张卡片都对应一个可检查的现场：在线 Demo、可下载资源、GitHub 源码，或者一份明确写出
-          “还没有完成什么”的实验记录。
+          {{
+            tr(
+              'Every card opens an inspectable site: a live demo, downloadable resources, GitHub source, or an experiment that states plainly what is not done yet.',
+              '每一张卡片都对应一个可检查的现场：在线 Demo、可下载资源、GitHub 源码，或者一份明确写出“还没有完成什么”的实验记录。'
+            )
+          }}
         </p>
       </div>
     </div>
 
     <div class="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex flex-wrap gap-1.5" role="group" aria-label="按项目状态筛选">
+      <div class="flex flex-wrap gap-1.5" role="group" :aria-label="tr('Filter projects by status', '按项目状态筛选')">
         <button
           v-for="filter in filters"
           :key="filter.key"
@@ -55,12 +64,13 @@ function countBy(key: FilterKey) {
           :aria-pressed="activeFilter === filter.key"
           @click="activeFilter = filter.key"
         >
-          {{ filter.label }}
+          {{ tr(filter.en, filter.zh) }}
           <span class="text-slate-600">{{ countBy(filter.key) }}</span>
         </button>
       </div>
       <p class="font-mono text-[10px] tracking-[0.12em] text-slate-600">
-        SHOWING {{ String(visibleProjects.length).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}
+        {{ tr('SHOWING', '显示') }} {{ String(visibleProjects.length).padStart(2, '0') }} /
+        {{ String(projects.length).padStart(2, '0') }}
       </p>
     </div>
 
@@ -71,13 +81,20 @@ function countBy(key: FilterKey) {
     <div
       class="mt-10 flex flex-col gap-3 border-t border-slate-800/60 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between"
     >
-      <p>主站保持静态、可审计；所有在线演示都在浏览器内运行，不上传你的数据。</p>
+      <p>
+        {{
+          tr(
+            'The site stays static and auditable; every live demo runs in your browser and never uploads your data.',
+            '主站保持静态、可审计；所有在线演示都在浏览器内运行，不上传你的数据。'
+          )
+        }}
+      </p>
       <a
         href="https://github.com/Herbariaa"
         target="_blank"
         rel="noopener"
         class="font-mono text-[10px] tracking-[0.1em] text-cyan-200 hover:text-cyan-100"
-        >ALL REPOS ON GITHUB ↗</a
+        >{{ tr('ALL REPOS ON GITHUB', '全部仓库在 GitHub') }} ↗</a
       >
     </div>
   </div>

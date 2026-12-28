@@ -2,6 +2,7 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import ProjectCard from './ProjectCard.vue';
 import type { Project } from '../data/projects';
+import { tr } from '../i18n';
 
 const props = defineProps<{
   projects: Project[];
@@ -152,7 +153,7 @@ onBeforeUnmount(() => {
       :style="{ '--slide-w': 'clamp(18.5rem, 84vw, 35rem)' }"
       role="region"
       aria-roledescription="carousel"
-      aria-label="项目矩阵"
+      :aria-label="tr('Project matrix', '项目矩阵')"
       tabindex="0"
       @scroll.passive="onScroll"
       @keydown="onKeydown"
@@ -170,7 +171,7 @@ onBeforeUnmount(() => {
           :class="{ 'is-active': index === activeIndex }"
           role="group"
           aria-roledescription="slide"
-          :aria-label="`${index + 1} / ${projects.length}：${project.name}`"
+          :aria-label="`${index + 1} / ${projects.length}: ${project.name}`"
         >
           <ProjectCard :project="project" />
         </div>
@@ -178,14 +179,14 @@ onBeforeUnmount(() => {
     </div>
 
     <div class="mx-auto mt-1 flex w-full max-w-6xl items-center justify-between gap-4 px-5 sm:mt-2">
-      <div class="flex items-center gap-2" aria-label="选择项目">
+      <div class="flex items-center gap-2" :aria-label="tr('Choose a project', '选择项目')">
         <button
           v-for="(project, index) in projects"
           :key="project.slug"
           type="button"
           class="carousel-dot"
           :class="{ 'is-active': index === activeIndex }"
-          :aria-label="`切换到 ${project.name}`"
+          :aria-label="`${tr('Switch to', '切换到')} ${project.name}`"
           :aria-current="index === activeIndex ? 'true' : undefined"
           @click="goTo(index)"
         ></button>
@@ -195,7 +196,12 @@ onBeforeUnmount(() => {
           {{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}
         </span>
         <div class="flex items-center gap-2">
-          <button type="button" class="carousel-btn" aria-label="上一个项目" @click="previous">
+          <button
+            type="button"
+            class="carousel-btn"
+            :aria-label="tr('Previous project', '上一个项目')"
+            @click="previous"
+          >
             <svg
               viewBox="0 0 24 24"
               class="h-4 w-4"
@@ -207,7 +213,7 @@ onBeforeUnmount(() => {
               <path d="M15 5l-7 7 7 7" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </button>
-          <button type="button" class="carousel-btn" aria-label="下一个项目" @click="next">
+          <button type="button" class="carousel-btn" :aria-label="tr('Next project', '下一个项目')" @click="next">
             <svg
               viewBox="0 0 24 24"
               class="h-4 w-4"
