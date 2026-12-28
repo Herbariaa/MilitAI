@@ -156,10 +156,10 @@ export const projectsEn: Record<string, Partial<Project>> = {
     categoryZh: 'PLATFORM',
     tagline: 'Many tools, one governed entry point.',
     summary:
-      'Spring Boot 3.3 gateway v0.3.0: tool registry, call records, Redis / in-memory rate limiting, tool proxying with timeouts, retries and upstream error mapping, plus API key / JWT auth; observability stays on the roadmap.',
+      'Spring Boot 3.3 gateway v0.4.0: tool registry, call records, Redis / in-memory rate limiting, tool proxying with timeouts, retries and upstream error mapping, API key / JWT auth, plus Prometheus metrics and a Grafana dashboard.',
     description:
-      'militai-gateway is the Phase 2 component of MilitAI: one place to register tools, authenticate callers, record calls, rate-limit traffic and proxy requests. v0.3.0 ships a tool registry, MySQL call records, Redis / in-memory fixed-window rate limiting, POST /api/tools/{id}/invoke forwarding with timeout / retry / upstream error mapping, and API key plus HS256 JWT auth with per-key tool and operation whitelists, backed by 17 integration tests. The MilitAI frontend can opt in via VITE_GATEWAY_URL; the default site stays fully static.',
-    statusNote: 'v0.3.0 auth and proxy forwarding are ready; Prometheus metrics, Grafana and Kubernetes manifests are not implemented, and the default site does not route through the gateway.',
+      'militai-gateway is the Phase 2 component of MilitAI: one place to register tools, authenticate callers, record calls, rate-limit traffic and proxy requests. v0.4.0 ships a tool registry, MySQL call records, Redis / in-memory fixed-window rate limiting, POST /api/tools/{id}/invoke forwarding with timeout / retry / upstream error mapping, API key plus HS256 JWT auth with per-key tool and operation whitelists, and Prometheus metrics with a provisioned Grafana dashboard (HTTP request rate and p95 latency, rate-limit rejections, tool outcomes, JVM heap), backed by 20 tests. The MilitAI frontend can opt in via VITE_GATEWAY_URL; the default site stays fully static.',
+    statusNote: 'v0.4.0 auth, proxy forwarding and Prometheus / Grafana observability are ready; Kubernetes manifests and alerting rules are not implemented, and the default site does not route through the gateway.',
     resources: [
       {
         label: 'docker-compose.yml',

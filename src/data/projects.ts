@@ -314,13 +314,13 @@ export const projects: Project[] = [
     coverCommand: 'spring boot · mysql · redis',
     tagline: '把分散的工具，收进一个可治理的入口。',
     summary:
-      'Spring Boot 3.3 网关 v0.3.0：工具注册表、调用记录、Redis / 内存限流、超时/重试/错误映射的工具代理与 API Key / JWT 鉴权；可观测性仍在 roadmap。',
+      'Spring Boot 3.3 网关 v0.4.0：工具注册表、调用记录、Redis / 内存限流、超时/重试/错误映射的工具代理、API Key / JWT 鉴权，以及 Prometheus 指标与 Grafana 看板。',
     description:
-      'militai-gateway 是 MilitAI 的第二阶段组件：为多个 AI 工具提供统一的注册、鉴权、调用记录、限流与代理入口。v0.3.0 已实现工具注册表、MySQL 调用记录、Redis / 内存固定窗口限流、/api/tools/{id}/invoke 代理转发、超时重试与上游错误映射，以及带工具/操作白名单的 API Key 与 HS256 JWT 鉴权，并有 17 个集成测试；MilitAI 前端可通过 VITE_GATEWAY_URL 按需开启网关模式，默认仍完全静态。',
-    stack: ['Java 17', 'Spring Boot 3.3', 'MySQL', 'Redis', 'JPA', 'Maven'],
+      'militai-gateway 是 MilitAI 的第二阶段组件：为多个 AI 工具提供统一的注册、鉴权、调用记录、限流与代理入口。v0.4.0 已实现工具注册表、MySQL 调用记录、Redis / 内存固定窗口限流、/api/tools/{id}/invoke 代理转发、超时重试与上游错误映射、带工具/操作白名单的 API Key 与 HS256 JWT 鉴权，以及 Prometheus 指标和预置 Grafana 看板（HTTP 请求速率与 p95 延迟、限流拒绝、工具调用结果、JVM 堆），共有 20 个测试；MilitAI 前端可通过 VITE_GATEWAY_URL 按需开启网关模式，默认仍完全静态。',
+    stack: ['Java 17', 'Spring Boot 3.3', 'MySQL', 'Redis', 'JPA', 'Maven', 'Prometheus', 'Grafana'],
     status: 'building',
     statusLabel: 'BUILDING',
-    statusNote: 'v0.3.0 鉴权与代理转发已就绪；Prometheus 指标、Grafana 与 K8s 清单未实现，默认站点不经过网关。',
+    statusNote: 'v0.4.0 鉴权、代理转发与 Prometheus / Grafana 可观测性已就绪；K8s 清单与告警规则未实现，默认站点不经过网关。',
     demo: 'runbook',
     repo: 'https://github.com/Herbariaa/militai-gateway',
     post: posts.progress,
