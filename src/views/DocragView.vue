@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import corpusData from '../data/corpus.json';
 import queriesStandard from '../data/queries_standard.json';
 import queriesHard from '../data/queries_hard.json';
+import { gatewayEnabled, invokeGateway } from '../lib/gateway';
 import {
   RagPipeline,
   evaluateRetrieval,
+  type AnswerResult,
   type EvalQuery,
   type RagDocument,
   type RetrievalEval,
@@ -61,13 +63,95 @@ const examples = [
   },
 ];
 
-const result = computed(() =>
+const localResult = computed(() =>
   pipeline.answer(query.value, {
     topK: topK.value,
     mode: mode.value,
     rerank: mode.value === 'hybrid' ? rerank.value : false,
   })
 );
+
+// ---------------------------------------------------------------- gateway mode
+interface GatewayCitation {
+  index: number;
+  chunk_id: string;
+  doc_id: string;
+  title: string;
+  heading_path: string;
+  score: number;
+  text: string;
+}
+
+interface GatewayAnswer {
+  answer: string;
+  mode: string;
+  citations: GatewayCitation[];
+  latency_ms?: number | null;
+}
+
+const emptyResult: AnswerResult = { answer: '', mode: 'no-answer', hits: [] };
+const remoteResult = ref<AnswerResult | null>(null);
+const remoteLoading = ref(false);
+const remoteError = ref('');
+let requestSeq = 0;
+let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+
+const result = computed(() => (gatewayEnabled ? (remoteResult.value ?? emptyResult) : localResult.value));
+
+function toAnswer(data: GatewayAnswer): AnswerResult {
+  return {
+    answer: data.answer,
+    mode: data.mode === 'no-answer' ? 'no-answer' : 'extractive',
+    hits: data.citations.map((citation) => ({
+      chunk: {
+        chunk_id: citation.chunk_id,
+        doc_id: citation.doc_id,
+        title: citation.title,
+        heading_path: citation.heading_path,
+        text: citation.text,
+        ordinal: citation.index,
+      },
+      score: citation.score,
+    })),
+  };
+}
+
+async function loadRemoteAnswer() {
+  const seq = ++requestSeq;
+  remoteLoading.value = true;
+  remoteError.value = '';
+  try {
+    const data = await invokeGateway<GatewayAnswer>('docrag', 'qa', {
+      query: query.value,
+      top_k: topK.value,
+      mode: mode.value,
+      rerank: mode.value === 'hybrid' ? rerank.value : false,
+      use_llm: false,
+    });
+    if (seq !== requestSeq) return;
+    remoteResult.value = toAnswer(data);
+  } catch (error) {
+    if (seq !== requestSeq) return;
+    remoteResult.value = null;
+    remoteError.value = error instanceof Error ? error.message : String(error);
+  } finally {
+    if (seq === requestSeq) remoteLoading.value = false;
+  }
+}
+
+watch(
+  [query, mode, rerank, topK],
+  () => {
+    if (!gatewayEnabled) return;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(loadRemoteAnswer, 250);
+  },
+  { immediate: true }
+);
+
+onBeforeUnmount(() => {
+  if (debounceTimer) clearTimeout(debounceTimer);
+});
 
 function pickExample(example: (typeof examples)[number]) {
   query.value = example.query;
@@ -140,6 +224,23 @@ const visibleChunks = computed(() =>
 
 <template>
   <div class="tool-shell space-y-6">
+    <div
+      v-if="gatewayEnabled"
+      class="flex flex-wrap items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/60 px-4 py-3 text-xs text-slate-700"
+      data-testid="gateway-status"
+    >
+      <span class="chip chip-brand">GATEWAY</span>
+      <span v-if="remoteLoading">{{
+        tr('Querying docrag /v1/qa through the gateway…', '正在通过网关调用 docrag /v1/qa…')
+      }}</span>
+      <span v-else-if="remoteError" class="text-rose-600">{{ remoteError }}</span>
+      <span v-else>{{
+        tr(
+          'docrag /v1/qa via gateway; eval tables stay in-browser.',
+          'docrag /v1/qa 经网关调用；评测表仍在浏览器内计算。'
+        )
+      }}</span>
+    </div>
     <div class="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
       <div class="space-y-6">
         <!-- Search -->
@@ -198,15 +299,31 @@ const visibleChunks = computed(() =>
             <span class="mr-2 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-600"
               >extractive</span
             >
-            {{ result.answer }}
+            {{
+              gatewayEnabled && remoteLoading
+                ? tr('Querying docrag through the gateway…', '正在通过网关查询 docrag…')
+                : gatewayEnabled && remoteError
+                  ? remoteError
+                  : result.answer
+            }}
           </div>
           <p class="mt-2 text-xs leading-5 text-slate-500">
-            {{
-              tr(
-                'Offline extractive answer: picks the sentence with the highest query-term overlap from the top-3 chunks and attaches citation numbers. No LLM call.',
-                '这是离线抽取式回答：从 top-3 片段中挑选与问题词项重合度最高的句子，并附上引用编号，没有调用 LLM。'
-              )
-            }}
+            <template v-if="gatewayEnabled">
+              {{
+                tr(
+                  'Gateway mode: answer and citations come from the configured docrag backend with LLM generation disabled; the gateway records caller, latency and status.',
+                  '网关模式：回答与引用来自已配置的 docrag 后端，关闭 LLM 生成；网关自动记录调用方、延迟与状态。'
+                )
+              }}
+            </template>
+            <template v-else>
+              {{
+                tr(
+                  'Offline extractive answer: picks the sentence with the highest query-term overlap from the top-3 chunks and attaches citation numbers. No LLM call.',
+                  '这是离线抽取式回答：从 top-3 片段中挑选与问题词项重合度最高的句子，并附上引用编号，没有调用 LLM。'
+                )
+              }}
+            </template>
           </p>
         </section>
 
@@ -239,7 +356,7 @@ const visibleChunks = computed(() =>
               <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
                 <span v-if="hit.bm25 !== undefined" class="chip">bm25 {{ fmtScore(hit.bm25) }}</span>
                 <span v-if="hit.vector !== undefined" class="chip">vector {{ fmtScore(hit.vector) }}</span>
-                <span class="chip">rrf {{ hit.score.toFixed(4) }}</span>
+                <span class="chip">{{ gatewayEnabled ? 'score' : 'rrf' }} {{ hit.score.toFixed(4) }}</span>
                 <span v-if="hit.rerankScore !== undefined" class="chip chip-brand"
                   >rerank {{ hit.rerankScore.toFixed(4) }}</span
                 >

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import presetsData from '../data/portfolio_presets.json';
+import { gatewayEnabled, invokeGateway } from '../lib/gateway';
 import { solveMeanVariance, traceFrontier, type OptimizationResult } from '../lib/optimizer';
 import { locale, tr } from '../i18n';
 
@@ -61,7 +62,7 @@ watch(presetKey, () => {
 const lower = computed(() => preset.value.assets.map(() => 0));
 const upperVector = computed(() => preset.value.assets.map(() => upper.value));
 
-const result = computed<OptimizationResult | null>(() => {
+const localResult = computed<OptimizationResult | null>(() => {
   try {
     return solveMeanVariance(preset.value.mu, preset.value.cov, {
       riskAversion: riskAversion.value,
@@ -71,6 +72,74 @@ const result = computed<OptimizationResult | null>(() => {
   } catch {
     return null;
   }
+});
+
+// ---------------------------------------------------------------- gateway mode
+interface GatewayOptimizeResponse {
+  weights: number[];
+  objective: number;
+  expected_return: number;
+  volatility: number;
+  sharpe: number | null;
+  risk_aversion: number;
+  iterations: number;
+  converged: boolean;
+  kkt_residual: number;
+}
+
+const remoteResult = ref<OptimizationResult | null>(null);
+const remoteLoading = ref(false);
+const remoteError = ref('');
+let requestSeq = 0;
+let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+
+const result = computed<OptimizationResult | null>(() => (gatewayEnabled ? remoteResult.value : localResult.value));
+
+async function loadRemoteResult() {
+  const seq = ++requestSeq;
+  remoteLoading.value = true;
+  remoteError.value = '';
+  try {
+    const data = await invokeGateway<GatewayOptimizeResponse>('invest-opt-engine', 'optimize', {
+      mu: preset.value.mu,
+      cov: preset.value.cov,
+      risk_aversion: riskAversion.value,
+      lower: lower.value,
+      upper: upperVector.value,
+    });
+    if (seq !== requestSeq) return;
+    remoteResult.value = {
+      weights: data.weights,
+      objective: data.objective,
+      expectedReturn: data.expected_return,
+      volatility: data.volatility,
+      sharpe: data.sharpe,
+      riskAversion: data.risk_aversion,
+      iterations: data.iterations,
+      converged: data.converged,
+      kktResidual: data.kkt_residual,
+    };
+  } catch (error) {
+    if (seq !== requestSeq) return;
+    remoteResult.value = null;
+    remoteError.value = error instanceof Error ? error.message : String(error);
+  } finally {
+    if (seq === requestSeq) remoteLoading.value = false;
+  }
+}
+
+watch(
+  [presetKey, riskAversion, upper],
+  () => {
+    if (!gatewayEnabled) return;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(loadRemoteResult, 250);
+  },
+  { immediate: true }
+);
+
+onBeforeUnmount(() => {
+  if (debounceTimer) clearTimeout(debounceTimer);
 });
 
 const frontier = computed(() => {
@@ -162,6 +231,23 @@ const chart = computed(() => {
 
 <template>
   <div class="tool-shell">
+    <div
+      v-if="gatewayEnabled"
+      class="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/60 px-4 py-3 text-xs text-slate-700"
+      data-testid="gateway-status"
+    >
+      <span class="chip chip-brand">GATEWAY</span>
+      <span v-if="remoteLoading">{{
+        tr('Solving /v1/optimize through the gateway…', '正在通过网关调用 /v1/optimize…')
+      }}</span>
+      <span v-else-if="remoteError" class="text-rose-600">{{ remoteError }}</span>
+      <span v-else>{{
+        tr(
+          'invest-opt-engine /v1/optimize via gateway; the efficient frontier stays in-browser.',
+          'invest-opt-engine /v1/optimize 经网关调用；有效前沿仍在浏览器内计算。'
+        )
+      }}</span>
+    </div>
     <div class="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
       <!-- Controls -->
       <aside class="space-y-5">
