@@ -156,10 +156,10 @@ export const projectsEn: Record<string, Partial<Project>> = {
     categoryZh: 'PLATFORM',
     tagline: 'Many tools, one governed entry point.',
     summary:
-      'Spring Boot 3.3 gateway v0.1.0: tool registry, call records and Redis / in-memory rate limiting; proxying and auth stay on the roadmap.',
+      'Spring Boot 3.3 gateway v0.2.0: tool registry, call records, Redis / in-memory rate limiting and tool proxying with timeouts, retries and upstream error mapping; auth stays on the roadmap.',
     description:
-      'militai-gateway is the Phase 2 component of MilitAI: one place to register tools, record calls and rate-limit traffic. v0.1.0 already ships a tool registry, MySQL call records, Redis / in-memory fixed-window rate limiting and 4 integration tests. It does not proxy tool requests yet and is not the entry point for the current live site.',
-    statusNote: 'v0.1.0 is ready; proxy forwarding and auth are not implemented. Not the production entry point yet.',
+      'militai-gateway is the Phase 2 component of MilitAI: one place to register tools, record calls, rate-limit traffic and proxy requests. v0.2.0 ships a tool registry, MySQL call records, Redis / in-memory fixed-window rate limiting, POST /api/tools/{id}/invoke forwarding with timeout / retry / upstream error mapping, and 11 integration tests. The MilitAI frontend can opt in via VITE_GATEWAY_URL; the default site stays fully static.',
+    statusNote: 'v0.2.0 proxy forwarding is ready; auth and observability are not implemented, and the default site does not route through the gateway.',
     resources: [
       {
         label: 'docker-compose.yml',
@@ -170,13 +170,13 @@ export const projectsEn: Record<string, Partial<Project>> = {
       { label: 'Progress notes', href: 'https://herbaria.blog/posts/408-vllm-qlora-gateway-progress/', kind: 'ARTICLE' },
     ],
     metrics: [
-      { label: 'Current version', value: 'v0.1.0', note: 'API, persistence and rate limiting work' },
-      { label: 'Integration tests', value: '4 tests', note: 'MockMvc · H2 + in-memory limiter' },
+      { label: 'Current version', value: 'v0.2.0', note: 'API, persistence, rate limiting and proxy work' },
+      { label: 'Integration tests', value: '11 tests', note: 'MockMvc · H2 · MockWebServer' },
       { label: 'Rate window', value: '60 req / 60s', note: 'Keyed by caller or client IP' },
     ],
     notes: [
-      'Implemented: GET /api/tools, POST /api/calls, GET /api/calls/stats, MySQL persistence and Redis / in-memory rate limiting.',
-      'Not implemented: /api/tools/{id}/invoke proxy forwarding, API-key / OAuth auth, Prometheus metrics and Kubernetes manifests.',
+      'Implemented: GET /api/tools, POST /api/calls, GET /api/calls/stats, POST /api/tools/{id}/invoke, MySQL persistence, Redis / in-memory rate limiting, timeout / retry handling and upstream error mapping.',
+      'Not implemented: API-key / JWT auth, Prometheus metrics and Kubernetes manifests. The frontend switch defaults off, so the static site is unaffected.',
       'caller is self-reported and not a security boundary; Redis rate-limiting failures currently fall back to allow.',
     ],
     commandTitle: 'run the gateway locally',
@@ -184,7 +184,7 @@ export const projectsEn: Record<string, Partial<Project>> = {
       { title: 'Tool registry', detail: 'Any2MD / docrag / invest-opt-engine / agent-guard', status: 'done' },
       { title: 'Call records', detail: 'JPA + MySQL, latest 50 calls and aggregate stats', status: 'done' },
       { title: 'Rate limiting', detail: 'Redis and in-memory fixed-window implementations', status: 'done' },
-      { title: 'Tool proxy', detail: '/api/tools/{id}/invoke, timeout / retry / forwarding', status: 'pending' },
+      { title: 'Tool proxy', detail: '/api/tools/{id}/invoke with timeouts, retries and status records', status: 'done' },
       { title: 'Authentication', detail: 'API key / JWT bound to caller identity', status: 'pending' },
     ],
   },
