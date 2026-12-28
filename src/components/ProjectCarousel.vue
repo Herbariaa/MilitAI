@@ -192,7 +192,7 @@ onBeforeUnmount(() => {
         ></button>
       </div>
       <div class="flex items-center gap-3">
-        <span class="font-mono text-[10px] tracking-[0.18em] text-slate-500">
+        <span class="font-mono text-[10px] tracking-[0.18em] text-faint">
           {{ String(activeIndex + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}
         </span>
         <div class="flex items-center gap-2">

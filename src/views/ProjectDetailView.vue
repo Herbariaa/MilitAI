@@ -151,24 +151,24 @@ const demoHeader = computed(() => (project.value?.demo ? demoCopyFor(project.val
 </script>
 
 <template>
-  <div v-if="project" class="mx-auto w-full max-w-7xl px-5 pb-6 pt-8 sm:pt-12">
+  <div v-if="project" class="mx-auto w-full max-w-7xl px-5 pb-6 pt-8 sm:pt-12" :style="{ '--accent': project.accent }">
     <nav
-      class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-slate-600"
+      class="flex flex-wrap items-center gap-2 font-mono text-[10px] tracking-[0.12em] text-dim"
       :aria-label="tr('Breadcrumb', '面包屑')"
     >
-      <router-link to="/" class="transition hover:text-slate-300">HOME</router-link>
+      <router-link to="/" class="transition hover:text-ink-soft">HOME</router-link>
       <span>/</span>
-      <router-link to="/projects" class="transition hover:text-slate-300">PROJECTS</router-link>
+      <router-link to="/projects" class="transition hover:text-ink-soft">PROJECTS</router-link>
       <span>/</span>
-      <span class="text-slate-400">{{ project.index }} · {{ project.name }}</span>
+      <span class="text-muted">{{ project.index }} · {{ project.name }}</span>
     </nav>
 
     <section class="mt-6 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
       <div>
-        <p class="eyebrow" :style="{ color: project.accent }">{{ project.category }} / {{ project.index }}</p>
-        <h1 class="display mt-5 break-words text-4xl text-white sm:text-5xl lg:text-6xl">{{ project.name }}</h1>
-        <p class="mt-5 max-w-2xl text-xl font-medium leading-8 text-slate-200 sm:text-2xl">{{ project.tagline }}</p>
-        <p class="mt-5 max-w-2xl text-[15px] leading-8 text-slate-400">{{ project.summary }}</p>
+        <p class="accent-text eyebrow">{{ project.category }} / {{ project.index }}</p>
+        <h1 class="display mt-5 break-words text-4xl text-ink-strong sm:text-5xl lg:text-6xl">{{ project.name }}</h1>
+        <p class="mt-5 max-w-2xl text-xl font-medium leading-8 text-ink sm:text-2xl">{{ project.tagline }}</p>
+        <p class="mt-5 max-w-2xl text-[15px] leading-8 text-muted">{{ project.summary }}</p>
 
         <div class="mt-6 flex flex-wrap items-center gap-2">
           <span
@@ -194,36 +194,33 @@ const demoHeader = computed(() => (project.value?.demo ? demoCopyFor(project.val
       </div>
 
       <div class="relative">
-        <div
-          class="pointer-events-none absolute -inset-6 -z-10 rounded-full opacity-50 blur-3xl"
-          :style="{ background: project.accent }"
-        ></div>
-        <ProjectCover :project="project" class="shadow-[0_36px_100px_-44px_rgba(0,0,0,0.95)]" />
-        <div class="mt-4 flex items-start gap-3 rounded-2xl border border-slate-700/40 bg-[#080f1e]/80 px-4 py-3">
-          <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full" :style="{ backgroundColor: project.accent }"></span>
-          <p class="text-xs leading-6 text-slate-400">{{ project.statusNote }}</p>
+        <div class="accent-glow pointer-events-none absolute -inset-6 -z-10 rounded-full opacity-50 blur-3xl"></div>
+        <ProjectCover :project="project" class="shadow-[var(--card-hover-shadow)]" />
+        <div class="mt-4 flex items-start gap-3 rounded-2xl border border-line bg-panel-strong/80 px-4 py-3">
+          <span class="accent-fill mt-1 h-1.5 w-1.5 shrink-0 rounded-full"></span>
+          <p class="text-xs leading-6 text-muted">{{ project.statusNote }}</p>
         </div>
       </div>
     </section>
 
     <section :aria-label="tr('Key metrics', '关键数据')" class="mt-10 grid gap-3 sm:grid-cols-3">
       <div v-for="metric in project.metrics" :key="metric.label" class="card p-5 sm:p-6">
-        <p class="font-mono text-[10px] tracking-[0.12em] text-slate-500">{{ metric.label }}</p>
-        <p class="mt-2 break-words font-mono text-xl font-semibold tracking-[-0.03em] text-slate-100 sm:text-2xl">
+        <p class="font-mono text-[10px] tracking-[0.12em] text-faint">{{ metric.label }}</p>
+        <p class="mt-2 break-words font-mono text-xl font-semibold tracking-[-0.03em] text-ink-strong sm:text-2xl">
           {{ metric.value }}
         </p>
-        <p class="mt-2 text-xs leading-6 text-slate-500">{{ metric.note }}</p>
+        <p class="mt-2 text-xs leading-6 text-faint">{{ metric.note }}</p>
       </div>
     </section>
 
     <section v-if="demoHeader" id="live" class="mt-16 scroll-mt-24">
-      <div class="flex flex-col gap-4 border-b border-slate-800/60 pb-6 sm:flex-row sm:items-end sm:justify-between">
+      <div class="flex flex-col gap-4 border-b border-line-soft pb-6 sm:flex-row sm:items-end sm:justify-between">
         <div class="max-w-2xl">
           <p class="eyebrow">{{ demoHeader.eyebrow }}</p>
-          <h2 class="mt-4 text-3xl font-bold tracking-[-0.04em] text-white sm:text-4xl">{{ demoHeader.title }}</h2>
-          <p class="mt-3 text-sm leading-7 text-slate-400">{{ demoHeader.description }}</p>
+          <h2 class="mt-4 text-3xl font-bold tracking-[-0.04em] text-ink-strong sm:text-4xl">{{ demoHeader.title }}</h2>
+          <p class="mt-3 text-sm leading-7 text-muted">{{ demoHeader.description }}</p>
         </div>
-        <span class="font-mono text-[10px] tracking-[0.12em] text-slate-600">{{ project.slug }} / interactive</span>
+        <span class="font-mono text-[10px] tracking-[0.12em] text-dim">{{ project.slug }} / interactive</span>
       </div>
       <div class="mt-6" :aria-busy="!demoComponent">
         <component :is="demoComponent" v-bind="demoProps" />
@@ -233,13 +230,13 @@ const demoHeader = computed(() => (project.value?.demo ? demoCopyFor(project.val
     <section class="mt-16 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
       <div class="card p-6 sm:p-8">
         <p class="eyebrow">{{ tr('SCOPE / BOUNDARIES', 'SCOPE / 边界') }}</p>
-        <h2 class="mt-4 text-xl font-bold tracking-[-0.02em] text-white">
+        <h2 class="mt-4 text-xl font-bold tracking-[-0.02em] text-ink-strong">
           {{ tr('What it proves — and what it admits.', '它证明了什么，也承认什么') }}
         </h2>
-        <p class="mt-3 text-sm leading-7 text-slate-400">{{ project.description }}</p>
+        <p class="mt-3 text-sm leading-7 text-muted">{{ project.description }}</p>
         <ul class="mt-5 space-y-3">
-          <li v-for="note in project.notes" :key="note" class="flex gap-3 text-sm leading-7 text-slate-400">
-            <span class="mt-2 h-1 w-4 shrink-0 rounded-full" :style="{ backgroundColor: project.accent }"></span>
+          <li v-for="note in project.notes" :key="note" class="flex gap-3 text-sm leading-7 text-muted">
+            <span class="accent-fill mt-2 h-1 w-4 shrink-0 rounded-full"></span>
             <span>{{ note }}</span>
           </li>
         </ul>
@@ -247,7 +244,7 @@ const demoHeader = computed(() => (project.value?.demo ? demoCopyFor(project.val
 
       <div class="card p-6 sm:p-8">
         <p class="eyebrow">{{ tr('RESOURCES / DOWNLOAD & VERIFY', 'RESOURCES / 资源') }}</p>
-        <h2 class="mt-4 text-xl font-bold tracking-[-0.02em] text-white">
+        <h2 class="mt-4 text-xl font-bold tracking-[-0.02em] text-ink-strong">
           {{ tr('Download. Run. Verify.', '下载、运行、核对') }}
         </h2>
         <div class="mt-5 grid gap-2">
@@ -257,14 +254,14 @@ const demoHeader = computed(() => (project.value?.demo ? demoCopyFor(project.val
             :href="resource.href"
             target="_blank"
             rel="noopener"
-            class="group flex items-center justify-between gap-4 rounded-xl border border-slate-800/60 bg-slate-950/25 px-4 py-3.5 no-underline transition hover:border-cyan-300/30 hover:bg-slate-900/35"
+            class="group flex items-center justify-between gap-4 rounded-xl border border-line-soft bg-sunken px-4 py-3.5 no-underline transition hover:border-brand/30 hover:bg-raised"
           >
             <span class="min-w-0">
-              <span class="block font-mono text-[9px] tracking-[0.14em] text-slate-600">{{ resource.kind }}</span>
-              <span class="mt-1 block truncate text-sm font-medium text-slate-200">{{ resource.label }}</span>
+              <span class="block font-mono text-[9px] tracking-[0.14em] text-dim">{{ resource.kind }}</span>
+              <span class="mt-1 block truncate text-sm font-medium text-ink">{{ resource.label }}</span>
             </span>
             <span
-              class="font-mono text-sm text-slate-600 transition group-hover:translate-x-1 group-hover:text-cyan-200"
+              class="font-mono text-sm text-dim transition group-hover:translate-x-1 group-hover:text-brand-ink"
               aria-hidden="true"
               >↗</span
             >
@@ -280,12 +277,12 @@ const demoHeader = computed(() => (project.value?.demo ? demoCopyFor(project.val
     </section>
 
     <nav
-      class="mt-14 flex items-center justify-between gap-4 border-t border-slate-800/60 pt-6"
+      class="mt-14 flex items-center justify-between gap-4 border-t border-line-soft pt-6"
       :aria-label="tr('Project navigation', '项目切换')"
     >
       <router-link :to="`/projects/${previousProject.slug}`" class="group flex min-w-0 flex-col gap-1 no-underline">
-        <span class="font-mono text-[9px] tracking-[0.16em] text-slate-600">← PREVIOUS</span>
-        <span class="truncate text-sm font-medium text-slate-400 transition group-hover:text-cyan-100">{{
+        <span class="font-mono text-[9px] tracking-[0.16em] text-dim">← PREVIOUS</span>
+        <span class="truncate text-sm font-medium text-muted transition group-hover:text-brand-ink">{{
           previousProject.name
         }}</span>
       </router-link>
@@ -293,8 +290,8 @@ const demoHeader = computed(() => (project.value?.demo ? demoCopyFor(project.val
         :to="`/projects/${nextProject.slug}`"
         class="group flex min-w-0 flex-col items-end gap-1 text-right no-underline"
       >
-        <span class="font-mono text-[9px] tracking-[0.16em] text-slate-600">NEXT →</span>
-        <span class="truncate text-sm font-medium text-slate-400 transition group-hover:text-cyan-100">{{
+        <span class="font-mono text-[9px] tracking-[0.16em] text-dim">NEXT →</span>
+        <span class="truncate text-sm font-medium text-muted transition group-hover:text-brand-ink">{{
           nextProject.name
         }}</span>
       </router-link>
@@ -303,8 +300,10 @@ const demoHeader = computed(() => (project.value?.demo ? demoCopyFor(project.val
 
   <div v-else class="mx-auto flex min-h-[60vh] w-full max-w-3xl flex-col items-start justify-center px-5">
     <p class="eyebrow">404 / PROJECT NOT FOUND</p>
-    <h1 class="display mt-5 text-5xl text-white">{{ tr('This page has not been built.', '这一页还没被构建。') }}</h1>
-    <p class="mt-4 max-w-xl text-sm leading-7 text-slate-400">
+    <h1 class="display mt-5 text-5xl text-ink-strong">
+      {{ tr('This page has not been built.', '这一页还没被构建。') }}
+    </h1>
+    <p class="mt-4 max-w-xl text-sm leading-7 text-muted">
       {{
         tr(
           'The project you requested is not in the current matrix. Go back to the index, or check what already exists on GitHub.',

@@ -10,6 +10,23 @@
     />
     <meta name="author" content="Chenglin Du" />
     <meta name="theme-color" content="#05070f" />
+    <script>
+      // Keep this key and resolution rule in sync with src/lib/theme.ts.
+      (function () {
+        var stored = null;
+        try {
+          stored = localStorage.getItem('militai.theme');
+        } catch (error) {}
+        var manual = stored === 'light' || stored === 'dark' ? stored : null;
+        var theme = manual || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var root = document.documentElement;
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
+        root.style.backgroundColor = theme === 'light' ? '#e7e4de' : '#05070f';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = theme === 'light' ? '#e7e4de' : '#05070f';
+      })();
+    </script>
     <meta property="og:title" content="MilitAI | Militate against the odds" />
     <meta
       property="og:description"

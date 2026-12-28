@@ -31,14 +31,14 @@ function countBy(key: FilterKey) {
 <template>
   <div class="mx-auto w-full max-w-7xl px-5 pb-8 pt-12 sm:pt-16">
     <div
-      class="relative overflow-hidden rounded-[1.75rem] border border-slate-800/60 bg-[#070d1b]/70 px-6 py-10 sm:px-10 sm:py-14"
+      class="relative overflow-hidden rounded-[1.75rem] border border-line-soft bg-panel-strong/70 px-6 py-10 sm:px-10 sm:py-14"
     >
-      <div class="pointer-events-none absolute -right-28 -top-36 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -right-28 -top-36 h-80 w-80 rounded-full bg-brand/10 blur-3xl"></div>
       <div class="bg-grid pointer-events-none absolute inset-0 opacity-50"></div>
       <div class="relative">
         <p class="eyebrow">INDEX / {{ String(projects.length).padStart(2, '0') }} BUILDS</p>
-        <h1 class="display mt-5 max-w-3xl text-4xl text-white sm:text-6xl">{{ tr('Projects', '项目索引') }}</h1>
-        <p class="mt-5 max-w-2xl text-[15px] leading-8 text-slate-400">
+        <h1 class="display mt-5 max-w-3xl text-4xl text-ink-strong sm:text-6xl">{{ tr('Projects', '项目索引') }}</h1>
+        <p class="mt-5 max-w-2xl text-[15px] leading-8 text-muted">
           {{
             tr(
               'Every card opens an inspectable site: a live demo, downloadable resources, GitHub source, or an experiment that states plainly what is not done yet.',
@@ -58,17 +58,17 @@ function countBy(key: FilterKey) {
           class="inline-flex items-center gap-2 rounded-full border px-3.5 py-2 font-mono text-[10px] tracking-[0.08em] transition"
           :class="
             activeFilter === filter.key
-              ? 'border-cyan-300/45 bg-cyan-300/10 text-cyan-100'
-              : 'border-slate-700/50 bg-slate-900/30 text-slate-500 hover:border-slate-500/70 hover:text-slate-200'
+              ? 'border-brand/45 bg-brand/10 text-brand-ink'
+              : 'border-line bg-raised text-faint hover:border-line hover:text-ink'
           "
           :aria-pressed="activeFilter === filter.key"
           @click="activeFilter = filter.key"
         >
           {{ tr(filter.en, filter.zh) }}
-          <span class="text-slate-600">{{ countBy(filter.key) }}</span>
+          <span class="text-dim">{{ countBy(filter.key) }}</span>
         </button>
       </div>
-      <p class="font-mono text-[10px] tracking-[0.12em] text-slate-600">
+      <p class="font-mono text-[10px] tracking-[0.12em] text-dim">
         {{ tr('SHOWING', '显示') }} {{ String(visibleProjects.length).padStart(2, '0') }} /
         {{ String(projects.length).padStart(2, '0') }}
       </p>
@@ -79,7 +79,7 @@ function countBy(key: FilterKey) {
     </TransitionGroup>
 
     <div
-      class="mt-10 flex flex-col gap-3 border-t border-slate-800/60 pt-6 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between"
+      class="mt-10 flex flex-col gap-3 border-t border-line-soft pt-6 text-sm text-faint sm:flex-row sm:items-center sm:justify-between"
     >
       <p>
         {{
@@ -93,7 +93,7 @@ function countBy(key: FilterKey) {
         href="https://github.com/Herbariaa"
         target="_blank"
         rel="noopener"
-        class="font-mono text-[10px] tracking-[0.1em] text-cyan-200 hover:text-cyan-100"
+        class="font-mono text-[10px] tracking-[0.1em] text-brand-ink hover:text-brand-ink"
         >{{ tr('ALL REPOS ON GITHUB', '全部仓库在 GitHub') }} ↗</a
       >
     </div>

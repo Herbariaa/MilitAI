@@ -226,14 +226,14 @@ const visibleChunks = computed(() =>
   <div class="tool-shell space-y-6">
     <div
       v-if="gatewayEnabled"
-      class="flex flex-wrap items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/60 px-4 py-3 text-xs text-slate-700"
+      class="flex flex-wrap items-center gap-2 rounded-xl border border-brand-2/30 bg-brand-2/10 px-4 py-3 text-xs text-ink-soft"
       data-testid="gateway-status"
     >
       <span class="chip chip-brand">GATEWAY</span>
       <span v-if="remoteLoading">{{
         tr('Querying docrag /v1/qa through the gateway…', '正在通过网关调用 docrag /v1/qa…')
       }}</span>
-      <span v-else-if="remoteError" class="text-rose-600">{{ remoteError }}</span>
+      <span v-else-if="remoteError" class="text-danger-ink">{{ remoteError }}</span>
       <span v-else>{{
         tr(
           'docrag /v1/qa via gateway; eval tables stay in-browser.',
@@ -265,12 +265,12 @@ const visibleChunks = computed(() =>
           </div>
 
           <div class="mt-4 flex flex-wrap items-center gap-2">
-            <span class="text-xs font-medium text-slate-500">{{ tr('Examples:', '示例：') }}</span>
+            <span class="text-xs font-medium text-faint">{{ tr('Examples:', '示例：') }}</span>
             <button
               v-for="example in examples"
               :key="example.labelEn"
               type="button"
-              class="chip transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+              class="chip transition hover:border-brand-2/30 hover:bg-brand-2/10 hover:text-brand-2-ink"
               @click="pickExample(example)"
             >
               {{ tr(example.labelEn, example.labelZh) }}
@@ -278,14 +278,14 @@ const visibleChunks = computed(() =>
           </div>
 
           <div class="mt-5 flex flex-wrap items-center gap-2">
-            <span class="text-xs font-medium text-slate-500">{{ tr('Retrieval:', '检索配置：') }}</span>
-            <div class="inline-flex flex-wrap gap-1 rounded-xl bg-slate-100 p-1">
+            <span class="text-xs font-medium text-faint">{{ tr('Retrieval:', '检索配置：') }}</span>
+            <div class="inline-flex flex-wrap gap-1 rounded-xl bg-tint p-1">
               <button
                 v-for="button in configButtons"
                 :key="button.key"
                 type="button"
                 class="rounded-lg px-3 py-1.5 text-xs font-medium transition"
-                :class="isActive(button) ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'"
+                :class="isActive(button) ? 'bg-panel text-brand-2-ink shadow-sm' : 'text-faint hover:text-ink'"
                 @click="selectConfig(button.mode, button.rerank)"
               >
                 {{ tr(button.labelEn, button.labelZh) }}
@@ -293,10 +293,8 @@ const visibleChunks = computed(() =>
             </div>
           </div>
 
-          <div
-            class="mt-5 rounded-xl border border-indigo-100 bg-indigo-50/60 px-4 py-3 text-sm leading-6 text-slate-700"
-          >
-            <span class="mr-2 rounded-md bg-white px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-600"
+          <div class="mt-5 rounded-xl border border-brand-2/30 bg-brand-2/10 px-4 py-3 text-sm leading-6 text-ink-soft">
+            <span class="mr-2 rounded-md bg-panel px-1.5 py-0.5 font-mono text-[11px] font-semibold text-brand-2-ink"
               >extractive</span
             >
             {{
@@ -307,7 +305,7 @@ const visibleChunks = computed(() =>
                   : result.answer
             }}
           </div>
-          <p class="mt-2 text-xs leading-5 text-slate-500">
+          <p class="mt-2 text-xs leading-5 text-faint">
             <template v-if="gatewayEnabled">
               {{
                 tr(
@@ -330,8 +328,8 @@ const visibleChunks = computed(() =>
         <!-- Hits -->
         <section class="space-y-3">
           <div class="flex items-center justify-between px-1">
-            <h2 class="text-sm font-semibold text-slate-800">{{ tr('Retrieved chunks', '召回片段') }}</h2>
-            <span class="text-xs text-slate-500"
+            <h2 class="text-sm font-semibold text-ink">{{ tr('Retrieved chunks', '召回片段') }}</h2>
+            <span class="text-xs text-faint"
               >{{ result.hits.length }} {{ tr('hits', '条') }} · {{ chunkCount }} chunks</span
             >
           </div>
@@ -341,17 +339,17 @@ const visibleChunks = computed(() =>
               <div class="min-w-0">
                 <div class="flex items-center gap-2">
                   <span
-                    class="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-indigo-600 px-1.5 text-xs font-semibold text-white"
+                    class="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-brand-2 px-1.5 text-xs font-semibold text-ink-strong"
                     >[{{ index + 1 }}]</span
                   >
-                  <h3 class="truncate text-sm font-semibold text-slate-900">
+                  <h3 class="truncate text-sm font-semibold text-ink-strong">
                     {{ hit.chunk.title }}
-                    <span v-if="hit.chunk.heading_path" class="font-normal text-slate-500">
+                    <span v-if="hit.chunk.heading_path" class="font-normal text-faint">
                       · {{ hit.chunk.heading_path }}</span
                     >
                   </h3>
                 </div>
-                <p class="mt-1.5 font-mono text-[11px] text-slate-400">{{ hit.chunk.chunk_id }}</p>
+                <p class="mt-1.5 font-mono text-[11px] text-muted">{{ hit.chunk.chunk_id }}</p>
               </div>
               <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
                 <span v-if="hit.bm25 !== undefined" class="chip">bm25 {{ fmtScore(hit.bm25) }}</span>
@@ -362,7 +360,7 @@ const visibleChunks = computed(() =>
                 >
               </div>
             </div>
-            <p class="mt-3 text-sm leading-7 text-slate-600">{{ hit.chunk.text }}</p>
+            <p class="mt-3 text-sm leading-7 text-muted">{{ hit.chunk.text }}</p>
           </article>
         </section>
       </div>
@@ -373,10 +371,10 @@ const visibleChunks = computed(() =>
         <section class="card p-6">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold tracking-tight text-slate-950">
+              <h2 class="text-base font-bold tracking-tight text-ink-strong">
                 {{ tr('Retrieval evaluation', '检索评测') }}
               </h2>
-              <p class="mt-1 text-xs leading-5 text-slate-500">
+              <p class="mt-1 text-xs leading-5 text-faint">
                 {{
                   tr(
                     'Recomputed in-browser; qrels are labeled at document + section level.',
@@ -385,11 +383,11 @@ const visibleChunks = computed(() =>
                 }}
               </p>
             </div>
-            <div class="inline-flex shrink-0 rounded-lg bg-slate-100 p-1">
+            <div class="inline-flex shrink-0 rounded-lg bg-tint p-1">
               <button
                 type="button"
                 class="rounded-md px-2.5 py-1 text-[11px] font-medium transition"
-                :class="evalKey === 'hard' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500'"
+                :class="evalKey === 'hard' ? 'bg-panel text-brand-2-ink shadow-sm' : 'text-faint'"
                 @click="evalKey = 'hard'"
               >
                 {{ tr('Rewritten 12', '改写 12') }}
@@ -397,7 +395,7 @@ const visibleChunks = computed(() =>
               <button
                 type="button"
                 class="rounded-md px-2.5 py-1 text-[11px] font-medium transition"
-                :class="evalKey === 'standard' ? 'bg-white text-indigo-700 shadow-sm' : 'text-slate-500'"
+                :class="evalKey === 'standard' ? 'bg-panel text-brand-2-ink shadow-sm' : 'text-faint'"
                 @click="evalKey = 'standard'"
               >
                 {{ tr('Standard 26', '标准 26') }}
@@ -407,8 +405,8 @@ const visibleChunks = computed(() =>
 
           <div class="mt-4 overflow-x-auto">
             <table class="w-full min-w-[320px] text-left text-xs">
-              <thead class="text-[11px] uppercase tracking-wide text-slate-400">
-                <tr class="border-b border-slate-100">
+              <thead class="text-[11px] uppercase tracking-wide text-muted">
+                <tr class="border-b border-line">
                   <th class="py-2 pr-2 font-medium">{{ tr('Config', '配置') }}</th>
                   <th class="px-1.5 py-2 text-right font-medium">R@1</th>
                   <th class="px-1.5 py-2 text-right font-medium">R@3</th>
@@ -417,22 +415,22 @@ const visibleChunks = computed(() =>
                   <th class="py-2 pl-1.5 text-right font-medium">ms</th>
                 </tr>
               </thead>
-              <tbody class="tabular text-slate-700">
-                <tr v-for="row in evalRows" :key="row.key" class="border-b border-slate-50 last:border-0">
-                  <td class="py-2 pr-2 font-medium text-slate-800">
+              <tbody class="tabular text-ink-soft">
+                <tr v-for="row in evalRows" :key="row.key" class="border-b border-line last:border-0">
+                  <td class="py-2 pr-2 font-medium text-ink">
                     {{ evalLabels[row.key] ? tr(evalLabels[row.key].en, evalLabels[row.key].zh) : row.key }}
                   </td>
                   <td class="px-1.5 py-2 text-right">{{ fmt(row.recall1) }}</td>
                   <td class="px-1.5 py-2 text-right">{{ fmt(row.recall3) }}</td>
                   <td class="px-1.5 py-2 text-right">{{ fmt(row.recall5) }}</td>
                   <td class="px-1.5 py-2 text-right">{{ fmt(row.mrr) }}</td>
-                  <td class="py-2 pl-1.5 text-right text-slate-500">{{ row.avgLatencyMs.toFixed(3) }}</td>
+                  <td class="py-2 pl-1.5 text-right text-faint">{{ row.avgLatencyMs.toFixed(3) }}</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <p class="mt-3 text-xs leading-5 text-slate-500">
+          <p class="mt-3 text-xs leading-5 text-faint">
             {{
               tr(
                 'The table is computed live and matches the Python repo’s offline evaluation. Latency is the mean single query in this browser, not server performance. On the rewritten set, reranking lifts hybrid R@3 from 0.8333 to 0.9167 (one extra hit); the sample is small, so treat it as directional.',
@@ -445,7 +443,7 @@ const visibleChunks = computed(() =>
         <!-- Corpus -->
         <section class="card p-6">
           <div class="flex items-center justify-between gap-3">
-            <h2 class="text-base font-bold tracking-tight text-slate-950">{{ tr('Corpus chunks', '语料分块') }}</h2>
+            <h2 class="text-base font-bold tracking-tight text-ink-strong">{{ tr('Corpus chunks', '语料分块') }}</h2>
             <span class="chip">{{ chunkCount }} chunks</span>
           </div>
           <select
@@ -460,20 +458,20 @@ const visibleChunks = computed(() =>
             <div
               v-for="chunk in visibleChunks"
               :key="chunk.chunk_id"
-              class="rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-2"
+              class="rounded-lg border border-line bg-tint-strong px-3 py-2"
             >
-              <p class="font-mono text-[10px] text-slate-400">{{ chunk.chunk_id }}</p>
-              <p class="mt-0.5 text-xs font-medium text-slate-700">
+              <p class="font-mono text-[10px] text-muted">{{ chunk.chunk_id }}</p>
+              <p class="mt-0.5 text-xs font-medium text-ink-soft">
                 {{ chunk.title }}<span v-if="chunk.heading_path"> · {{ chunk.heading_path }}</span>
               </p>
-              <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-slate-500">{{ chunk.text }}</p>
+              <p class="mt-1 line-clamp-2 text-[11px] leading-5 text-faint">{{ chunk.text }}</p>
             </div>
           </div>
         </section>
 
         <section class="card p-6">
-          <h3 class="text-sm font-semibold text-slate-900">{{ tr('Implementation notes', '实现说明') }}</h3>
-          <ul class="mt-3 space-y-2 text-xs leading-5 text-slate-600">
+          <h3 class="text-sm font-semibold text-ink-strong">{{ tr('Implementation notes', '实现说明') }}</h3>
+          <ul class="mt-3 space-y-2 text-xs leading-5 text-muted">
             <li>
               ·
               {{
