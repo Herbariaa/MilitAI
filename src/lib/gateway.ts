@@ -4,6 +4,7 @@
  */
 export const gatewayUrl = (import.meta.env.VITE_GATEWAY_URL ?? '').trim().replace(/\/+$/, '');
 export const gatewayEnabled = gatewayUrl.length > 0;
+const gatewayApiKey = (import.meta.env.VITE_GATEWAY_API_KEY ?? '').trim();
 
 const CALLER_KEY = 'militai.gateway.caller';
 
@@ -45,6 +46,7 @@ export async function invokeGateway<T>(tool: string, action: string, payload: un
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
+        ...(gatewayApiKey ? { 'X-API-Key': gatewayApiKey } : {}),
         'X-Caller': callerId(),
         'X-Action': action,
       },

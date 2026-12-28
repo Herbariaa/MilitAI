@@ -9,6 +9,7 @@
 - 可选的网关模式：配置 `VITE_GATEWAY_URL` 后，docrag demo 经 `/api/tools/docrag/invoke` 调用 `/v1/qa`，投资组合 demo 经 `/api/tools/invest-opt-engine/invoke` 调用 `/v1/optimize`；请求带 `X-Action` / `X-Caller`，由网关记录调用与映射错误。
 - `src/lib/gateway.ts` 网关客户端与 `src/env.d.ts` 环境变量类型；未配置开关时完全保持原有浏览器内计算。
 - 同步更新 militai-gateway 项目文案与状态到 v0.2.0（代理转发已完成，11 个测试）。
+- 网关鉴权适配：`VITE_GATEWAY_API_KEY` 可选并自动作为 `X-API-Key` 发送；项目文案同步 gateway v0.3.0（API Key / JWT 鉴权与 17 个测试）。
 
 ## [0.4.0] - 2026-12-28
 
