@@ -32,3 +32,5 @@ jobs:
         run: pnpm build
       - name: Check build output
         run: test -f dist/index.html && test -d dist/assets/app && test -f dist/assets/brand/icon-64x64.png && test -f dist/samples/sample.docx
+      - name: Check SPA fallback and share image
+        run: test -f dist/_redirects && test -f dist/assets/brand/og-cover.png

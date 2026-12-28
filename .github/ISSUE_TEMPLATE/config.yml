@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 安全问题 / 隐私问题
+    url: mailto:dclls@foxmail.com
+    about: 请不要在公开 issue 粘贴密钥、客户数据或个人隐私。
+  - name: 项目主页
+    url: https://www.militai.top
+    about: 先看看站点与已有项目，再开 issue。

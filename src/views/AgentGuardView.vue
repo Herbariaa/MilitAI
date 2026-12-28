@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import ToolHeader from '../components/ToolHeader.vue';
 import { runDueDiligenceDemo, type DemoRun, type TraceTone } from '../lib/agentDemo';
 
 const approveSend = ref(false);
@@ -59,17 +58,7 @@ onBeforeUnmount(stopTimer);
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-6xl px-5 py-10 sm:py-14">
-    <ToolHeader
-      index="04"
-      title="Agent 护栏演练"
-      subtitle="agent-guard"
-      description="回放一个离线尽调助手：只读检索、外部登记接口瞬时失败后重试、写操作 send_memo 触发人工审批。切换审批结果，观察工具调用、预算计数和审计轨迹的变化。"
-      repo="https://github.com/Herbariaa/agent-guard"
-      post="https://herbaria.blog/posts/402-agent-guard-tool-calling/"
-      :tags="['Agent 工具调用', '人工审批 fail-closed', '运行预算', '瞬时重试', '脱敏审计轨迹']"
-    />
-
+  <div class="tool-shell space-y-6">
     <!-- Controls -->
     <section class="card p-6 sm:p-7">
       <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">

@@ -1,0 +1,40 @@
+# MilitAI Roadmap
+
+> 这是公开路线图，不是承诺清单。状态只在有可验证证据后改变。
+
+## Shipped — v0.3.0 “Against the odds”
+
+- [x] 新品牌：`MilitAI | Militate against the odds`
+- [x] 暗色实验室风格、响应式 header/footer、终端与网格视觉
+- [x] 首页项目矩阵：8 个项目卡片滑动切换（按钮 / 键盘 / 拖拽 / 触控）
+- [x] 项目索引页，按 `LIVE DEMOS` / `RESEARCH` / `BUILDING` / `WRITING` 筛选
+- [x] 8 个项目详情页：指标、故事、资源、边界、GitHub / 文章链接
+- [x] Any2MD 在线版改为浏览器内转换（DOCX / PDF 文本层 / 图片 OCR），移除 Render 依赖
+- [x] ai-prod-bench 的 Benchmark Console（生产参考 ↔ 公开合成实测）
+- [x] About 页：发起人、教育背景、工作经历、求职意向、伙伴计划
+- [x] 历史 Hash 链接兼容；Cloudflare Pages SPA fallback
+- [x] README / CONTRIBUTING / CODE_OF_CONDUCT / CHANGELOG / issue 模板
+
+## In progress
+
+- [ ] **militai-gateway**：工具代理转发 `/api/tools/{id}/invoke`、鉴权、Prometheus 指标
+- [ ] **finetune-lab**：RTX 3070 上完成 QLoRA 训练与评测，提交真实 `results/eval.json`
+- [ ] **ai-prod-bench**：vLLM serving 在 RTX 3070 上的 TTFT / TPOT / 吞吐结果
+- [ ] **Any2MD**：为图片 OCR 提供更稳定的模型托管；评估扫描版 PDF 的在线 OCR 边界
+- [ ] **CI**：在 Ubuntu runner 中运行 Playwright e2e（当前 e2e 为本地可选）
+
+## Next
+
+- [ ] 邀请第一批长期伙伴，明确项目 owner / reviewer / release 流程
+- [ ] 一个项目一个“可下载 starter pack”（runbook、配置、样例数据）
+- [ ] 中文 / 英文双语 About 与项目摘要
+- [ ] 更完整的内容索引：按主题、难度和证据类型组织 74 篇 field notes
+- [ ] 真实用户反馈驱动的修复：记录哪些页面/演示被使用，而不是只追新项目
+
+## Non-goals / guardrails
+
+- 不把培训课程代码与数据直接搬进公开仓库。
+- 不把生产公司数据、客户名、权重或私有指标放上站点。
+- 不把未跑出的训练/基准数字预填成“结果”。
+- 不为了数量堆 Demo；每个新增项目必须先说明它证明了什么、如何复现、边界在哪里。
+- 不在首页放个人求职叙事；保持“开源实验室”的公共定位，求职信息只在 About。

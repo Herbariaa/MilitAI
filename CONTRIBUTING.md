@@ -1,5 +1,14 @@
 # 参与贡献
 
+MilitAI 正在从个人作品集发展为多人维护的开源实验室。欢迎认领一个小而完整的任务，也欢迎先开 issue 讨论方向。
+
+## 开始之前
+
+- 读一遍 [README](./README.md) 的「口径边界」和 [docs/ROADMAP.md](./docs/ROADMAP.md)。
+- 不要在公开仓库里放公司代码、真实客户数据、私有指标或未脱敏配置。
+- 不确定某个项目能不能公开时，先开 issue；尤其是课程项目、训练数据、模型权重与第三方素材。
+- 行为准则见 [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)。
+
 ## 环境
 
 - Node.js 24（见 `.nvmrc`），pnpm 12.30.1（见 `package.json` 的 `packageManager`）。
@@ -9,7 +18,7 @@
 
 - `main` 保持可发布状态，禁止直接推送。
 - 一个任务一个短生命周期分支：`feat/...`、`fix/...`、`docs/...`、`chore/...`。
-- 提交信息使用 Conventional Commits，例如 `feat(docrag): add lexical rerank toggle`。
+- 提交信息使用 Conventional Commits，例如 `feat(projects): add benchmark detail`。
 - 分支落后于 `main` 时使用 rebase，不要 merge：
 
 ```bash
@@ -24,7 +33,14 @@ git push --force-with-lease
 pnpm check
 ```
 
-`pnpm check` 依次执行数值核对、类型检查、Lint、格式检查和构建。涉及界面改动时，再按 README 的说明运行 `pnpm e2e`（需要本地浏览器，Word2MD 用例依赖外部转换服务）。
+`pnpm check` 依次执行数值核对、类型检查、Lint、格式检查和构建。涉及界面改动时，再运行 `pnpm e2e`（需要本地 Edge / Chromium 与已构建的站点；Any2MD 用例现在完全在浏览器内运行，不再依赖 Render）。
+
+```bash
+pnpm build
+pnpm preview --host 127.0.0.1 --port 4173
+# 另开终端
+pnpm e2e
+```
 
 ## PR 与合并
 
@@ -37,4 +53,34 @@ pnpm check
 
 - 源码直接位于仓库根目录（`src/`、`public/`、`scripts/`）；不要提交 `dist/`、`node_modules/`、环境变量文件等生成物或本地配置。
 - 生成数据 `src/data/*.json` 由 `scripts/generate_data.py` 生成，不要手工编辑。
+- `src/data/projects.ts` 与 `src/data/posts.ts` 是手写内容清单；修改后同步检查首页统计、项目索引与 e2e 断言。
 - 算法实现修改必须保持 `pnpm verify` 的跨语言契约断言通过。
+- 新增项目：先加 `projects.ts` 条目，再补详情页 demo 映射（如需要）、资源链接与 README 矩阵；页面文案中出现的数字必须有来源或明确标为合成 / 待跑。
+- 样式：全局变量与基础组件在 `src/style.css`；工具页使用 `.tool-shell` 作用域，并保留旧工具模板的暗色兼容。
+
+## 内容口径
+
+- 生产参考、公开合成实测、Demo 结果分开写；不要用公开 benchmark 冒充生产结果。
+- 未完成项使用 `BUILDING` / `EXPERIMENT` / `待跑` 等状态，不预填指标。
+- 课程项目不直接搬运；它们只作为学习记录，不进入公开仓库。
+- 首页保持项目实验室叙事；个人求职信息只在 About 中维护，完整简历通过邮件索取，不在公开仓库放原始 PDF。
+
+## 任务类型
+
+| 类型          | 适合的贡献                                           |
+| ------------- | ---------------------------------------------------- |
+| 项目维护      | 修复一个项目子页、补充一处边界说明、更新一个过时链接 |
+| 评测 / 基准   | 增加公平的 A/B、置信区间、延迟权衡；不要只报均值     |
+| 文档 / 翻译   | README、About、项目说明与术语统一                    |
+| 设计 / 无障碍 | 键盘可达、对比度、移动端布局、prefers-reduced-motion |
+| Triage        | 复现 issue、确认环境、补充验收标准                   |
+
+## 伙伴计划
+
+MilitAI 下一阶段会邀请长期伙伴共同维护，但不提前虚构成员。若你愿意持续参与：
+
+1. 先从 1–2 个 issue 或一个独立模块开始；
+2. 在 PR 中说明你负责的范围与后续维护承诺；
+3. 维护者确认后，会在 About 与 release note 中致谢/署名。
+
+维护者：杜成林（[@Herbariaa](https://github.com/Herbariaa)）。

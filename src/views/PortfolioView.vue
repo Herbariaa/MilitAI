@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import ToolHeader from '../components/ToolHeader.vue';
 import presetsData from '../data/portfolio_presets.json';
 import { solveMeanVariance, traceFrontier, type OptimizationResult } from '../lib/optimizer';
 
@@ -130,17 +129,7 @@ const chart = computed(() => {
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-6xl px-5 py-10 sm:py-14">
-    <ToolHeader
-      index="03"
-      title="投资组合优化"
-      subtitle="invest-opt-engine"
-      description="带预算约束与单资产上下限的均值-方差优化：调整风险厌恶系数和权重上限，查看最优权重、有效前沿与收敛指标。算法是 Python 仓库的 TypeScript 移植，在浏览器内计算。"
-      repo="https://github.com/Herbariaa/invest-opt-engine"
-      post="https://herbaria.blog/posts/401-invest-opt-engine-python-cpp/"
-      :tags="['均值-方差', '箱约束投影', 'FISTA', 'KKT 残差', '合成数据']"
-    />
-
+  <div class="tool-shell">
     <div class="grid gap-6 lg:grid-cols-[0.78fr_1.22fr]">
       <!-- Controls -->
       <aside class="space-y-5">
@@ -340,7 +329,7 @@ const chart = computed(() => {
                     :x2="chart.W - chart.padR"
                     :y1="tick.y"
                     :y2="tick.y"
-                    stroke="#eef1f7"
+                    stroke="#1e293b"
                     stroke-width="1"
                   />
                   <text :x="chart.padL - 8" :y="tick.y + 3.5" text-anchor="end" font-size="10" fill="#94a3b8">
@@ -353,7 +342,7 @@ const chart = computed(() => {
                     :x2="tick.x"
                     :y1="chart.padT"
                     :y2="chart.H - chart.padB"
-                    stroke="#eef1f7"
+                    stroke="#1e293b"
                     stroke-width="1"
                   />
                   <text :x="tick.x" :y="chart.H - chart.padB + 16" text-anchor="middle" font-size="10" fill="#94a3b8">
@@ -367,7 +356,7 @@ const chart = computed(() => {
                 :x2="chart.padL"
                 :y1="chart.padT"
                 :y2="chart.H - chart.padB"
-                stroke="#cbd5e1"
+                stroke="#334155"
                 stroke-width="1"
               />
               <line
@@ -375,14 +364,14 @@ const chart = computed(() => {
                 :x2="chart.W - chart.padR"
                 :y1="chart.H - chart.padB"
                 :y2="chart.H - chart.padB"
-                stroke="#cbd5e1"
+                stroke="#334155"
                 stroke-width="1"
               />
               <!-- frontier -->
               <polyline
                 :points="chart.line"
                 fill="none"
-                stroke="#6366f1"
+                stroke="#818cf8"
                 stroke-width="2.5"
                 stroke-linejoin="round"
                 stroke-linecap="round"
@@ -393,8 +382,8 @@ const chart = computed(() => {
                 :cx="dot.cx"
                 :cy="dot.cy"
                 r="3.2"
-                fill="#fff"
-                stroke="#6366f1"
+                fill="#0b1224"
+                stroke="#818cf8"
                 stroke-width="2"
               />
               <!-- current -->
@@ -402,8 +391,8 @@ const chart = computed(() => {
                 :cx="chart.current.cx"
                 :cy="chart.current.cy"
                 r="6"
-                fill="#fff"
-                stroke="#f43f5e"
+                fill="#0b1224"
+                stroke="#fb7185"
                 stroke-width="3"
               />
               <text :x="chart.padL" :y="chart.H - 6" font-size="10" fill="#94a3b8">年化波动率 →</text>

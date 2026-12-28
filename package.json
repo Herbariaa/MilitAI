@@ -1,7 +1,7 @@
 {
   "name": "militai-platform",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "engines": {
     "node": ">=24"
@@ -20,6 +20,11 @@
     "check": "pnpm verify && pnpm typecheck && pnpm lint && pnpm format:check && pnpm build"
   },
   "dependencies": {
+    "mammoth": "^1.13.1",
+    "pdfjs-dist": "^6.5.438",
+    "tesseract.js": "^7.0.0",
+    "turndown": "^7.2.5",
+    "turndown-plugin-gfm": "^1.0.2",
     "vue": "^3.5.48",
     "vue-router": "^4.6.5"
   },
@@ -27,6 +32,7 @@
     "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
+    "@types/turndown": "^5.0.6",
     "@vitejs/plugin-vue": "^6.1.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",

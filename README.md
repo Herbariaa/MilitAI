@@ -1,135 +1,230 @@
-# MilitAI
+# MilitAI | Militate against the odds
 
-开源 AI 工具集，在线地址：**https://www.militai.top**
+[![ci](https://github.com/Herbariaa/MilitAI/actions/workflows/ci.yml/badge.svg)](https://github.com/Herbariaa/MilitAI/actions/workflows/ci.yml)
+![Vue 3](https://img.shields.io/badge/Vue-3-42b883)
+![Vite](https://img.shields.io/badge/Vite-8-646cff)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38bdf8)
+![License](https://img.shields.io/badge/license-MIT-22c55e)
 
-MilitAI 把几个独立项目整理成可以直接在浏览器里试用的工具。当前版本是纯静态站点（Vue 3 + Vite + TypeScript + Tailwind CSS），检索、优化和 Agent 护栏的算法由 Python 仓库移植为 TypeScript，在浏览器内运行；Word2MD 调用现有的转换服务。
+> 把 AI 做成能被运行、评测与复现的系统。
 
-> 演示语料、公司与数据均为合成或虚构内容，不来自真实机构；投资组合优化页面仅用于演示算法，不构成投资建议。
+**MilitAI** 是一个长期主义的开源 AI 工程实验室。它把数学模型、算法工程与 LLM 应用做成可在线验证的作品：一个暗色项目矩阵、八个项目子页、四个浏览器内 Demo，以及一份把生产参考与公开合成基准分开写的性能记录。
 
-## 在线工具
+在线地址：**[www.militai.top](https://www.militai.top/)**
 
-| 工具             | 路由                  | 源码                                                                | 说明                                                                                                                  |
-| ---------------- | --------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Word 转 Markdown | `#/tools/word2md`     | [word2md-online](https://github.com/Herbariaa/word2md-online)       | 上传 `.docx`（≤10 MB），保留标题、表格与段落结构，输出 Markdown；图片由原服务上传到图床并替换为链接                   |
-| 文档检索问答     | `#/tools/docrag`      | [docrag](https://github.com/Herbariaa/docrag)                       | 8 篇投研示例文档、40 个 chunk；BM25 与特征哈希向量的 RRF 融合检索，可开关词面重排，展示引用片段与两套评测集的实时结果 |
-| 投资组合优化     | `#/tools/portfolio`   | [invest-opt-engine](https://github.com/Herbariaa/invest-opt-engine) | 带预算约束与单资产上限的均值-方差优化：箱约束投影 + FISTA，展示权重、有效前沿、KKT 残差与 Python / C++ 基准           |
-| Agent 护栏演练   | `#/tools/agent-guard` | [agent-guard](https://github.com/Herbariaa/agent-guard)             | 回放尽调助手：只读检索、外部接口瞬时失败后重试、写操作审批；切换审批结果查看 trace、预算计数与 outbox 变化            |
+![MilitAI 首页预览](./docs/home-preview.png)
 
-相关实现说明：
+---
 
-- [一个可评测的中文 RAG 实现：分块、RRF 与重排](https://herbaria.blog/posts/400-docrag-rag-evaluation/)
-- [用 Python 和 C++ 实现带约束的均值-方差优化](https://herbaria.blog/posts/401-invest-opt-engine-python-cpp/)
-- [工具调用型 Agent 的运行时检查：审批、预算、重试与审计](https://herbaria.blog/posts/402-agent-guard-tool-calling/)
+## 从这里开始
+
+| 入口     | 链接                                                         | 你会看到                             |
+| -------- | ------------------------------------------------------------ | ------------------------------------ |
+| 项目矩阵 | [www.militai.top/projects](https://www.militai.top/projects) | 8 个项目的卡片索引与状态筛选         |
+| 首页     | [www.militai.top](https://www.militai.top/)                  | 卡片滑动切换、能力链路、精选写作     |
+| 关于我们 | [www.militai.top/about](https://www.militai.top/about)       | 发起人、求职方向、工作方式与伙伴计划 |
+| GitHub   | [github.com/Herbariaa](https://github.com/Herbariaa)         | 源码、issues、benchmark 原始数据     |
+
+旧版 Hash 链接（如 `/#/tools/docrag`）仍会在浏览器中重定向到新路径；无需改收藏夹。
+
+---
+
+## 项目矩阵
+
+| #   | 项目                                                                    | 现场               | 状态         | 核心证据                                                         |
+| --- | ----------------------------------------------------------------------- | ------------------ | ------------ | ---------------------------------------------------------------- |
+| 01  | [Any2MD](https://www.militai.top/projects/any2md)                       | 浏览器内转换       | `LIVE DEMO`  | DOCX / PDF 文本层 / 图片 OCR；文件不上传                         |
+| 02  | [docrag](https://www.militai.top/projects/docrag)                       | 实时检索与评测     | `LIVE DEMO`  | 8 docs / 40 chunks；困难集 R@3 0.8333 → 0.9167；16 tests         |
+| 03  | [invest-opt-engine](https://www.militai.top/projects/invest-opt-engine) | 实时优化与前沿图   | `LIVE DEMO`  | 23 tests；Python → C++ 6.41×（8 资产示例）；KKT 残差 < 1e-9      |
+| 04  | [agent-guard](https://www.militai.top/projects/agent-guard)             | 审批与 trace 回放  | `LIVE DEMO`  | 27 tests；审批 fail-closed；30 / 32 条 trace 事件                |
+| 05  | [ai-prod-bench](https://www.militai.top/projects/ai-prod-bench)         | Benchmark 控制台   | `BENCHMARK`  | CUDA 69.80×、RAG +0.070、TensorRT 1.0014×（合成实测）；vLLM 待跑 |
+| 06  | [militai-gateway](https://www.militai.top/projects/militai-gateway)     | Runbook 与构建状态 | `BUILDING`   | Spring Boot 3.3 / Java 17；v0.1.0；4 tests；代理与鉴权未实现     |
+| 07  | [finetune-lab](https://www.militai.top/projects/finetune-lab)           | Runbook 与实验状态 | `EXPERIMENT` | QLoRA 4-bit NF4；5 tests；真实 GPU 结果待跑                      |
+| 08  | [Herbaria's Blog](https://www.militai.top/projects/herbariaa-blog)      | 精选文章入口       | `LIVE SITE`  | 74 篇文章；项目复盘 400–408                                      |
+
+### 口径边界
+
+- **在线 Demo**：浏览器内运行，不上传文件；演示数据为合成或虚构内容。
+- **生产参考**：来自公司项目，代码与数据不公开，不能在站点上复现；CUDA 15min→2min、TensorRT 8.5→4.2ms、RAG Recall@5 0.72→0.86 属于这一类。
+- **公开合成基准**：ai-prod-bench 中的 RTX 3070 / M4 Pro 实测，使用与生产不同的合成负载；两套数字不合并、不互证。
+- **in progress**：gallery 与 about 页面明确标注 `BUILDING` / `EXPERIMENT` / 待跑，不把 roadmap 写成已完成。
+
+---
 
 ## 当前实现
 
 ```text
 浏览器
-  └─ Vue 3 + Vite + TypeScript + Tailwind CSS 4（Hash 路由，静态托管）
-        ├─ Word2MD 页面 → POST https://word2md-online.onrender.com/convert（FastAPI）
-        ├─ docrag 页面 → src/lib/rag.ts（BM25 / 哈希向量 / RRF / 词面重排 / 抽取式回答 / 评测）
-        ├─ 投资组合页面 → src/lib/optimizer.ts（箱约束投影 / 幂迭代 / FISTA / 有效前沿）
-        └─ Agent 护栏页面 → src/lib/agentDemo.ts（与 examples/due_diligence_demo.py 对应的确定性回放）
+  └─ Vue 3 + Vue Router 4 + Vite 8 + TypeScript 5.9 + Tailwind CSS 4
+        ├─ /                       项目矩阵首页（卡片滑动、能力链路、写作）
+        ├─ /projects               项目索引（按状态筛选）
+        ├─ /projects/:slug         项目详情 + 在线 Demo / Runbook / 基准控制台
+        ├─ /about                  关于我们、发起人与伙伴计划
+        ├─ Any2MD  /projects/any2md
+        │     └─ src/lib/convert.ts → mammoth + Turndown + pdf.js + Tesseract.js
+        │        DOCX / PDF 文本层 / 图片 OCR 全部在浏览器内处理
+        ├─ docrag  /projects/docrag
+        │     └─ src/lib/rag.ts（BM25 / 特征哈希 / RRF / 重排 / 抽取式回答 / 评测）
+        ├─ invest-opt-engine /projects/invest-opt-engine
+        │     └─ src/lib/optimizer.ts（箱约束投影 / 幂迭代 / FISTA / 有效前沿）
+        └─ agent-guard /projects/agent-guard
+              └─ src/lib/agentDemo.ts（与 Python 示例对应的确定性回放）
 ```
 
-- 构建产物输出到根目录的 `dist/`（不提交到 Git）：`index.html`、`assets/app/*`（带 hash 的 JS/CSS）、`assets/brand/`、`samples/sample.docx`，由 Cloudflare Pages 在构建时生成。
-- 构建流程会把 `public/` 拷贝到 `dist/`（品牌图标与示例 docx）。
-- 本阶段没有后端、数据库或用户系统；所有检索、优化、护栏逻辑都在浏览器内完成，不收集用户输入。Word2MD 的文件直接发送到 Word2MD 服务，不经过本站服务器。
+- **没有后端、数据库或用户系统。** 当前主站是纯静态 SPA；所有在线交互在浏览器内完成。
+- **Any2MD 不再依赖 Render。** 在线页面处理 DOCX、PDF 文本层与图片 OCR；音频 / 视频转写仍由独立 Python 项目与本地安装包提供。
+- **首次图片 OCR** 会在浏览器内加载 Tesseract.js 的中英文模型（需联网下载模型）；文件本身不上传。
+- **路由**使用 `createWebHistory()`；`public/_redirects` 为 Cloudflare Pages 提供 SPA fallback，`src/router.ts` 兼容旧 Hash 路径。
+
+### Any2MD 在线边界
+
+| 能力            | 在线页面                              | 本地 Any2MD                        |
+| --------------- | ------------------------------------- | ---------------------------------- |
+| DOCX → Markdown | 支持（保留标题 / 列表 / 表格 / 链接） | 支持                               |
+| PDF → Markdown  | 提取文本层；扫描页提示改用本地 OCR    | 文本层 + RapidOCR                  |
+| 图片 OCR        | Tesseract.js（chi_sim + eng）         | RapidOCR                           |
+| 音频 / 视频     | 不提供                                | faster-whisper + ffmpeg + 抽帧 OCR |
+| 文件离开设备    | 不离开                                | 不离开                             |
+
+---
 
 ## 本地开发
 
+要求：Node.js 24（见 `.nvmrc`）与 pnpm 12.30.1。
+
 ```bash
 pnpm install
-pnpm dev          # http://127.0.0.1:5173
+pnpm dev              # http://127.0.0.1:5173
 
-pnpm verify       # 数值与逻辑核对：与 Python 仓库的结果逐项比对
-pnpm typecheck    # vue-tsc 类型检查
-pnpm lint         # ESLint
-pnpm format       # Prettier 格式化
-pnpm build        # 类型检查 + 构建，产物写入 dist/
-pnpm check        # verify + typecheck + lint + format:check + build
+pnpm verify           # 核对浏览器端算法与 Python 参考结果
+pnpm typecheck        # vue-tsc
+pnpm lint             # ESLint
+pnpm format           # Prettier write
+pnpm format:check     # Prettier check
+pnpm build            # 类型检查 + 生产构建（输出 dist/）
+pnpm check            # verify + typecheck + lint + format:check + build
 ```
 
-可选的端到端冒烟测试（需要本地静态服务器与 Edge / Chromium）：
+### 浏览器冒烟测试
+
+`pnpm e2e` 需要本地浏览器与一个正在运行的 `dist/`：
 
 ```bash
 pnpm build
-pnpm preview --host 127.0.0.1 --port 4173   # 或 python3 -m http.server 4173 --bind 127.0.0.1 -d dist
-
+pnpm preview --host 127.0.0.1 --port 4173
 # 另开终端
-pnpm e2e                      # 可用 BROWSER_PATH / BASE_URL 覆盖默认值
+pnpm e2e
 ```
 
-重新生成演示数据（需要 numpy，并假设 docrag 与 invest-opt-engine 仓库位于同级工作区）：
+它覆盖：新品牌标题、8 张卡片轮播与点击、旧 Hash 路由重定向、docrag 的检索与评测、invest-opt-engine 的预设与滑杆、agent-guard 的审批分支、Any2MD 的本地 DOCX 转换（并断言不请求 Render）、benchmark 标签切换、项目筛选与关于页。可用 `BASE_URL` / `BROWSER_PATH` 覆盖默认值。E2E 目前是本地可选检查，不在 CI 中运行。
 
-```bash
-python scripts/generate_data.py
-```
+### `pnpm verify`
 
-### 已做的核对
+`scripts/verify.ts` 保留跨语言数值契约：8 篇语料切分为 40 个 chunk；抽取式回答与重排行为；8 资产优化示例的权重、迭代和目标值；Agent 回放的事件序号。修改算法时必须先解释为什么改动契约，不能为了让测试通过而放宽期望。
 
-`pnpm verify` 检查以下内容，全部通过：
+### 数据生成
 
-- 8 篇语料切分为 40 个 chunk，chunk id 顺序与 Python 实现一致；
-- 查询「最大回撤怎么衡量」的抽取式回答与引用片段和 Python 实现完全一致；改写查询的命中变化也与 Python 一致（重排会把该条相关的 `04_compliance#001` 从第 1 位降到第 2 位）；
-- 8 资产示例（λ=2，上限 0.35）6 次迭代收敛，权重为 `[0, 0, 0, 0.35, 0, 0.3, 0, 0.35]`，目标值 `-0.40988063458789376`，与 Python / C++ 仓库示例一致；
-- Agent 演练：审批拒绝时 steps=7、tool_calls=7、outbox=0；审批通过时 steps=7、tool_calls=8、outbox=1；`query_registry` 三次尝试的 seq 为 19 / 21 / 23，与 Python 示例 trace 一致。
+`src/data/*.json` 中的语料、查询与组合预设由 `scripts/generate_data.py` 从同级开源仓库生成；`src/data/projects.ts` 与 `src/data/posts.ts` 是手写的内容清单。不要手改生成的 JSON。
 
-浏览器端到端测试覆盖：首页、四个工具的交互（检索模式切换、预设与滑杆、审批切换、Word2MD 上传转换）以及关于页；没有控制台或页面错误。
+---
+
+## 部署（Cloudflare Pages）
+
+| 配置项            | 值                                        |
+| ----------------- | ----------------------------------------- |
+| Production branch | `main`                                    |
+| Root directory    | 留空（仓库根目录）                        |
+| Build command     | `pnpm verify && pnpm build`               |
+| Output directory  | `dist`                                    |
+| Environment       | `NODE_VERSION=24`、`PNPM_VERSION=12.30.1` |
+| 自定义域名        | `www.militai.top`                         |
+
+`dist/` 由构建生成、不提交到 Git。SPA 的深层链接由 `public/_redirects` 回退到 `index.html`。
+
+---
 
 ## 项目结构
 
 ```text
 .
-├── index.html                 # Vite 源码入口
-├── package.json               # 根目录依赖与脚本
-├── pnpm-lock.yaml
-├── eslint.config.mjs          # ESLint 9 flat config
-├── .prettierrc.json
+├── index.html                 # 新品牌 head、OG / SEO、noscript fallback
+├── public/
+│   ├── _redirects             # Cloudflare Pages SPA fallback
+│   ├── samples/sample.docx    # Any2MD 示例文件
+│   └── assets/brand/          # 品牌图标与分享封面
 ├── src/
-│   ├── views/                 # Home / Word2MD / docrag / Portfolio / AgentGuard / About
-│   ├── lib/                   # rag.ts / optimizer.ts / agentDemo.ts
-│   ├── data/                  # 语料、评测查询、组合优化预设（由脚本生成）
-│   ├── components/            # ToolHeader
-│   └── App.vue · main.ts · router.ts · style.css
+│   ├── App.vue                # 全局 header / footer / mobile nav
+│   ├── router.ts              # history 路由 + 旧 hash 兼容
+│   ├── style.css              # 暗色主题、卡片、轮播、终端与 tool-shell 适配
+│   ├── data/
+│   │   ├── projects.ts        # 8 个项目的事实、指标、资源与状态
+│   │   ├── posts.ts           # 6 篇精选文章
+│   │   └── *.json             # 生成的数据（不要手改）
+│   ├── components/
+│   │   ├── ProjectCarousel.vue
+│   │   ├── ProjectCard.vue
+│   │   ├── ProjectCover.vue
+│   │   ├── BenchmarkPanel.vue
+│   │   ├── RunbookPanel.vue
+│   │   ├── BlogPanel.vue
+│   │   └── DemoLoader.vue
+│   ├── views/
+│   │   ├── HomeView.vue
+│   │   ├── ProjectsView.vue
+│   │   ├── ProjectDetailView.vue
+│   │   ├── AboutView.vue
+│   │   ├── Word2MdView.vue    # 浏览器版 Any2MD
+│   │   ├── DocragView.vue
+│   │   ├── PortfolioView.vue
+│   │   └── AgentGuardView.vue
+│   └── lib/
+│       ├── convert.ts         # DOCX / PDF / image → Markdown
+│       ├── rag.ts
+│       ├── optimizer.ts
+│       └── agentDemo.ts
 ├── scripts/
-│   ├── generate_data.py       # 从 docrag / invest-opt-engine 生成前端数据
-│   ├── verify.ts              # 数值与逻辑核对
-│   └── e2e.mjs                # Playwright-core 端到端冒烟测试
-├── public/                    # 品牌图标、示例 docx
-├── dist/                      # 构建产物（gitignored）
-├── vite.config.ts             # outDir 指向 dist
-├── tsconfig.json
-├── CONTRIBUTING.md            # 分支、PR、提交规范
-└── .github/workflows/ci.yml   # pnpm verify / typecheck / lint / format:check / build
+│   ├── verify.ts              # 跨语言数值契约
+│   ├── e2e.mjs                # Playwright smoke test
+│   └── generate_data.py
+├── docs/
+│   ├── ROADMAP.md
+│   └── …                      # 贡献、发布与边界说明
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── CHANGELOG.md
+└── .github/                   # CI、PR 与 issue 模板
 ```
 
-## 部署（Cloudflare Pages）
+---
 
-站点是纯静态页面，直接由 Cloudflare Pages 托管，不需要 Cloudflare Worker。Pages 项目设置：
+## 设计原则
 
-- Production branch：`main`
-- Root directory：留空（仓库根目录）
-- Build command：`pnpm verify && pnpm build`
-- Build output directory：`dist`
-- 环境变量：`NODE_VERSION=24`、`PNPM_VERSION=12.30.1`
-- 自定义域名：`www.militai.top`
+1. **可运行 > 可讲述**：能力要有可点开的现场。
+2. **可复现 > 只截图**：数据、脚本、口径与失败分析一起公开；生产与合成不混写。
+3. **长期维护 > 一次性发布**：内容有版本，接口有 contract，贡献有流程。
 
-构建产物在 Pages 上生成，不再提交到 Git；仓库根目录只保留源码与配置。
+视觉上使用暗色实验室、终端与网格语言，与 [GitHub 主页](https://github.com/Herbariaa) 的工程展示保持同一套气质。页面上的姓名、求职方向与经历只放在“关于我们”，首页保持项目实验室的公共叙事。
 
-## 技术栈
+---
 
-**当前已使用（本仓库）**
+## 协作与长期维护
 
-- 前端：Vue 3、Vue Router 4、Vite、TypeScript、Tailwind CSS 4
-- 算法（TypeScript 移植）：Okapi BM25、TF-IDF 特征哈希、RRF、词面重排、FISTA + 自适应重启、箱约束 + 单纯形投影、Agent 运行时检查
-- 配套 Python 仓库：FastAPI、NumPy、C++17、ctypes、pytest、Dockerfile、GitHub Actions
+MilitAI 由 [杜成林（@Herbariaa）](https://github.com/Herbariaa) 发起，正在从个人作品集演进为多人维护的开源实验室。当前不虚构团队成员；伙伴计划与协作方式见 [About](https://www.militai.top/about) 与 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
-**规划中（尚未实现，不在当前站点中）**
+- 提交前：`pnpm check` + `pnpm e2e`（涉及 UI 时）
+- 认领任务：GitHub Issues，优先选择有明确范围与验收标准的小任务
+- 贡献方式：项目维护、评测/基准、文档/翻译、设计/无障碍、Issue triage
+- 行为准则：[CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+- 路线图：[docs/ROADMAP.md](./docs/ROADMAP.md)
+- 版本记录：[CHANGELOG.md](./CHANGELOG.md)
 
-- 第二阶段：Spring Boot 网关（用户、工具注册、限流、调用记录）、MySQL、Redis、Elasticsearch、FastAPI 工具服务容器化、Docker Compose 本地编排
-- 后续：Kubernetes、Prometheus / Grafana、对象存储、OCR / 版面解析工具（docparse）、按用户自带 Key 的 LLM 功能
+### 为什么没有把课程项目搬上来
 
-## 历史
+工作区里的 SGG 项目来自培训课程，代码、讲义与部分数据版权归课程方；直接开源会带来版权风险，也可能稀释“自己实现的原创作品”的可信度。本站只展示原创项目与可公开验证的实现；课程方向只作为学习轨迹保留在本地知识库中。
 
-MilitAI 最初是一个静态旅行主题落地页，2026-12 起改造为 AI 工具集平台。旧的旅行模板文件已移除。
+---
+
+## 许可
+
+[MIT](./LICENSE) © 2026 Chenglin Du

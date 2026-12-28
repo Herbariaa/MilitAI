@@ -1,426 +1,397 @@
 <script setup lang="ts">
-function scrollToTools() {
-  document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
+import ProjectCarousel from '../components/ProjectCarousel.vue';
+import { liveCount, projects } from '../data/projects';
+import { writingPieces } from '../data/posts';
 
-interface ToolCard {
-  no: string;
-  name: string;
-  en: string;
-  desc: string;
-  tags: string[];
-  path: string;
-  repo: string;
-  post?: string;
-  mark: string;
-  accent: string;
-}
+const testedRepos = 7;
+const articles = 74;
 
-const tools: ToolCard[] = [
+const stats = [
+  { value: String(projects.length).padStart(2, '0'), label: '开源作品', note: 'OPEN-SOURCE BUILDS' },
+  { value: String(liveCount).padStart(2, '0'), label: '在线工具', note: 'LIVE DEMOS' },
+  { value: String(testedRepos).padStart(2, '0'), label: '测试仓库', note: 'TESTED + CI' },
+  { value: String(articles).padStart(2, '0'), label: '技术文章', note: 'FIELD NOTES' },
+];
+
+const tokens = [
+  'MATHEMATICAL OPTIMIZATION',
+  'RAG',
+  'CUDA',
+  'TENSORRT',
+  'VLLM',
+  'LLM AGENTS',
+  'FASTAPI',
+  'SPRING BOOT',
+  'VUE 3',
+  'DOCUMENT INTELLIGENCE',
+  'EVALUATION',
+  'OPEN SOURCE',
+];
+
+const capabilities = [
   {
     no: '01',
-    name: '任意文件转 Markdown',
-    en: 'Any2MD',
-    desc: '上传 DOCX / PDF / 图片 / 音频 / 视频，输出可继续处理的 Markdown。支持 OCR 与语音转写，并提供本地安装包。',
-    tags: ['Python', 'FastAPI', 'OCR', 'faster-whisper'],
-    path: '/tools/word2md',
-    repo: 'https://github.com/Herbariaa/any2md',
-    mark: 'A',
-    accent: 'from-sky-500 to-blue-600',
+    en: 'INGEST',
+    zh: '数据入口',
+    title: '把非结构化文档，变成可检索的 Markdown。',
+    body: 'DOCX 保留标题、表格与段落结构；PDF 提取文本层；图片做 OCR。在线即用，也能本地私有化。',
+    to: '/projects/any2md',
+    tags: ['Any2MD', 'Browser-native', 'Local OCR'],
+    accent: '#22d3ee',
   },
   {
     no: '02',
-    name: '文档检索问答',
-    en: 'docrag',
-    desc: '在 8 篇投研示例文档里做 BM25 与特征哈希向量的 RRF 融合检索，可开关重排，查看引用片段和两套评测集的结果。',
-    tags: ['BM25', '向量检索', 'RRF', '重排'],
-    path: '/tools/docrag',
-    repo: 'https://github.com/Herbariaa/docrag',
-    post: 'https://herbaria.blog/posts/400-docrag-rag-evaluation/',
-    mark: 'R',
-    accent: 'from-indigo-500 to-violet-600',
+    en: 'RETRIEVE',
+    zh: '检索与评测',
+    title: '把 RAG 的每一层，变成可消融的实验。',
+    body: '分块、BM25、向量、RRF、重排和引用回答全部可开关；Recall@K / MRR 与延迟一起报告。',
+    to: '/projects/docrag',
+    tags: ['docrag', 'ai-prod-bench', 'BM25 + RRF'],
+    accent: '#818cf8',
   },
   {
     no: '03',
-    name: '投资组合优化',
-    en: 'invest-opt-engine',
-    desc: '调整风险厌恶系数和单资产权重上限，用 FISTA 求解带约束的均值-方差模型，查看资产权重、有效前沿和收敛指标。',
-    tags: ['FISTA', '凸优化', 'NumPy', 'C++'],
-    path: '/tools/portfolio',
-    repo: 'https://github.com/Herbariaa/invest-opt-engine',
-    post: 'https://herbaria.blog/posts/401-invest-opt-engine-python-cpp/',
-    mark: 'Σ',
-    accent: 'from-emerald-500 to-teal-600',
+    en: 'OPTIMIZE',
+    zh: '数值优化与加速',
+    title: '从目标函数，到 C++ / CUDA 的可交付实现。',
+    body: '箱约束投影、FISTA、Python/C++ 对拍，以及生产参考与合成 benchmark 的清晰边界。',
+    to: '/projects/invest-opt-engine',
+    tags: ['invest-opt-engine', 'ai-prod-bench', 'FISTA'],
+    accent: '#34d399',
   },
   {
     no: '04',
-    name: 'Agent 护栏演练',
-    en: 'agent-guard',
-    desc: '回放「星河精密」尽调助手：切换审批通过或拒绝，观察工具调用、外部接口重试、预算计数与脱敏审计轨迹。',
-    tags: ['Agent', '工具调用', '人工审批', '审计轨迹'],
-    path: '/tools/agent-guard',
-    repo: 'https://github.com/Herbariaa/agent-guard',
-    post: 'https://herbaria.blog/posts/402-agent-guard-tool-calling/',
-    mark: 'A',
-    accent: 'from-orange-500 to-rose-500',
+    en: 'GOVERN',
+    zh: '运行时治理',
+    title: '让 Agent 的每个动作，都留下可审计的边界。',
+    body: '风险分级、fail-closed 审批、预算、仅瞬时错误可重试，以及脱敏 JSONL 轨迹。',
+    to: '/projects/agent-guard',
+    tags: ['agent-guard', 'militai-gateway', 'Human-in-the-loop'],
+    accent: '#fb7185',
   },
 ];
 
-const currentStack = ['Vue 3', 'Vite', 'TypeScript', 'Tailwind CSS 4', 'BM25 + RRF', 'FISTA', 'Guardrails'];
-const repoStack = ['Python', 'FastAPI', 'NumPy', 'C++17', 'ctypes', 'pytest', 'Dockerfile', 'GitHub Actions'];
-const nextStack = [
-  'Spring Boot 网关',
-  'MySQL',
-  'Redis',
-  'Elasticsearch',
-  'Docker Compose / K8s',
-  'Prometheus / Grafana',
-  'OCR / 版面解析',
-  'CUDA / TensorRT / vLLM',
-];
-
-const posts = [
-  {
-    title: '一个可评测的中文 RAG 实现：分块、RRF 与重排',
-    desc: '8 篇合成文档、38 条查询，两种检索模式的对照结果与已知限制。',
-    url: 'https://herbaria.blog/posts/400-docrag-rag-evaluation/',
-  },
-  {
-    title: '用 Python 和 C++ 实现带约束的均值-方差优化',
-    desc: '投影梯度、FISTA 重启、双实现对拍，以及 6.41× 加速背后的条件。',
-    url: 'https://herbaria.blog/posts/401-invest-opt-engine-python-cpp/',
-  },
-  {
-    title: '工具调用型 Agent 的运行时检查：审批、预算、重试与审计',
-    desc: '把权限、审批、预算和重试做成模型之外的代码层。',
-    url: 'https://herbaria.blog/posts/402-agent-guard-tool-calling/',
-  },
-];
+const featuredWriting = writingPieces[0];
+const moreWriting = writingPieces.slice(1);
+const marqueeTokens = [...tokens, ...tokens];
 </script>
 
 <template>
-  <div>
-    <!-- Hero -->
-    <section class="relative overflow-hidden border-b border-slate-200/70 bg-[#f7f8fc]">
-      <div class="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true"></div>
-      <div class="hero-blob left-[-10%] top-[-18%] h-80 w-80 bg-indigo-300/60" aria-hidden="true"></div>
-      <div class="hero-blob right-[-6%] top-[10%] h-96 w-96 bg-cyan-200/70" aria-hidden="true"></div>
-      <div
-        class="pointer-events-none absolute bottom-[-25%] left-[35%] h-72 w-72 rounded-full bg-violet-200/60 blur-[90px]"
-        aria-hidden="true"
-      ></div>
-
-      <div
-        class="relative mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-16 pt-16 lg:grid-cols-[1.15fr_0.85fr] lg:pb-24 lg:pt-24"
-      >
-        <div class="rise">
-          <div
-            class="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white/85 px-3 py-1 text-xs font-medium text-indigo-600 shadow-sm"
+  <div class="overflow-hidden">
+    <section class="relative mx-auto w-full max-w-7xl px-5 pb-16 pt-14 sm:pt-20 lg:pb-24 lg:pt-24">
+      <div class="relative grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+        <div class="relative z-10">
+          <p class="eyebrow rise">OPEN-SOURCE AI ENGINEERING LAB / EST. 2026</p>
+          <h1
+            class="display rise mt-7 text-[3.3rem] text-white sm:text-[4.8rem] lg:text-[5.7rem]"
+            style="animation-delay: 60ms"
           >
-            <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-            开源 · 可复现 · 浏览器内运行
-          </div>
-          <h1 class="mt-6 text-4xl font-bold leading-[1.14] tracking-tight text-slate-950 sm:text-5xl lg:text-[3.4rem]">
-            把 AI 工程做成<br />
-            <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 bg-clip-text text-transparent"
-              >可以直接上手的工具</span
-            >
+            <span class="block">Militate against</span>
+            <span class="gradient-text block">the odds.</span>
           </h1>
-          <p class="mt-6 max-w-xl text-[15px] leading-8 text-slate-600 sm:text-base">
-            MilitAI 是杜成林的开源 AI 工具集：文档转换、检索问答、组合优化和 Agent
-            护栏。每个工具都可以在线试用，并附源码、实测数据与实现说明。
-          </p>
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <button type="button" class="btn btn-primary" @click="scrollToTools">
-              浏览工具
-              <span aria-hidden="true">↓</span>
-            </button>
-            <a href="https://github.com/Herbariaa" target="_blank" rel="noopener" class="btn btn-secondary"
-              >GitHub 主页 ↗</a
-            >
-            <a href="https://herbaria.blog" target="_blank" rel="noopener" class="btn btn-ghost">技术博客 ↗</a>
-          </div>
-        </div>
-
-        <div class="rise" style="animation-delay: 90ms">
-          <div class="code-panel overflow-hidden shadow-2xl shadow-indigo-200/60">
-            <div class="flex items-center gap-2 border-b border-white/10 px-4 py-3">
-              <span class="h-2.5 w-2.5 rounded-full bg-rose-400/80"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-amber-300/80"></span>
-              <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-              <span class="ml-2 font-mono text-[11px] text-slate-400">militai — tools</span>
-            </div>
-            <div class="space-y-1 p-5 font-mono text-[13px] leading-7">
-              <p><span class="text-cyan-400">$</span> <span class="text-slate-100">militai tools --list</span></p>
-              <div
-                v-for="tool in tools"
-                :key="tool.no"
-                class="flex items-center justify-between gap-4 border-b border-white/5 py-1.5 last:border-0"
-              >
-                <span class="truncate">
-                  <span class="text-slate-500">{{ tool.no }}</span>
-                  <span class="ml-2 text-slate-200">{{ tool.en }}</span>
-                </span>
-                <span class="shrink-0 text-[11px] text-emerald-400">● online</span>
-              </div>
-              <p class="pt-3">
-                <span class="text-cyan-400">$</span> <span class="text-slate-100">militai stack --current</span>
-              </p>
-              <p class="text-slate-400">vue3 · vite · typescript · tailwind</p>
-              <p class="text-slate-500">+ bm25 / rrf / fista / guardrails</p>
-              <p class="pt-2">
-                <span class="text-cyan-400">$</span>
-                <span class="inline-block h-4 w-2 animate-pulse bg-cyan-300/80 align-middle"></span>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Stats -->
-    <section class="border-b border-slate-200/70 bg-white">
-      <div
-        class="mx-auto grid w-full max-w-6xl grid-cols-2 divide-x divide-y divide-slate-100 px-5 sm:grid-cols-4 sm:divide-y-0"
-      >
-        <div class="px-2 py-6 sm:px-6">
-          <p class="text-2xl font-bold tracking-tight text-slate-950">4</p>
-          <p class="mt-1 text-xs text-slate-500">个在线工具</p>
-        </div>
-        <div class="px-2 py-6 sm:px-6">
-          <p class="text-2xl font-bold tracking-tight text-slate-950">66</p>
-          <p class="mt-1 text-xs text-slate-500">个仓库自动化测试</p>
-        </div>
-        <div class="px-2 py-6 sm:px-6">
-          <p class="text-2xl font-bold tracking-tight text-slate-950">3</p>
-          <p class="mt-1 text-xs text-slate-500">个配套开源仓库</p>
-        </div>
-        <div class="px-2 py-6 sm:px-6">
-          <p class="text-2xl font-bold tracking-tight text-slate-950">MIT</p>
-          <p class="mt-1 text-xs text-slate-500">开源协议</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Tools -->
-    <section id="tools" class="scroll-mt-24 py-20">
-      <div class="mx-auto w-full max-w-6xl px-5">
-        <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">Tools</p>
-          <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">四个工具，四种 AI 工程能力</h2>
-          <p class="mt-4 text-[15px] leading-7 text-slate-600">
-            全部可以直接打开使用，不需要注册。检索、优化和护栏演示在浏览器内计算；Any2MD 调用现有的转换服务。
-          </p>
-        </div>
-
-        <div class="mt-10 grid gap-5 md:grid-cols-2">
-          <article
-            v-for="tool in tools"
-            :key="tool.no"
-            class="card group flex flex-col p-6 transition duration-200 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-100/70"
+          <p
+            class="rise mt-7 max-w-xl text-xl font-medium leading-9 text-slate-200 sm:text-2xl"
+            style="animation-delay: 120ms"
           >
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex items-center gap-3">
-                <div
-                  class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br text-lg font-bold text-white shadow-md"
-                  :class="tool.accent"
-                >
-                  {{ tool.mark }}
-                </div>
-                <div>
-                  <h3 class="text-lg font-bold tracking-tight text-slate-950">{{ tool.name }}</h3>
-                  <p class="font-mono text-[11px] text-slate-400">{{ tool.en }}</p>
+            把 AI 做成能被运行、评测与复现的系统。
+          </p>
+          <p class="rise mt-4 max-w-xl text-[15px] leading-8 text-slate-400" style="animation-delay: 180ms">
+            MilitAI 是杜成林发起的开源 AI
+            工程实验室。这里不展示概念，只交付工具、基准与复盘——从文档入口到检索、优化，再到 Agent 的运行时边界。
+          </p>
+
+          <div class="rise mt-9 flex flex-wrap items-center gap-3" style="animation-delay: 240ms">
+            <a href="#matrix" class="btn btn-primary">
+              探索项目矩阵
+              <span aria-hidden="true">↓</span>
+            </a>
+            <router-link to="/about" class="btn btn-secondary">认识 MilitAI</router-link>
+            <a href="https://github.com/Herbariaa" target="_blank" rel="noopener" class="btn btn-ghost">
+              GitHub
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div
+            class="rise mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[10px] tracking-[0.12em] text-slate-500"
+            style="animation-delay: 300ms"
+          >
+            <span class="inline-flex items-center gap-2"
+              ><span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>ALL DEMOS RUN IN YOUR BROWSER</span
+            >
+            <span class="hidden h-3 w-px bg-slate-700 sm:block"></span>
+            <span>NO LOGIN. NO TRACKING. SYNTHETIC DATA.</span>
+          </div>
+        </div>
+
+        <div class="rise relative mx-auto w-full max-w-[35rem]" style="animation-delay: 160ms">
+          <div
+            class="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[25rem] w-[25rem] -translate-x-1/2 -translate-y-1/2"
+          >
+            <div class="hero-orbit inset-0"></div>
+            <div class="hero-orbit hero-orbit--inner inset-[12%]"></div>
+          </div>
+          <div class="terminal">
+            <div class="terminal-bar">
+              <span class="terminal-dot bg-rose-400/80"></span>
+              <span class="terminal-dot bg-amber-300/80"></span>
+              <span class="terminal-dot bg-emerald-400/80"></span>
+              <span class="ml-2 font-mono text-[10px] text-slate-500">militai@lab — ~/projects</span>
+              <span class="ml-auto font-mono text-[9px] tracking-[0.16em] text-cyan-300/70">● ONLINE</span>
+            </div>
+            <div class="space-y-4 p-5 font-mono text-[12px] leading-6 sm:p-7 sm:text-[13px]">
+              <div>
+                <p><span class="text-cyan-300">$</span> <span class="text-slate-200">whoami</span></p>
+                <p class="mt-1 pl-4 text-slate-400">MilitAI · open-source AI engineering lab</p>
+              </div>
+              <div>
+                <p><span class="text-cyan-300">$</span> <span class="text-slate-200">cat manifesto.txt</span></p>
+                <p class="mt-1 pl-4 text-slate-400">build it. measure it. show the boundary.</p>
+              </div>
+              <div>
+                <p><span class="text-cyan-300">$</span> <span class="text-slate-200">ls --live</span></p>
+                <div class="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 pl-4 text-[11px] sm:grid-cols-4 sm:text-[11px]">
+                  <span class="text-cyan-200">any2md</span>
+                  <span class="text-indigo-200">docrag</span>
+                  <span class="text-emerald-200">opt-engine</span>
+                  <span class="text-rose-200">agent-guard</span>
                 </div>
               </div>
-              <span class="chip chip-ok">可在线使用</span>
-            </div>
-
-            <p class="mt-4 flex-1 text-sm leading-6 text-slate-600">{{ tool.desc }}</p>
-
-            <div class="mt-5 flex flex-wrap gap-1.5">
-              <span v-for="tag in tool.tags" :key="tag" class="chip">{{ tag }}</span>
-            </div>
-
-            <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4">
-              <router-link
-                :to="tool.path"
-                class="text-sm font-semibold text-indigo-600 transition group-hover:text-indigo-700"
-              >
-                打开工具 <span aria-hidden="true">→</span>
-              </router-link>
-              <div class="flex items-center gap-3 text-xs text-slate-400">
-                <a :href="tool.repo" target="_blank" rel="noopener" class="transition hover:text-slate-700">源码 ↗</a>
-                <a
-                  v-if="tool.post"
-                  :href="tool.post"
-                  target="_blank"
-                  rel="noopener"
-                  class="transition hover:text-slate-700"
-                  >文章 ↗</a
-                >
+              <div class="border-t border-slate-700/40 pt-4">
+                <p class="text-slate-500"><span class="text-cyan-300">$</span> status --short</p>
+                <p class="mt-2 pl-4 text-slate-300">
+                  <span class="text-emerald-300">●</span> {{ liveCount }} live demos
+                  <span class="mx-2 text-slate-700">/</span>
+                  <span class="text-indigo-300">●</span> {{ testedRepos }} tested repos
+                  <span class="mx-2 text-slate-700">/</span>
+                  <span class="text-violet-300">●</span> {{ articles }} field notes
+                </p>
+                <p class="mt-4">
+                  <span class="text-cyan-300">$</span>
+                  <span class="cursor-blink ml-2" aria-hidden="true"></span>
+                </p>
               </div>
             </div>
-          </article>
+          </div>
+          <div
+            class="absolute -bottom-5 -left-3 hidden items-center gap-2 rounded-full border border-cyan-300/20 bg-[#07101f]/90 px-3 py-2 font-mono text-[9px] tracking-[0.18em] text-cyan-100/80 shadow-[0_0_40px_-12px_rgba(34,211,238,0.6)] backdrop-blur sm:flex"
+          >
+            <span class="pulse-soft h-1.5 w-1.5 rounded-full bg-cyan-300"></span>
+            RUNNING AGAINST THE ODDS
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Stack & architecture -->
-    <section id="stack" class="scroll-mt-24 border-y border-slate-200/70 bg-white py-20">
-      <div class="mx-auto w-full max-w-6xl px-5">
+    <div class="marquee py-4" aria-hidden="true">
+      <div class="marquee-track">
+        <template v-for="(token, index) in marqueeTokens" :key="`${token}-${index}`">
+          <span class="mx-6 font-mono text-[10px] tracking-[0.22em] text-slate-500/80">{{ token }}</span>
+          <span class="self-center text-cyan-400/50">✦</span>
+        </template>
+      </div>
+    </div>
+
+    <section aria-label="MilitAI 数据概览" class="mx-auto w-full max-w-7xl px-5 py-10 sm:py-14">
+      <div
+        class="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-800/50 sm:grid-cols-4"
+      >
+        <div v-for="stat in stats" :key="stat.label" class="bg-[#07101e]/80 px-5 py-6 sm:px-7">
+          <p class="font-mono text-3xl font-semibold tracking-[-0.05em] text-slate-100">{{ stat.value }}</p>
+          <p class="mt-2 text-sm text-slate-300">{{ stat.label }}</p>
+          <p class="mt-1 font-mono text-[9px] tracking-[0.16em] text-slate-600">{{ stat.note }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="matrix" class="scroll-mt-24 py-16 sm:py-24">
+      <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-5 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-2xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">Engineering</p>
-          <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">实现边界与技术栈</h2>
-          <p class="mt-4 text-[15px] leading-7 text-slate-600">
-            这一版先做纯静态前端和浏览器内算法，部署成本为零，也不需要 API
-            Key。后端网关与基础设施是下一步，不在这里冒充已完成。
+          <p class="eyebrow">01 / PROJECT MATRIX</p>
+          <h2 class="display mt-5 text-4xl text-white sm:text-5xl">项目矩阵</h2>
+          <p class="mt-4 text-[15px] leading-7 text-slate-400">
+            从文档入口、检索与优化，到 Agent 运行时与性能基准。滑动切换，点击任意卡片进入项目现场。
           </p>
         </div>
-
-        <div class="mt-10 grid gap-5 lg:grid-cols-3">
-          <div class="card p-6">
-            <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-slate-950">当前在线演示</h3>
-              <span class="chip chip-ok">已上线</span>
-            </div>
-            <p class="mt-3 text-sm leading-6 text-slate-600">
-              Vue 3 静态站；检索、优化与护栏逻辑由 Python 仓库移植为 TypeScript，在浏览器内运行。
-            </p>
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              <span v-for="item in currentStack" :key="item" class="chip">{{ item }}</span>
-            </div>
-          </div>
-          <div class="card p-6">
-            <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-slate-950">三个配套开源仓库</h3>
-              <span class="chip chip-brand">Python / C++</span>
-            </div>
-            <p class="mt-3 text-sm leading-6 text-slate-600">
-              docrag、invest-opt-engine、agent-guard 自带测试、Dockerfile 与 GitHub Actions。
-            </p>
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              <span v-for="item in repoStack" :key="item" class="chip">{{ item }}</span>
-            </div>
-          </div>
-          <div class="card p-6">
-            <div class="flex items-center justify-between">
-              <h3 class="font-semibold text-slate-950">下一步规划</h3>
-              <span class="chip chip-warn">未实现</span>
-            </div>
-            <p class="mt-3 text-sm leading-6 text-slate-600">
-              网关、用户、配额与可观测性放到第二阶段；需要 GPU 的实验单独评估。
-            </p>
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              <span v-for="item in nextStack" :key="item" class="chip">{{ item }}</span>
-            </div>
-          </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden font-mono text-[10px] tracking-[0.12em] text-slate-500 sm:inline"
+            >DRAG / SWIPE / ← →</span
+          >
+          <router-link to="/projects" class="btn btn-secondary btn-sm">全部项目索引 ↗</router-link>
         </div>
+      </div>
 
-        <div class="card mt-5 overflow-hidden">
-          <div class="grid gap-0 md:grid-cols-2">
-            <div class="border-b border-slate-100 p-6 md:border-b-0 md:border-r">
-              <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> 当前架构
-              </p>
-              <div class="mt-4 space-y-2 font-mono text-[12px] leading-6 text-slate-600">
-                <p class="rounded-lg bg-slate-50 px-3 py-2">浏览器（Vue 3 / Vite / TS）</p>
-                <p class="pl-2 text-slate-400">↓ 检索 · 优化 · 护栏（浏览器内计算）</p>
-                <p class="rounded-lg bg-slate-50 px-3 py-2">Any2MD 转换服务（FastAPI）</p>
-                <p class="rounded-lg bg-slate-50 px-3 py-2">GitHub 仓库 · 博客文章</p>
-              </div>
+      <div class="mt-8 sm:mt-10">
+        <ProjectCarousel :projects="projects" />
+      </div>
+    </section>
+
+    <section class="border-y border-slate-800/50 bg-[#060b17]/55 py-16 sm:py-24">
+      <div class="mx-auto w-full max-w-7xl px-5">
+        <div class="max-w-2xl">
+          <p class="eyebrow">02 / CAPABILITIES</p>
+          <h2 class="display mt-5 text-4xl text-white sm:text-5xl">一条链路，四种能力。</h2>
+          <p class="mt-4 text-[15px] leading-7 text-slate-400">
+            不是孤立 Demo 的堆叠，而是一套完整的 AI 工程流水线：输入、检索、决策、执行。
+          </p>
+        </div>
+        <div
+          class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-800/50 md:grid-cols-2 xl:grid-cols-4"
+        >
+          <router-link
+            v-for="cap in capabilities"
+            :key="cap.no"
+            :to="cap.to"
+            class="group relative bg-[#08101f]/85 p-6 no-underline transition duration-300 hover:bg-[#0b1629] sm:p-7"
+            :style="{ '--accent': cap.accent }"
+          >
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] tracking-[0.2em] text-slate-600">{{ cap.no }} / {{ cap.en }}</span>
+              <span class="h-1.5 w-1.5 rounded-full opacity-70" :style="{ backgroundColor: cap.accent }"></span>
             </div>
-            <div class="p-6">
-              <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span> 第二阶段架构（网关基础版已实现）
-              </p>
-              <div class="mt-4 space-y-2 font-mono text-[12px] leading-6 text-slate-500">
-                <p class="rounded-lg border border-dashed border-slate-200 px-3 py-2">
-                  浏览器 → Spring Boot 网关（用户 / 限流 / 调用记录）
-                </p>
-                <p class="pl-2 text-slate-400">↓</p>
-                <p class="rounded-lg border border-dashed border-slate-200 px-3 py-2">
-                  FastAPI 工具服务（any2md / docrag / opt / guard）
-                </p>
-                <p class="pl-2 text-slate-400">↓</p>
-                <p class="rounded-lg border border-dashed border-slate-200 px-3 py-2">
-                  MySQL · Redis · Elasticsearch · 对象存储
-                </p>
-                <p class="rounded-lg border border-dashed border-slate-200 px-3 py-2">
-                  Docker Compose → K8s · Prometheus / Grafana
-                </p>
-              </div>
+            <p class="mt-6 text-xs font-medium tracking-[0.12em] text-slate-500">{{ cap.zh }}</p>
+            <h3 class="mt-2 text-lg font-semibold leading-7 text-slate-100 transition group-hover:text-white">
+              {{ cap.title }}
+            </h3>
+            <p class="mt-3 text-sm leading-6 text-slate-500">{{ cap.body }}</p>
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span v-for="tag in cap.tags" :key="tag" class="chip">{{ tag }}</span>
             </div>
-          </div>
+            <span class="mt-6 inline-flex items-center gap-2 text-xs font-medium" :style="{ color: cap.accent }">
+              进入这条链路
+              <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span>
+            </span>
+          </router-link>
         </div>
       </div>
     </section>
 
-    <!-- Writing -->
-    <section class="py-20">
-      <div class="mx-auto w-full max-w-6xl px-5">
-        <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600">Writing</p>
-            <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950">实现说明</h2>
+    <section class="py-16 sm:py-24">
+      <div class="mx-auto w-full max-w-7xl px-5">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div class="max-w-xl">
+            <p class="eyebrow">03 / FIELD NOTES</p>
+            <h2 class="display mt-5 text-4xl text-white sm:text-5xl">把过程写下来。</h2>
+            <p class="mt-4 text-[15px] leading-7 text-slate-400">
+              结论只是结果。公开可追问的，是为什么这样选、指标怎么测、边界在哪里。
+            </p>
           </div>
           <a
             href="https://herbaria.blog"
             target="_blank"
             rel="noopener"
-            class="text-sm font-medium text-indigo-600 transition hover:text-indigo-700"
-            >全部文章 ↗</a
+            class="btn btn-secondary btn-sm self-start sm:self-auto"
           >
+            全部 {{ articles }} 篇 ↗
+          </a>
         </div>
-        <div class="mt-8 grid gap-4 md:grid-cols-3">
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <a
-            v-for="post in posts"
-            :key="post.url"
-            :href="post.url"
+            :href="featuredWriting.href"
             target="_blank"
             rel="noopener"
-            class="card group p-5 transition duration-200 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-lg hover:shadow-indigo-100/60"
+            class="card card-hover group relative flex min-h-[21rem] flex-col justify-between overflow-hidden p-7 no-underline sm:p-9"
+            :style="{ '--accent': featuredWriting.accent }"
           >
-            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-slate-400">herbaria.blog</p>
-            <h3 class="mt-3 text-[15px] font-semibold leading-6 text-slate-900 transition group-hover:text-indigo-700">
-              {{ post.title }}
-            </h3>
-            <p class="mt-2 text-sm leading-6 text-slate-500">{{ post.desc }}</p>
-            <span class="mt-4 inline-block text-sm font-medium text-indigo-600"
-              >阅读 <span aria-hidden="true">↗</span></span
-            >
+            <div
+              class="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10 opacity-60"
+            ></div>
+            <div
+              class="pointer-events-none absolute -right-4 -top-8 h-40 w-40 rounded-full border border-dashed border-white/10 opacity-70"
+            ></div>
+            <div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-[10px] tracking-[0.18em] text-slate-500"
+                  >POST / {{ featuredWriting.no }}</span
+                >
+                <span class="font-mono text-[10px] tracking-[0.14em]" :style="{ color: featuredWriting.accent }">{{
+                  featuredWriting.category
+                }}</span>
+              </div>
+              <h3
+                class="mt-8 max-w-xl text-2xl font-bold leading-[1.24] tracking-[-0.02em] text-slate-100 transition group-hover:text-white sm:text-3xl"
+              >
+                {{ featuredWriting.title }}
+              </h3>
+              <p class="mt-4 max-w-lg text-sm leading-7 text-slate-400">{{ featuredWriting.excerpt }}</p>
+            </div>
+            <div class="mt-8 flex items-center justify-between">
+              <span class="text-sm font-medium" :style="{ color: featuredWriting.accent }">阅读全文</span>
+              <span class="font-mono text-[11px] text-slate-500 transition group-hover:translate-x-1" aria-hidden="true"
+                >↗</span
+              >
+            </div>
           </a>
+
+          <div class="card overflow-hidden px-6 sm:px-8">
+            <a
+              v-for="piece in moreWriting"
+              :key="piece.no"
+              :href="piece.href"
+              target="_blank"
+              rel="noopener"
+              class="group flex items-center gap-4 border-b border-slate-800/60 py-5 no-underline last:border-0 sm:gap-6"
+            >
+              <span class="font-mono text-xs text-slate-600">{{ piece.no }}</span>
+              <div class="min-w-0 flex-1">
+                <p class="font-mono text-[9px] tracking-[0.16em] text-slate-600">{{ piece.category }}</p>
+                <h3 class="mt-1.5 text-[15px] font-semibold leading-6 text-slate-300 transition group-hover:text-white">
+                  {{ piece.title }}
+                </h3>
+              </div>
+              <span
+                class="shrink-0 font-mono text-sm text-slate-600 transition group-hover:translate-x-1 group-hover:text-cyan-200"
+                aria-hidden="true"
+                >↗</span
+              >
+            </a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="pb-4">
-      <div class="mx-auto w-full max-w-6xl px-5">
-        <div class="relative overflow-hidden rounded-3xl bg-[#0b1020] px-6 py-12 text-white sm:px-10">
+    <section class="pb-16 sm:pb-24">
+      <div class="mx-auto w-full max-w-7xl px-5">
+        <div
+          class="relative overflow-hidden rounded-[1.75rem] border border-slate-700/40 bg-[#070d1a]/85 px-6 py-10 sm:px-10 sm:py-14 lg:px-14"
+        >
           <div
-            class="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-indigo-500/30 blur-3xl"
-            aria-hidden="true"
+            class="pointer-events-none absolute -right-24 -top-32 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl"
           ></div>
           <div
-            class="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-cyan-400/20 blur-3xl"
-            aria-hidden="true"
+            class="pointer-events-none absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl"
           ></div>
-          <div class="relative flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-            <div class="max-w-xl">
-              <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">看代码，或者直接上手</h2>
-              <p class="mt-3 text-sm leading-7 text-slate-400">
-                三个开源仓库的源码、测试与评测脚本都在 GitHub；实现过程和限制写在技术博客里。
+          <div class="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
+            <div>
+              <p class="eyebrow">04 / MANIFESTO</p>
+              <p class="display mt-6 max-w-3xl text-4xl leading-[1.04] text-slate-100 sm:text-5xl lg:text-6xl">
+                We don't ship slides.<br />
+                <span class="gradient-text">We ship systems.</span>
+              </p>
+              <p class="mt-6 max-w-xl text-[15px] leading-8 text-slate-400">
+                不把 AI 说得多玄。用可运行的 Demo、可重复的指标、公开的源码和写清楚的边界，去对抗“看起来都对”的幻觉。
               </p>
             </div>
-            <div class="flex flex-wrap gap-3">
-              <a href="https://github.com/Herbariaa" target="_blank" rel="noopener" class="btn btn-primary">GitHub ↗</a>
-              <a
-                href="https://herbaria.blog"
-                target="_blank"
-                rel="noopener"
-                class="btn border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10"
-                >技术博客 ↗</a
-              >
+            <div class="grid gap-3">
+              <div class="flex items-start gap-3 border-b border-slate-800/70 pb-3">
+                <span class="font-mono text-[10px] text-cyan-300/70">01</span>
+                <p class="text-sm text-slate-400"><span class="text-slate-200">可运行</span> &gt; 可讲述</p>
+              </div>
+              <div class="flex items-start gap-3 border-b border-slate-800/70 pb-3">
+                <span class="font-mono text-[10px] text-indigo-300/70">02</span>
+                <p class="text-sm text-slate-400"><span class="text-slate-200">可复现</span> &gt; 只截图</p>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="font-mono text-[10px] text-violet-300/70">03</span>
+                <p class="text-sm text-slate-400"><span class="text-slate-200">边界清楚</span> &gt; 过度承诺</p>
+              </div>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a href="https://github.com/Herbariaa" target="_blank" rel="noopener" class="btn btn-primary btn-sm"
+                  >GitHub ↗</a
+                >
+                <a href="mailto:dclls@foxmail.com" class="btn btn-secondary btn-sm">一起做点长期的事</a>
+              </div>
             </div>
           </div>
         </div>

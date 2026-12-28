@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import ToolHeader from '../components/ToolHeader.vue';
 import corpusData from '../data/corpus.json';
 import queriesStandard from '../data/queries_standard.json';
 import queriesHard from '../data/queries_hard.json';
@@ -113,17 +112,7 @@ const visibleChunks = computed(() =>
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-6xl px-5 py-10 sm:py-14">
-    <ToolHeader
-      index="02"
-      title="文档检索问答"
-      subtitle="docrag"
-      description="在 8 篇投研示例文档里做 BM25 与特征哈希向量的 RRF 融合检索，可以开关重排、切换检索模式，并实时查看引用片段与两套评测集的结果。"
-      repo="https://github.com/Herbariaa/docrag"
-      post="https://herbaria.blog/posts/400-docrag-rag-evaluation/"
-      :tags="['BM25', '特征哈希向量', 'RRF 融合', '词面重排', '抽取式回答', 'Recall@K / MRR']"
-    />
-
+  <div class="tool-shell space-y-6">
     <div class="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
       <div class="space-y-6">
         <!-- Search -->

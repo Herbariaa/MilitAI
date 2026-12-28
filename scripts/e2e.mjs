@@ -3,6 +3,7 @@
 //   pnpm e2e
 import { chromium } from 'playwright-core';
 import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:4173';
 const edge = '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge';
@@ -10,9 +11,13 @@ const executablePath = process.env.BROWSER_PATH ?? (existsSync(edge) ? edge : un
 const browser = await chromium.launch({ headless: true, executablePath });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 const errors = [];
+const remoteConversions = [];
 page.on('pageerror', (error) => errors.push(`pageerror: ${error.message}`));
 page.on('console', (message) => {
   if (message.type() === 'error') errors.push(`console: ${message.text()}`);
+});
+page.on('request', (request) => {
+  if (request.url().includes('word2md-online.onrender.com')) remoteConversions.push(request.url());
 });
 
 function assert(condition, message) {
@@ -22,13 +27,29 @@ function assert(condition, message) {
 
 // ------------------------------------------------------------------ home
 await page.goto(`${base}/`, { waitUntil: 'networkidle' });
-assert((await page.locator('h1').innerText()).includes('把 AI 工程做成'), 'home hero renders');
-assert((await page.locator('#tools article').count()) === 4, 'home lists 4 tool cards');
-assert((await page.locator('header').innerText()).includes('MilitAI'), 'header brand renders');
-assert(!(await page.locator('header').innerText()).includes('Milit MilitAI'), 'header has no duplicated logo');
+const homeTitle = await page.title();
+assert(homeTitle.includes('Militate against the odds'), 'home title uses new brand line');
+assert((await page.locator('h1').innerText()).includes('Militate against'), 'home hero renders new positioning');
+assert((await page.locator('.project-slide').count()) === 8, 'home carousel contains all 8 projects');
+assert((await page.locator('.project-slide.is-active').innerText()).includes('Any2MD'), 'carousel starts on Any2MD');
+await page.getByRole('button', { name: '下一个项目' }).click();
+await page.waitForTimeout(700);
+assert(
+  (await page.locator('.project-slide.is-active').innerText()).includes('docrag'),
+  'carousel next button advances active slide'
+);
+await page.locator('.project-slide.is-active a').click();
+await page.waitForURL('**/projects/docrag');
+await page.waitForSelector('h1:has-text("docrag")');
+assert((await page.locator('h1').innerText()) === 'docrag', 'clicking active card opens project detail');
+
+// --------------------------------------------------------------- legacy
+await page.goto(`${base}/#/tools/docrag`, { waitUntil: 'networkidle' });
+await page.waitForURL('**/projects/docrag');
+await page.waitForSelector('h1:has-text("docrag")');
+assert((await page.locator('h1').innerText()) === 'docrag', 'legacy hash route redirects to new project path');
 
 // ---------------------------------------------------------------- docrag
-await page.goto(`${base}/#/tools/docrag`, { waitUntil: 'networkidle' });
 await page.waitForSelector('table tbody tr');
 const initialAnswer = await page.locator('section.card').first().innerText();
 assert(initialAnswer.includes('最大回撤衡量'), 'docrag default answer renders');
@@ -51,13 +72,12 @@ const tamAnswer = await page.locator('section.card').first().innerText();
 assert(tamAnswer.includes('TAM'), 'docrag query input updates results');
 
 // -------------------------------------------------------------- portfolio
-await page.goto(`${base}/#/tools/portfolio`, { waitUntil: 'networkidle' });
+await page.goto(`${base}/projects/invest-opt-engine`, { waitUntil: 'networkidle' });
 await page.waitForSelector('text=最优组合');
 const bestCard = page.locator('section.card').filter({ hasText: '最优组合' }).first();
 let weightsText = await bestCard.innerText();
 assert(weightsText.includes('35.0%') && weightsText.includes('30.0%'), 'portfolio demo weights render (35% / 30%)');
-const kktBefore = await bestCard.innerText();
-assert(kktBefore.includes('0.0e+0'), 'portfolio KKT residual renders');
+assert(weightsText.includes('0.0e+0'), 'portfolio KKT residual renders');
 await page.getByRole('button', { name: /5 资产 · 低波动示例/ }).click();
 await page.waitForTimeout(200);
 weightsText = await bestCard.innerText();
@@ -70,7 +90,7 @@ assert(afterSlider.includes('5.00'), 'portfolio risk-aversion slider updates');
 assert((await page.locator('svg[role="img"]').count()) === 1, 'portfolio frontier chart renders');
 
 // ------------------------------------------------------------ agent-guard
-await page.goto(`${base}/#/tools/agent-guard`, { waitUntil: 'networkidle' });
+await page.goto(`${base}/projects/agent-guard`, { waitUntil: 'networkidle' });
 await page.waitForTimeout(2200); // replay animation (30 events * 46 ms)
 const traceCard = page.locator('section.card').filter({ hasText: '审计轨迹 trace' });
 assert((await traceCard.locator('ol li').count()) === 30, 'agent-guard denied run shows 30 events');
@@ -88,22 +108,50 @@ assert(
 );
 assert(approvedBody.includes('tool_calls（含重试）'), 'usage metrics present');
 
-// ---------------------------------------------------------------- word2md
-await page.goto(`${base}/#/tools/word2md`, { waitUntil: 'networkidle' });
+// ---------------------------------------------------------------- any2md
+await page.goto(`${base}/projects/any2md`, { waitUntil: 'networkidle' });
+assert(
+  (await page.locator('body').innerText()).includes('文件只在本机浏览器内处理'),
+  'any2md explains browser-local conversion'
+);
 await page
   .locator('input[type=file]')
-  .setInputFiles(new URL('../public/samples/sample.docx', import.meta.url).pathname);
+  .setInputFiles(fileURLToPath(new URL('../public/samples/sample.docx', import.meta.url)));
 await page.waitForTimeout(100);
-assert((await page.locator('body').innerText()).includes('sample.docx'), 'word2md accepts selected file');
+assert((await page.locator('body').innerText()).includes('sample.docx'), 'any2md accepts selected file');
 await page.getByRole('button', { name: '转换为 Markdown' }).click();
-await page.waitForSelector('text=转换结果', { timeout: 120000 });
+await page.waitForSelector('text=转换结果', { timeout: 30000 });
 const resultText = await page.locator('pre').innerText();
-assert(resultText.includes('# MilitAI 示例文档') && resultText.includes('docrag'), 'word2md conversion result renders');
+assert(
+  resultText.includes('# MilitAI 示例文档') && resultText.includes('docrag'),
+  'any2md DOCX conversion result renders'
+);
+assert(resultText.includes('| 模块 |'), 'any2md DOCX tables convert to Markdown tables');
+assert(remoteConversions.length === 0, 'any2md no longer calls the Render conversion service');
+
+// ---------------------------------------------------------- benchmark lab
+await page.goto(`${base}/projects/ai-prod-bench`, { waitUntil: 'networkidle' });
+await page.getByRole('tab', { name: 'RAG' }).click();
+assert(
+  (await page.locator('body').innerText()).includes('95% CI [0.035, 0.110]'),
+  'benchmark tabs switch to RAG results'
+);
+
+// -------------------------------------------------------------- project index
+await page.goto(`${base}/projects`, { waitUntil: 'networkidle' });
+assert((await page.locator('main a[href^="/projects/"]').count()) >= 8, 'project index links all projects');
+await page.getByRole('button', { name: /BUILDING/ }).click();
+await page.waitForTimeout(400);
+assert(
+  (await page.locator('main a[href^="/projects/"]').count()) === 1,
+  'project index filter narrows to one building project'
+);
 
 // ------------------------------------------------------------------ about
-await page.goto(`${base}/#/about`, { waitUntil: 'networkidle' });
-await page.waitForSelector('h1:has-text("关于 MilitAI")');
-assert((await page.locator('h1').innerText()).includes('关于 MilitAI'), 'about page renders');
+await page.goto(`${base}/about`, { waitUntil: 'networkidle' });
+await page.waitForSelector('h1:has-text("Build in the open")');
+assert((await page.locator('h1').innerText()).includes('Build in the open'), 'about page renders');
+assert((await page.locator('body').innerText()).includes('求职意向：全栈 AI 工程师'), 'about page includes job intent');
 
 if (errors.length) {
   console.error('\nBrowser errors:\n' + errors.join('\n'));
