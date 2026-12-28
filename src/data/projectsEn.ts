@@ -156,10 +156,10 @@ export const projectsEn: Record<string, Partial<Project>> = {
     categoryZh: 'PLATFORM',
     tagline: 'Many tools, one governed entry point.',
     summary:
-      'Spring Boot 3.3 gateway v0.2.0: tool registry, call records, Redis / in-memory rate limiting and tool proxying with timeouts, retries and upstream error mapping; auth stays on the roadmap.',
+      'Spring Boot 3.3 gateway v0.3.0: tool registry, call records, Redis / in-memory rate limiting, tool proxying with timeouts, retries and upstream error mapping, plus API key / JWT auth; observability stays on the roadmap.',
     description:
-      'militai-gateway is the Phase 2 component of MilitAI: one place to register tools, record calls, rate-limit traffic and proxy requests. v0.2.0 ships a tool registry, MySQL call records, Redis / in-memory fixed-window rate limiting, POST /api/tools/{id}/invoke forwarding with timeout / retry / upstream error mapping, and 11 integration tests. The MilitAI frontend can opt in via VITE_GATEWAY_URL; the default site stays fully static.',
-    statusNote: 'v0.2.0 proxy forwarding is ready; auth and observability are not implemented, and the default site does not route through the gateway.',
+      'militai-gateway is the Phase 2 component of MilitAI: one place to register tools, authenticate callers, record calls, rate-limit traffic and proxy requests. v0.3.0 ships a tool registry, MySQL call records, Redis / in-memory fixed-window rate limiting, POST /api/tools/{id}/invoke forwarding with timeout / retry / upstream error mapping, and API key plus HS256 JWT auth with per-key tool and operation whitelists, backed by 17 integration tests. The MilitAI frontend can opt in via VITE_GATEWAY_URL; the default site stays fully static.',
+    statusNote: 'v0.3.0 auth and proxy forwarding are ready; Prometheus metrics, Grafana and Kubernetes manifests are not implemented, and the default site does not route through the gateway.',
     resources: [
       {
         label: 'docker-compose.yml',
