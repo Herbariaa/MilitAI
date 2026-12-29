@@ -74,19 +74,17 @@ const now = [
 <template>
   <div class="mx-auto w-full max-w-7xl px-5 pb-8 pt-12 sm:pt-16">
     <section
-      class="relative overflow-hidden rounded-[1.75rem] border border-slate-800/60 bg-[#070d1b]/70 px-6 py-10 sm:px-10 sm:py-14"
+      class="relative overflow-hidden rounded-[1.75rem] border border-line-soft bg-panel-strong/70 px-6 py-10 sm:px-10 sm:py-14"
     >
-      <div
-        class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl"
-      ></div>
+      <div class="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand-2/15 blur-3xl"></div>
       <div class="bg-grid pointer-events-none absolute inset-0 opacity-50"></div>
       <div class="relative max-w-4xl">
         <p class="eyebrow">{{ tr('ABOUT / WHO WE ARE', 'ABOUT / 关于我们') }}</p>
-        <h1 class="display mt-6 text-4xl leading-[0.98] text-white sm:text-6xl">
+        <h1 class="display mt-6 text-4xl leading-[0.98] text-ink-strong sm:text-6xl">
           Build in the open.<br />
           <span class="gradient-text">Stay against the odds.</span>
         </h1>
-        <p class="mt-6 max-w-2xl text-[15px] leading-8 text-slate-400">
+        <p class="mt-6 max-w-2xl text-[15px] leading-8 text-muted">
           {{
             tr(
               'MilitAI began with a simple question: if most AI projects stop at slides, screenshots and unverifiable metrics, can we build a long-running open-source lab where every capability can be run, measured and reproduced?',
@@ -102,8 +100,10 @@ const now = [
         <div class="flex items-start justify-between gap-4">
           <div>
             <p class="eyebrow">FOUNDER / MAINTAINER</p>
-            <h2 class="mt-4 text-3xl font-bold tracking-[-0.04em] text-white">{{ tr('Chenglin Du', '杜成林') }}</h2>
-            <p class="mt-1 font-mono text-[11px] tracking-[0.06em] text-slate-500">Chenglin Du · @Herbariaa</p>
+            <h2 class="mt-4 text-3xl font-bold tracking-[-0.04em] text-ink-strong">
+              {{ tr('Chenglin Du', '杜成林') }}
+            </h2>
+            <p class="mt-1 font-mono text-[11px] tracking-[0.06em] text-faint">Chenglin Du · @Herbariaa</p>
           </div>
           <div class="brand-mark h-14 w-14 rounded-2xl text-xl">{{ locale === 'zh' ? '杜' : 'CD' }}</div>
         </div>
@@ -116,7 +116,7 @@ const now = [
           <span class="chip">{{ tr('LLM Applications / Algorithm Engineering', 'LLM 应用 / 算法工程化') }}</span>
         </div>
 
-        <p class="mt-5 text-sm leading-8 text-slate-300">
+        <p class="mt-5 text-sm leading-8 text-ink-soft">
           {{
             tr(
               'A mathematics graduate who builds full-stack financial asset-management systems and does algorithm engineering. I care about turning business goals into objectives and constraints, then shipping prototypes as C++ / CUDA / TensorRT / FastAPI services; and about putting RAG, Agents and document intelligence into real workflows rather than stopping at a demo.',
@@ -125,9 +125,9 @@ const now = [
           }}
         </p>
 
-        <div class="mt-6 rounded-2xl border border-slate-800/70 bg-slate-950/30 p-4">
-          <p class="font-mono text-[10px] tracking-[0.16em] text-slate-500">OPEN TO</p>
-          <p class="mt-2 text-sm leading-7 text-slate-300">
+        <div class="mt-6 rounded-2xl border border-line-soft bg-sunken p-4">
+          <p class="font-mono text-[10px] tracking-[0.16em] text-faint">OPEN TO</p>
+          <p class="mt-2 text-sm leading-7 text-ink-soft">
             {{
               tr(
                 'Opportunities as a Full-Stack AI Engineer (LLM Applications / Algorithm Engineering). Reach out by email or GitHub; the full resume is available on request.',
@@ -138,18 +138,18 @@ const now = [
         </div>
 
         <div class="mt-6 grid gap-3 text-sm">
-          <div class="grid gap-1 border-b border-slate-800/60 pb-3 text-xs leading-6 sm:grid-cols-[7rem_1fr] sm:gap-4">
-            <span class="font-mono text-[10px] tracking-[0.1em] text-slate-600">EDUCATION</span>
-            <span class="text-slate-400">{{
+          <div class="grid gap-1 border-b border-line-soft pb-3 text-xs leading-6 sm:grid-cols-[7rem_1fr] sm:gap-4">
+            <span class="font-mono text-[10px] tracking-[0.1em] text-dim">EDUCATION</span>
+            <span class="text-muted">{{
               tr(
                 'Xidian University · B.S. in Mathematics and Applied Mathematics (Information Science Elite Class)',
                 '西安电子科技大学 · 数学与应用数学（信息科学英才班） · 本科'
               )
             }}</span>
           </div>
-          <div class="grid gap-1 border-b border-slate-800/60 pb-3 text-xs leading-6 sm:grid-cols-[7rem_1fr] sm:gap-4">
-            <span class="font-mono text-[10px] tracking-[0.1em] text-slate-600">EXPERIENCE</span>
-            <span class="text-slate-400">{{
+          <div class="grid gap-1 border-b border-line-soft pb-3 text-xs leading-6 sm:grid-cols-[7rem_1fr] sm:gap-4">
+            <span class="font-mono text-[10px] tracking-[0.1em] text-dim">EXPERIENCE</span>
+            <span class="text-muted">{{
               tr(
                 'Jun 2024–Dec 2026, Suzhou Zichuan Information Technology · Software Engineer; Sep 2023–May 2024, Jiangsu Jingzhun Digital Technology · Software Engineer (Intern)',
                 '2024.06–2026.12 苏州梓川信息科技有限公司 · 开发工程师；2023.09–2024.05 江苏鲸准数科 · 开发工程师（实习）'
@@ -157,8 +157,8 @@ const now = [
             }}</span>
           </div>
           <div class="grid gap-1 text-xs leading-6 sm:grid-cols-[7rem_1fr] sm:gap-4">
-            <span class="font-mono text-[10px] tracking-[0.1em] text-slate-600">FOCUS</span>
-            <span class="text-slate-400">{{
+            <span class="font-mono text-[10px] tracking-[0.1em] text-dim">FOCUS</span>
+            <span class="text-muted">{{
               tr(
                 'Numerical optimization, inference acceleration, RAG / Agents, document intelligence and full-stack delivery',
                 '数值优化、推理加速、RAG / Agent、文档智能与全栈交付'
@@ -179,10 +179,10 @@ const now = [
       <div class="space-y-6">
         <div class="card p-6 sm:p-8">
           <p class="eyebrow">WHY MILITAI</p>
-          <h2 class="mt-4 text-2xl font-bold tracking-[-0.03em] text-white">
+          <h2 class="mt-4 text-2xl font-bold tracking-[-0.03em] text-ink-strong">
             {{ tr('From a personal portfolio to an open-source lab.', '从个人作品集，到开源实验室。') }}
           </h2>
-          <p class="mt-4 text-sm leading-8 text-slate-400">
+          <p class="mt-4 text-sm leading-8 text-muted">
             {{
               tr(
                 'MilitAI started as a place to collect Chenglin Du’s projects, but the long-term goal is larger: stable information architecture, projects people can join, shared definitions and a traceable engineering record. A project can be replaced; a trustworthy engineering method should outlast it.',
@@ -190,20 +190,18 @@ const now = [
               )
             }}
           </p>
-          <div
-            class="mt-6 grid gap-px overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-800/50 sm:grid-cols-3"
-          >
-            <div class="bg-slate-950/30 p-4">
-              <p class="font-mono text-2xl text-slate-100">08</p>
-              <p class="mt-1 text-xs text-slate-500">{{ tr('Open-source builds', '开源作品') }}</p>
+          <div class="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line-soft bg-tint sm:grid-cols-3">
+            <div class="bg-sunken p-4">
+              <p class="font-mono text-2xl text-ink-strong">08</p>
+              <p class="mt-1 text-xs text-faint">{{ tr('Open-source builds', '开源作品') }}</p>
             </div>
-            <div class="bg-slate-950/30 p-4">
-              <p class="font-mono text-2xl text-slate-100">04</p>
-              <p class="mt-1 text-xs text-slate-500">{{ tr('Live tools', '在线工具') }}</p>
+            <div class="bg-sunken p-4">
+              <p class="font-mono text-2xl text-ink-strong">04</p>
+              <p class="mt-1 text-xs text-faint">{{ tr('Live tools', '在线工具') }}</p>
             </div>
-            <div class="bg-slate-950/30 p-4">
-              <p class="font-mono text-2xl text-slate-100">74</p>
-              <p class="mt-1 text-xs text-slate-500">{{ tr('Technical essays', '技术文章') }}</p>
+            <div class="bg-sunken p-4">
+              <p class="font-mono text-2xl text-ink-strong">74</p>
+              <p class="mt-1 text-xs text-faint">{{ tr('Technical essays', '技术文章') }}</p>
             </div>
           </div>
         </div>
@@ -213,7 +211,7 @@ const now = [
           <div class="mt-4 flex flex-wrap gap-2">
             <span v-for="item in stack" :key="item" class="chip">{{ item }}</span>
           </div>
-          <p class="mt-4 text-xs leading-6 text-slate-500">
+          <p class="mt-4 text-xs leading-6 text-faint">
             {{
               tr(
                 'Tools are only a means. What we want to compound is the ability to frame the problem, implement it correctly, write down the boundaries and hand the result to someone else for verification.',
@@ -228,19 +226,17 @@ const now = [
     <section class="mt-16">
       <div class="max-w-2xl">
         <p class="eyebrow">{{ tr('HOW WE WORK / PRINCIPLES', 'HOW WE WORK / 工作方式') }}</p>
-        <h2 class="display mt-5 text-4xl text-white sm:text-5xl">
+        <h2 class="display mt-5 text-4xl text-ink-strong sm:text-5xl">
           {{ tr('Three things we do not compromise on.', '三件不妥协的事。') }}
         </h2>
       </div>
-      <div
-        class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-slate-800/60 bg-slate-800/50 md:grid-cols-3"
-      >
-        <div v-for="principle in principles" :key="principle.no" class="bg-[#08101f]/85 p-6 sm:p-8">
-          <p class="font-mono text-[10px] tracking-[0.18em] text-slate-600">{{ principle.no }}</p>
-          <h3 class="mt-5 text-xl font-semibold tracking-[-0.02em] text-slate-100">
+      <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line-soft bg-tint md:grid-cols-3">
+        <div v-for="principle in principles" :key="principle.no" class="bg-panel-strong/85 p-6 sm:p-8">
+          <p class="font-mono text-[10px] tracking-[0.18em] text-dim">{{ principle.no }}</p>
+          <h3 class="mt-5 text-xl font-semibold tracking-[-0.02em] text-ink-strong">
             {{ tr(principle.titleEn, principle.titleZh) }}
           </h3>
-          <p class="mt-3 text-sm leading-7 text-slate-400">{{ tr(principle.bodyEn, principle.bodyZh) }}</p>
+          <p class="mt-3 text-sm leading-7 text-muted">{{ tr(principle.bodyEn, principle.bodyZh) }}</p>
         </div>
       </div>
     </section>
@@ -248,10 +244,10 @@ const now = [
     <section v-if="partners.length" class="mt-16">
       <div class="max-w-2xl">
         <p class="eyebrow">{{ tr('PEOPLE / PARTNERS', 'PEOPLE / 伙伴') }}</p>
-        <h2 class="display mt-5 text-4xl text-white sm:text-5xl">
+        <h2 class="display mt-5 text-4xl text-ink-strong sm:text-5xl">
           {{ tr('People behind the lab.', '一起把实验室做起来的人。') }}
         </h2>
-        <p class="mt-4 text-[15px] leading-7 text-slate-400">
+        <p class="mt-4 text-[15px] leading-7 text-muted">
           {{
             tr(
               'Profiles are written and approved by each person. A pseudonym is always enough — real names and photos are optional.',
@@ -269,16 +265,16 @@ const now = [
         >
           <div class="flex items-start justify-between gap-4">
             <span class="brand-mark h-14 w-14 rounded-2xl text-lg">{{ partner.initials }}</span>
-            <span class="font-mono text-[10px] tracking-[0.1em] text-slate-500">@{{ partner.handle }}</span>
+            <span class="font-mono text-[10px] tracking-[0.1em] text-faint">@{{ partner.handle }}</span>
           </div>
-          <span class="mt-6 block h-1 w-12 rounded-full" :style="{ backgroundColor: partner.accent }"></span>
-          <h3 class="mt-4 text-2xl font-bold tracking-[-0.03em] text-white">
+          <span class="accent-fill mt-6 block h-1 w-12 rounded-full"></span>
+          <h3 class="mt-4 text-2xl font-bold tracking-[-0.03em] text-ink-strong">
             {{ tr(partner.displayName, partner.displayNameZh || partner.displayName) }}
           </h3>
-          <p class="mt-1 text-sm text-cyan-200/80">{{ tr(partner.roleEn, partner.roleZh) }}</p>
-          <p class="mt-3 text-xs leading-6 text-slate-500">{{ tr(partner.affiliationEn, partner.affiliationZh) }}</p>
-          <p class="mt-4 text-sm leading-7 text-slate-400">{{ tr(partner.bioEn, partner.bioZh) }}</p>
-          <p class="mt-4 text-xs leading-6 text-slate-500">{{ tr(partner.focusEn, partner.focusZh) }}</p>
+          <p class="mt-1 text-sm text-brand-ink/80">{{ tr(partner.roleEn, partner.roleZh) }}</p>
+          <p class="mt-3 text-xs leading-6 text-faint">{{ tr(partner.affiliationEn, partner.affiliationZh) }}</p>
+          <p class="mt-4 text-sm leading-7 text-muted">{{ tr(partner.bioEn, partner.bioZh) }}</p>
+          <p class="mt-4 text-xs leading-6 text-faint">{{ tr(partner.focusEn, partner.focusZh) }}</p>
           <div v-if="partner.links?.length" class="mt-5 flex flex-wrap gap-2">
             <a
               v-for="link in partner.links"
@@ -297,7 +293,7 @@ const now = [
     <section class="mt-16 grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
       <div class="card p-6 sm:p-8">
         <p class="eyebrow">{{ tr('PARTNERS / BUILD TOGETHER', 'PARTNERS / 一起维护') }}</p>
-        <h2 class="mt-4 text-2xl font-bold tracking-[-0.03em] text-white">
+        <h2 class="mt-4 text-2xl font-bold tracking-[-0.03em] text-ink-strong">
           {{
             tr(
               'No invented team members. Real co-signers when the work ships.',
@@ -305,7 +301,7 @@ const now = [
             )
           }}
         </h2>
-        <p class="mt-4 text-sm leading-8 text-slate-400">
+        <p class="mt-4 text-sm leading-8 text-muted">
           {{
             tr(
               'MilitAI will grow from a solo project into a multi-maintainer lab. The next stage is inviting a few long-term partners to share project maintenance, content, design and infrastructure. This page will never list people who are not here — but the collaboration process is ready now.',
@@ -337,10 +333,10 @@ const now = [
           <li
             v-for="item in now"
             :key="item.label"
-            class="grid gap-1 border-b border-slate-800/60 pb-4 last:border-0 last:pb-0 sm:grid-cols-[6.5rem_1fr] sm:gap-4"
+            class="grid gap-1 border-b border-line-soft pb-4 last:border-0 last:pb-0 sm:grid-cols-[6.5rem_1fr] sm:gap-4"
           >
-            <span class="font-mono text-[9px] tracking-[0.12em] text-cyan-200/70">{{ item.label }}</span>
-            <span class="text-sm leading-6 text-slate-400">{{ tr(item.en, item.zh) }}</span>
+            <span class="font-mono text-[9px] tracking-[0.12em] text-brand-ink/70">{{ item.label }}</span>
+            <span class="text-sm leading-6 text-muted">{{ tr(item.en, item.zh) }}</span>
           </li>
         </ul>
       </div>
@@ -354,11 +350,11 @@ const now = [
           :href="link.href"
           :target="link.href.startsWith('http') ? '_blank' : undefined"
           rel="noopener"
-          class="group rounded-2xl border border-slate-800/70 bg-slate-950/25 p-5 no-underline transition hover:border-cyan-300/30 hover:bg-slate-950/45"
+          class="group rounded-2xl border border-line-soft bg-sunken p-5 no-underline transition hover:border-brand/30 hover:bg-sunken-strong"
         >
-          <p class="font-mono text-[9px] tracking-[0.16em] text-slate-600">{{ link.meta }}</p>
-          <p class="mt-3 text-sm font-semibold text-slate-200 transition group-hover:text-white">{{ link.label }}</p>
-          <p class="mt-1 break-all font-mono text-xs text-slate-500">{{ link.value }}</p>
+          <p class="font-mono text-[9px] tracking-[0.16em] text-dim">{{ link.meta }}</p>
+          <p class="mt-3 text-sm font-semibold text-ink transition group-hover:text-ink-strong">{{ link.label }}</p>
+          <p class="mt-1 break-all font-mono text-xs text-faint">{{ link.value }}</p>
         </a>
       </div>
     </section>

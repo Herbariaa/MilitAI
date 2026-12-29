@@ -233,14 +233,14 @@ const chart = computed(() => {
   <div class="tool-shell">
     <div
       v-if="gatewayEnabled"
-      class="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-indigo-200 bg-indigo-50/60 px-4 py-3 text-xs text-slate-700"
+      class="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-brand-2/30 bg-brand-2/10 px-4 py-3 text-xs text-ink-soft"
       data-testid="gateway-status"
     >
       <span class="chip chip-brand">GATEWAY</span>
       <span v-if="remoteLoading">{{
         tr('Solving /v1/optimize through the gateway…', '正在通过网关调用 /v1/optimize…')
       }}</span>
-      <span v-else-if="remoteError" class="text-rose-600">{{ remoteError }}</span>
+      <span v-else-if="remoteError" class="text-danger-ink">{{ remoteError }}</span>
       <span v-else>{{
         tr(
           'invest-opt-engine /v1/optimize via gateway; the efficient frontier stays in-browser.',
@@ -252,7 +252,9 @@ const chart = computed(() => {
       <!-- Controls -->
       <aside class="space-y-5">
         <section class="card p-6">
-          <h2 class="text-base font-bold tracking-tight text-slate-950">{{ tr('Data & parameters', '数据与参数') }}</h2>
+          <h2 class="text-base font-bold tracking-tight text-ink-strong">
+            {{ tr('Data & parameters', '数据与参数') }}
+          </h2>
 
           <div class="mt-4 space-y-2">
             <button
@@ -262,25 +264,25 @@ const chart = computed(() => {
               class="w-full rounded-xl border px-4 py-3 text-left transition"
               :class="
                 presetKey === key
-                  ? 'border-indigo-300 bg-indigo-50/70 ring-2 ring-indigo-100'
-                  : 'border-slate-200 bg-white hover:border-indigo-200'
+                  ? 'border-brand-2/30 bg-brand-2/10 ring-2 ring-brand-2/20'
+                  : 'border-line bg-panel hover:border-brand-2/30'
               "
               @click="presetKey = key as 'demo8' | 'lowvol5'"
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="text-sm font-semibold text-slate-900">{{ presetName(key) }}</span>
+                <span class="text-sm font-semibold text-ink-strong">{{ presetName(key) }}</span>
                 <span class="chip" :class="presetKey === key ? 'chip-brand' : ''"
                   >{{ item.assets.length }} {{ tr('assets', '资产') }}</span
                 >
               </div>
-              <p class="mt-1 text-xs leading-5 text-slate-500">{{ presetDescription(key) }}</p>
+              <p class="mt-1 text-xs leading-5 text-faint">{{ presetDescription(key) }}</p>
             </button>
           </div>
 
           <div class="mt-6">
             <div class="flex items-center justify-between">
               <label class="label mb-0" for="risk-aversion">{{ tr('Risk aversion λ', '风险厌恶系数 λ') }}</label>
-              <span class="font-mono text-sm font-semibold text-indigo-700">{{ riskAversion.toFixed(2) }}</span>
+              <span class="font-mono text-sm font-semibold text-brand-2-ink">{{ riskAversion.toFixed(2) }}</span>
             </div>
             <input
               id="risk-aversion"
@@ -289,9 +291,9 @@ const chart = computed(() => {
               min="0.1"
               max="10"
               step="0.1"
-              class="mt-3 w-full accent-indigo-600"
+              class="mt-3 w-full accent-brand-2"
             />
-            <div class="mt-1 flex justify-between text-[11px] text-slate-400">
+            <div class="mt-1 flex justify-between text-[11px] text-muted">
               <span>{{ tr('0.1 · risk-averse', '0.1 · 更重风险') }}</span><span>{{
                 tr('10 · return-seeking', '10 · 更重收益')
               }}</span>
@@ -301,7 +303,7 @@ const chart = computed(() => {
           <div class="mt-6">
             <div class="flex items-center justify-between">
               <label class="label mb-0" for="upper-bound">{{ tr('Single-asset weight cap', '单资产权重上限') }}</label>
-              <span class="font-mono text-sm font-semibold text-indigo-700">{{ Math.round(upper * 100) }}%</span>
+              <span class="font-mono text-sm font-semibold text-brand-2-ink">{{ Math.round(upper * 100) }}%</span>
             </div>
             <input
               id="upper-bound"
@@ -310,12 +312,12 @@ const chart = computed(() => {
               min="0.25"
               max="1"
               step="0.05"
-              class="mt-3 w-full accent-indigo-600"
+              class="mt-3 w-full accent-brand-2"
             />
-            <div class="mt-1 flex justify-between text-[11px] text-slate-400"><span>25%</span><span>100%</span></div>
+            <div class="mt-1 flex justify-between text-[11px] text-muted"><span>25%</span><span>100%</span></div>
           </div>
 
-          <div class="mt-5 rounded-xl bg-slate-50 px-4 py-3 text-xs leading-5 text-slate-500">
+          <div class="mt-5 rounded-xl bg-tint-strong px-4 py-3 text-xs leading-5 text-faint">
             {{
               tr(
                 'Constraint: sum(w) = 1, 0 ≤ wᵢ ≤ ' +
@@ -334,32 +336,32 @@ const chart = computed(() => {
         </section>
 
         <section class="card p-6">
-          <h3 class="text-sm font-semibold text-slate-900">
+          <h3 class="text-sm font-semibold text-ink-strong">
             {{ tr('Python / C++ benchmark (measured in repo)', 'Python / C++ 基准（仓库实测）') }}
           </h3>
           <table class="mt-3 w-full text-left text-xs">
-            <thead class="text-[11px] uppercase tracking-wide text-slate-400">
-              <tr class="border-b border-slate-100">
+            <thead class="text-[11px] uppercase tracking-wide text-muted">
+              <tr class="border-b border-line">
                 <th class="py-2 font-medium">{{ tr('Implementation', '实现') }}</th>
                 <th class="py-2 text-right font-medium">{{ tr('Median time', '中位耗时') }}</th>
               </tr>
             </thead>
-            <tbody class="tabular text-slate-700">
-              <tr class="border-b border-slate-50">
+            <tbody class="tabular text-ink-soft">
+              <tr class="border-b border-line">
                 <td class="py-2">{{ tr('Python reference', 'Python 参考实现') }}</td>
                 <td class="py-2 text-right">1.116 ms</td>
               </tr>
-              <tr class="border-b border-slate-50">
+              <tr class="border-b border-line">
                 <td class="py-2">C++17（ctypes）</td>
                 <td class="py-2 text-right">0.177 ms</td>
               </tr>
               <tr>
-                <td class="py-2 font-semibold text-slate-900">{{ tr('Speedup', '加速比') }}</td>
-                <td class="py-2 text-right font-semibold text-indigo-700">6.31×</td>
+                <td class="py-2 font-semibold text-ink-strong">{{ tr('Speedup', '加速比') }}</td>
+                <td class="py-2 text-right font-semibold text-brand-2-ink">6.31×</td>
               </tr>
             </tbody>
           </table>
-          <p class="mt-2 text-[11px] leading-5 text-slate-500">
+          <p class="mt-2 text-[11px] leading-5 text-faint">
             {{
               tr(
                 'Apple M4 Pro, 8-asset example, median of 300 solves; the ratio applies only to this small problem. This page uses the TypeScript port and matches the Python example.',
@@ -375,10 +377,10 @@ const chart = computed(() => {
         <section v-if="result" class="card p-6 sm:p-7">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold tracking-tight text-slate-950">
+              <h2 class="text-base font-bold tracking-tight text-ink-strong">
                 {{ tr('Optimal portfolio', '最优组合') }}
               </h2>
-              <p class="mt-1 text-xs text-slate-500">
+              <p class="mt-1 text-xs text-faint">
                 {{ presetName(presetKey) }} · λ = {{ riskAversion.toFixed(2) }} · {{ tr('cap', '上限') }}
                 {{ Math.round(upper * 100) }}%
               </p>
@@ -390,49 +392,49 @@ const chart = computed(() => {
           </div>
 
           <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div class="rounded-xl bg-slate-50 px-4 py-3">
-              <p class="text-[11px] text-slate-500">{{ tr('Annualized expected return', '年化期望收益') }}</p>
-              <p class="tabular mt-1 text-xl font-bold text-slate-950">{{ fmtPct(result.expectedReturn) }}</p>
+            <div class="rounded-xl bg-tint-strong px-4 py-3">
+              <p class="text-[11px] text-faint">{{ tr('Annualized expected return', '年化期望收益') }}</p>
+              <p class="tabular mt-1 text-xl font-bold text-ink-strong">{{ fmtPct(result.expectedReturn) }}</p>
             </div>
-            <div class="rounded-xl bg-slate-50 px-4 py-3">
-              <p class="text-[11px] text-slate-500">{{ tr('Annualized volatility', '年化波动率') }}</p>
-              <p class="tabular mt-1 text-xl font-bold text-slate-950">{{ fmtPct(result.volatility) }}</p>
+            <div class="rounded-xl bg-tint-strong px-4 py-3">
+              <p class="text-[11px] text-faint">{{ tr('Annualized volatility', '年化波动率') }}</p>
+              <p class="tabular mt-1 text-xl font-bold text-ink-strong">{{ fmtPct(result.volatility) }}</p>
             </div>
-            <div class="rounded-xl bg-slate-50 px-4 py-3">
-              <p class="text-[11px] text-slate-500">{{ tr('Sharpe (risk-free rate 0)', 'Sharpe（无风险利率 0）') }}</p>
-              <p class="tabular mt-1 text-xl font-bold text-slate-950">
+            <div class="rounded-xl bg-tint-strong px-4 py-3">
+              <p class="text-[11px] text-faint">{{ tr('Sharpe (risk-free rate 0)', 'Sharpe（无风险利率 0）') }}</p>
+              <p class="tabular mt-1 text-xl font-bold text-ink-strong">
                 {{ result.sharpe === null ? '—' : result.sharpe.toFixed(3) }}
               </p>
             </div>
-            <div class="rounded-xl bg-slate-50 px-4 py-3">
-              <p class="text-[11px] text-slate-500">{{ tr('KKT residual', 'KKT 残差') }}</p>
-              <p class="tabular mt-1 text-xl font-bold text-slate-950">{{ result.kktResidual.toExponential(1) }}</p>
+            <div class="rounded-xl bg-tint-strong px-4 py-3">
+              <p class="text-[11px] text-faint">{{ tr('KKT residual', 'KKT 残差') }}</p>
+              <p class="tabular mt-1 text-xl font-bold text-ink-strong">{{ result.kktResidual.toExponential(1) }}</p>
             </div>
           </div>
 
           <!-- weights -->
-          <h3 class="mt-7 text-sm font-semibold text-slate-900">{{ tr('Asset weights', '资产权重') }}</h3>
+          <h3 class="mt-7 text-sm font-semibold text-ink-strong">{{ tr('Asset weights', '资产权重') }}</h3>
           <div class="mt-3 space-y-3">
             <div v-for="row in assetRows" :key="row.name">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-medium text-slate-700"
+                <span class="font-medium text-ink-soft"
                   >{{ row.name }}
-                  <span class="ml-1 font-normal text-slate-400"
+                  <span class="ml-1 font-normal text-muted"
                     >μ {{ fmtPct(row.mu, 1) }} · σ {{ fmtPct(row.vol, 1) }}</span
                   ></span
                 >
-                <span class="tabular font-mono font-semibold text-slate-800">{{ fmtPct(row.weight, 1) }}</span>
+                <span class="tabular font-mono font-semibold text-ink">{{ fmtPct(row.weight, 1) }}</span>
               </div>
-              <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+              <div class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-tint">
                 <div
-                  class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-300"
+                  class="h-full rounded-full bg-gradient-to-r from-brand-2 to-accent-3 transition-all duration-300"
                   :style="{ width: `${Math.max(0, (row.weight / maxWeight) * 100)}%` }"
                 ></div>
               </div>
             </div>
           </div>
 
-          <div class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-slate-500">
+          <div class="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-faint">
             <span>{{ tr('Objective:', '目标函数值：') }} {{ result.objective.toFixed(8) }}</span>
             <span>{{ tr('Weight sum:', '权重和：') }} {{ result.weights.reduce((a, b) => a + b, 0).toFixed(10) }}</span>
             <span
@@ -445,10 +447,10 @@ const chart = computed(() => {
         <section class="card p-6 sm:p-7">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 class="text-base font-bold tracking-tight text-slate-950">
+              <h2 class="text-base font-bold tracking-tight text-ink-strong">
                 {{ tr('Efficient frontier', '有效前沿') }}
               </h2>
-              <p class="mt-1 text-xs text-slate-500">
+              <p class="mt-1 text-xs text-faint">
                 {{
                   tr(
                     'Risk aversion is sampled at 9 log-spaced points from 0.001 to 100; the dot marks the current portfolio.',
@@ -457,12 +459,12 @@ const chart = computed(() => {
                 }}
               </p>
             </div>
-            <div class="flex items-center gap-3 text-[11px] text-slate-500">
+            <div class="flex items-center gap-3 text-[11px] text-faint">
               <span class="inline-flex items-center gap-1.5"
-                ><span class="h-2 w-2 rounded-full bg-indigo-500"></span>{{ tr('Frontier', '前沿') }}</span
+                ><span class="h-2 w-2 rounded-full bg-brand-2"></span>{{ tr('Frontier', '前沿') }}</span
               >
               <span class="inline-flex items-center gap-1.5"
-                ><span class="h-2.5 w-2.5 rounded-full border-2 border-rose-500 bg-white"></span
+                ><span class="h-2.5 w-2.5 rounded-full border-2 border-danger bg-panel"></span
                 >{{ tr('Current', '当前') }}</span
               >
             </div>
@@ -485,10 +487,10 @@ const chart = computed(() => {
                     :x2="chart.W - chart.padR"
                     :y1="tick.y"
                     :y2="tick.y"
-                    stroke="#1e293b"
+                    class="stroke-line"
                     stroke-width="1"
                   />
-                  <text :x="chart.padL - 8" :y="tick.y + 3.5" text-anchor="end" font-size="10" fill="#94a3b8">
+                  <text :x="chart.padL - 8" :y="tick.y + 3.5" text-anchor="end" font-size="10" class="fill-muted">
                     {{ tick.label }}
                   </text>
                 </template>
@@ -498,10 +500,16 @@ const chart = computed(() => {
                     :x2="tick.x"
                     :y1="chart.padT"
                     :y2="chart.H - chart.padB"
-                    stroke="#1e293b"
+                    class="stroke-line"
                     stroke-width="1"
                   />
-                  <text :x="tick.x" :y="chart.H - chart.padB + 16" text-anchor="middle" font-size="10" fill="#94a3b8">
+                  <text
+                    :x="tick.x"
+                    :y="chart.H - chart.padB + 16"
+                    text-anchor="middle"
+                    font-size="10"
+                    class="fill-muted"
+                  >
                     {{ tick.label }}
                   </text>
                 </template>
@@ -512,7 +520,7 @@ const chart = computed(() => {
                 :x2="chart.padL"
                 :y1="chart.padT"
                 :y2="chart.H - chart.padB"
-                stroke="#334155"
+                class="stroke-line-strong"
                 stroke-width="1"
               />
               <line
@@ -520,14 +528,14 @@ const chart = computed(() => {
                 :x2="chart.W - chart.padR"
                 :y1="chart.H - chart.padB"
                 :y2="chart.H - chart.padB"
-                stroke="#334155"
+                class="stroke-line-strong"
                 stroke-width="1"
               />
               <!-- frontier -->
               <polyline
                 :points="chart.line"
                 fill="none"
-                stroke="#818cf8"
+                class="stroke-brand-2"
                 stroke-width="2.5"
                 stroke-linejoin="round"
                 stroke-linecap="round"
@@ -538,8 +546,7 @@ const chart = computed(() => {
                 :cx="dot.cx"
                 :cy="dot.cy"
                 r="3.2"
-                fill="#0b1224"
-                stroke="#818cf8"
+                class="fill-panel-strong stroke-brand-2"
                 stroke-width="2"
               />
               <!-- current -->
@@ -547,18 +554,17 @@ const chart = computed(() => {
                 :cx="chart.current.cx"
                 :cy="chart.current.cy"
                 r="6"
-                fill="#0b1224"
-                stroke="#fb7185"
+                class="fill-panel-strong stroke-danger"
                 stroke-width="3"
               />
-              <text :x="chart.padL" :y="chart.H - 6" font-size="10" fill="#94a3b8">
+              <text :x="chart.padL" :y="chart.H - 6" font-size="10" class="fill-muted">
                 {{ tr('Annualized volatility →', '年化波动率 →') }}
               </text>
               <text
                 :x="10"
                 :y="chart.padT - 4"
                 font-size="10"
-                fill="#94a3b8"
+                class="fill-muted"
                 transform="rotate(-90 10 40)"
                 text-anchor="end"
               >
@@ -569,10 +575,10 @@ const chart = computed(() => {
         </section>
 
         <section class="card p-6">
-          <h3 class="text-sm font-semibold text-slate-900">
+          <h3 class="text-sm font-semibold text-ink-strong">
             {{ tr('Implementation notes & limits', '实现说明与限制') }}
           </h3>
-          <ul class="mt-3 space-y-2 text-xs leading-5 text-slate-600">
+          <ul class="mt-3 space-y-2 text-xs leading-5 text-muted">
             <li>
               ·
               {{

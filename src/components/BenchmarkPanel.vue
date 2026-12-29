@@ -100,16 +100,16 @@ const active = computed(() => rows.find((row) => row.key === activeKey.value) ??
     >
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p class="font-mono text-[10px] tracking-[0.2em] text-slate-500">BENCHMARK CONSOLE / {{ active.sub }}</p>
-          <h2 class="mt-2 text-xl font-bold tracking-[-0.02em] text-white sm:text-2xl">
+          <p class="font-mono text-[10px] tracking-[0.2em] text-faint">BENCHMARK CONSOLE / {{ active.sub }}</p>
+          <h2 class="mt-2 text-xl font-bold tracking-[-0.02em] text-ink-strong sm:text-2xl">
             {{ active.label }}
-            <span class="ml-2 font-mono text-[11px] font-normal tracking-normal text-slate-500"
+            <span class="ml-2 font-mono text-[11px] font-normal tracking-normal text-faint"
               >production ↔ synthetic</span
             >
           </h2>
         </div>
         <div
-          class="flex flex-wrap gap-1.5 rounded-full border border-slate-700/50 bg-slate-900/50 p-1"
+          class="flex flex-wrap gap-1.5 rounded-full border border-line bg-raised p-1"
           role="tablist"
           :aria-label="tr('Choose a benchmark', '选择基准')"
         >
@@ -120,7 +120,7 @@ const active = computed(() => rows.find((row) => row.key === activeKey.value) ??
             role="tab"
             :aria-selected="activeKey === row.key"
             class="rounded-full px-3 py-1.5 font-mono text-[10px] tracking-[0.06em] transition"
-            :class="activeKey === row.key ? 'bg-slate-100 text-slate-950' : 'text-slate-400 hover:text-slate-100'"
+            :class="activeKey === row.key ? 'bg-tint text-ink-strong' : 'text-muted hover:text-ink-strong'"
             @click="activeKey = row.key"
           >
             {{ row.label }}
@@ -129,21 +129,19 @@ const active = computed(() => rows.find((row) => row.key === activeKey.value) ??
       </div>
 
       <div class="mt-7 grid gap-4 lg:grid-cols-2">
-        <section class="rounded-2xl border border-slate-700/40 bg-[#060b17]/70 p-5 sm:p-6">
+        <section class="rounded-2xl border border-line bg-sunken p-5 sm:p-6">
           <div class="flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
-            <p class="font-mono text-[10px] tracking-[0.16em] text-amber-200/80">PRODUCTION REFERENCE</p>
+            <span class="h-1.5 w-1.5 rounded-full bg-warning"></span>
+            <p class="font-mono text-[10px] tracking-[0.16em] text-warning-ink/80">PRODUCTION REFERENCE</p>
           </div>
-          <p class="mt-5 font-mono text-[11px] leading-6 text-slate-500">
-            private company project · production reference
-          </p>
-          <p class="mt-2 text-2xl font-bold tracking-[-0.03em] text-slate-100 sm:text-3xl">
+          <p class="mt-5 font-mono text-[11px] leading-6 text-faint">private company project · production reference</p>
+          <p class="mt-2 text-2xl font-bold tracking-[-0.03em] text-ink-strong sm:text-3xl">
             {{ tr(active.productionEn, active.productionZh) }}
           </p>
-          <p class="mt-3 text-sm leading-7 text-slate-400">
+          <p class="mt-3 text-sm leading-7 text-muted">
             {{ tr(active.productionNoteEn, active.productionNoteZh) }}
           </p>
-          <p class="mt-5 border-t border-slate-800/70 pt-4 text-xs leading-6 text-slate-500">
+          <p class="mt-5 border-t border-line-soft pt-4 text-xs leading-6 text-faint">
             {{
               tr(
                 'Code and data are private and cannot be reproduced here; these numbers stand only as production references.',
@@ -153,19 +151,17 @@ const active = computed(() => rows.find((row) => row.key === activeKey.value) ??
           </p>
         </section>
 
-        <section class="rounded-2xl border border-slate-700/40 bg-[#060b17]/70 p-5 sm:p-6">
+        <section class="rounded-2xl border border-line bg-sunken p-5 sm:p-6">
           <div class="flex items-center gap-2">
-            <span class="h-1.5 w-1.5 rounded-full" :style="{ backgroundColor: active.accent }"></span>
-            <p class="font-mono text-[10px] tracking-[0.16em]" :style="{ color: active.accent }">
-              PUBLIC SYNTHETIC BENCHMARK
-            </p>
+            <span class="accent-fill h-1.5 w-1.5 rounded-full"></span>
+            <p class="accent-text font-mono text-[10px] tracking-[0.16em]">PUBLIC SYNTHETIC BENCHMARK</p>
           </div>
-          <p class="mt-5 font-mono text-[11px] leading-6 text-slate-500">github.com/Herbariaa/ai-prod-bench</p>
-          <p class="mt-2 text-2xl font-bold tracking-[-0.03em] text-slate-100 sm:text-3xl">
+          <p class="mt-5 font-mono text-[11px] leading-6 text-faint">github.com/Herbariaa/ai-prod-bench</p>
+          <p class="mt-2 text-2xl font-bold tracking-[-0.03em] text-ink-strong sm:text-3xl">
             {{ tr(active.syntheticEn, active.syntheticZh) }}
           </p>
-          <p class="mt-3 text-sm leading-7 text-slate-400">{{ tr(active.syntheticNoteEn, active.syntheticNoteZh) }}</p>
-          <p class="mt-5 border-t border-slate-800/70 pt-4 text-xs leading-6 text-slate-500">
+          <p class="mt-3 text-sm leading-7 text-muted">{{ tr(active.syntheticNoteEn, active.syntheticNoteZh) }}</p>
+          <p class="mt-5 border-t border-line-soft pt-4 text-xs leading-6 text-faint">
             {{
               tr(
                 'Fixed workloads, scripts and JSON in the public repo are reproducible. They use a different synthetic dataset, not a copy of the company workload.',
@@ -177,11 +173,10 @@ const active = computed(() => rows.find((row) => row.key === activeKey.value) ??
       </div>
 
       <div
-        class="mt-5 flex flex-col gap-2 rounded-xl border px-4 py-3 text-xs leading-6 sm:flex-row sm:items-center sm:justify-between"
-        :style="{ borderColor: 'color-mix(in srgb, ' + active.accent + ' 28%, transparent)' }"
+        class="accent-border mt-5 flex flex-col gap-2 rounded-xl border px-4 py-3 text-xs leading-6 sm:flex-row sm:items-center sm:justify-between"
       >
-        <p class="text-slate-400">
-          <span class="font-medium text-slate-200">{{ tr('Scope note:', '口径提醒：') }}</span>
+        <p class="text-muted">
+          <span class="font-medium text-ink">{{ tr('Scope note:', '口径提醒：') }}</span>
           {{
             tr(
               'Production references and public synthetic measurements are not directly comparable. A higher public speedup does not mean the production system is faster.',
@@ -193,13 +188,13 @@ const active = computed(() => rows.find((row) => row.key === activeKey.value) ??
           href="https://github.com/Herbariaa/ai-prod-bench/blob/master/docs/methodology.md"
           target="_blank"
           rel="noopener"
-          class="shrink-0 font-mono text-[10px] tracking-[0.08em] text-cyan-200 hover:text-cyan-100"
+          class="shrink-0 font-mono text-[10px] tracking-[0.08em] text-brand-ink hover:text-brand-ink"
           >METHODOLOGY ↗</a
         >
       </div>
     </div>
 
-    <p class="px-1 text-xs leading-6 text-slate-500">
+    <p class="px-1 text-xs leading-6 text-faint">
       {{
         tr(
           'Public synthetic numbers are now checked in for RTX 3070 / 4090 CUDA, TensorRT, RAG and RTX 3070 vLLM serving. Production references remain private and are not comparable; synthetic results are not production SLAs.',

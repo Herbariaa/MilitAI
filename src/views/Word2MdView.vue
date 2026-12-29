@@ -137,11 +137,11 @@ function downloadMarkdown() {
       <section class="card p-6 sm:p-7">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p class="font-mono text-[10px] tracking-[0.16em] text-cyan-200/70">BROWSER-NATIVE CONVERSION</p>
-            <h2 class="mt-2 text-lg font-bold tracking-[-0.02em] text-white">
+            <p class="font-mono text-[10px] tracking-[0.16em] text-brand-ink/70">BROWSER-NATIVE CONVERSION</p>
+            <h2 class="mt-2 text-lg font-bold tracking-[-0.02em] text-ink-strong">
               {{ tr('Turn files into Markdown', '把文件变成 Markdown') }}
             </h2>
-            <p class="mt-1 text-sm leading-6 text-slate-400">
+            <p class="mt-1 text-sm leading-6 text-muted">
               {{
                 tr(
                   'DOCX / PDF / images, up to 100 MB. Files are processed only in this browser and never sent to a MilitAI server.',
@@ -167,8 +167,8 @@ function downloadMarkdown() {
           class="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed px-5 py-10 text-center transition"
           :class="
             dragging
-              ? 'border-cyan-300/70 bg-cyan-300/10'
-              : 'border-slate-700/60 bg-slate-950/30 hover:border-cyan-300/40 hover:bg-cyan-300/5'
+              ? 'border-brand/70 bg-brand/10'
+              : 'border-line-strong bg-sunken hover:border-brand/40 hover:bg-brand/5'
           "
           role="button"
           tabindex="0"
@@ -181,14 +181,14 @@ function downloadMarkdown() {
           @drop.prevent="onDrop"
         >
           <div
-            class="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-300/10 font-mono text-xl font-bold text-cyan-200 ring-1 ring-cyan-300/30"
+            class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/10 font-mono text-xl font-bold text-brand-ink ring-1 ring-brand/30"
           >
             A2M
           </div>
-          <p class="mt-4 text-sm font-semibold text-slate-200">
+          <p class="mt-4 text-sm font-semibold text-ink">
             {{ file ? file.name : tr('Drop a file here, or click to choose one', '拖拽文件到这里，或点击选择文件') }}
           </p>
-          <p class="mt-1 text-xs text-slate-500">
+          <p class="mt-1 text-xs text-faint">
             {{
               file
                 ? `${formatSize(file.size)} · ${tr('click to replace', '点击可重新选择')}`
@@ -199,7 +199,7 @@ function downloadMarkdown() {
 
         <div
           v-if="error"
-          class="mt-4 rounded-xl border border-rose-300/25 bg-rose-300/10 px-4 py-3 text-sm leading-6 text-rose-100"
+          class="mt-4 rounded-xl border border-danger/30 bg-danger/10 px-4 py-3 text-sm leading-6 text-danger-ink"
         >
           {{ error }}
         </div>
@@ -208,8 +208,8 @@ function downloadMarkdown() {
           <button type="button" class="btn btn-primary" :disabled="!file || loading" @click="convert">
             {{ loading ? tr('Converting…', '正在转换…') : tr('Convert to Markdown', '转换为 Markdown') }}
           </button>
-          <span v-if="progress" class="text-xs text-slate-500" aria-live="polite">{{ progress.message }}</span>
-          <span v-else-if="elapsedMs !== null" class="text-xs text-emerald-200">
+          <span v-if="progress" class="text-xs text-faint" aria-live="polite">{{ progress.message }}</span>
+          <span v-else-if="elapsedMs !== null" class="text-xs text-success-ink">
             {{
               tr(`Converted in ${(elapsedMs / 1000).toFixed(2)}s`, `转换完成，用时 ${(elapsedMs / 1000).toFixed(2)} 秒`)
             }}
@@ -217,26 +217,28 @@ function downloadMarkdown() {
         </div>
         <div
           v-if="loading && progress?.percent !== undefined"
-          class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-800"
+          class="mt-3 h-1.5 overflow-hidden rounded-full bg-tint"
           aria-hidden="true"
         >
           <div
-            class="h-full rounded-full bg-gradient-to-r from-cyan-300 to-indigo-400 transition-all"
+            class="h-full rounded-full bg-gradient-to-r from-brand-bright to-brand-2 transition-all"
             :style="{ width: `${progress.percent}%` }"
           ></div>
         </div>
       </section>
 
       <section v-if="markdown" class="card overflow-hidden" aria-live="polite">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/60 px-6 py-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line-soft px-6 py-4">
           <div>
-            <h2 class="text-base font-bold tracking-[-0.02em] text-white">{{ tr('Conversion result', '转换结果') }}</h2>
-            <p class="mt-0.5 text-xs text-slate-500">
-              <span class="mr-2 font-mono font-semibold text-cyan-200">{{ format ? formatLabels[format] : '' }}</span>
+            <h2 class="text-base font-bold tracking-[-0.02em] text-ink-strong">
+              {{ tr('Conversion result', '转换结果') }}
+            </h2>
+            <p class="mt-0.5 text-xs text-faint">
+              <span class="mr-2 font-mono font-semibold text-brand-ink">{{ format ? formatLabels[format] : '' }}</span>
               {{ stats.chars }} {{ tr('chars', '字符') }} · {{ stats.lines }} {{ tr('lines', '行') }} ·
               {{ stats.headings }} {{ tr('headings', '个标题') }} · {{ stats.tables }} {{ tr('table rows', '行表格') }}
             </p>
-            <p v-if="warnings.length" class="mt-1 text-xs leading-5 text-amber-200">
+            <p v-if="warnings.length" class="mt-1 text-xs leading-5 text-warning-ink">
               {{ warnings.join(tr('; ', '；')) }}
             </p>
           </div>
@@ -249,8 +251,8 @@ function downloadMarkdown() {
             </button>
           </div>
         </div>
-        <div class="scroll-thin max-h-[540px] overflow-auto bg-slate-950/40 p-5">
-          <pre class="whitespace-pre-wrap break-words font-mono text-[12px] leading-7 text-slate-300">{{
+        <div class="scroll-thin max-h-[540px] overflow-auto bg-sunken-strong p-5">
+          <pre class="whitespace-pre-wrap break-words font-mono text-[12px] leading-7 text-ink-soft">{{
             markdown
           }}</pre>
         </div>
@@ -259,36 +261,38 @@ function downloadMarkdown() {
 
     <aside class="space-y-5">
       <div class="card p-6">
-        <p class="font-mono text-[10px] tracking-[0.16em] text-slate-500">ONLINE CAPABILITY</p>
-        <h3 class="mt-2 text-base font-bold tracking-[-0.02em] text-white">{{ tr('What runs online', '在线能力') }}</h3>
-        <ul class="mt-4 space-y-3 text-sm leading-6 text-slate-400">
+        <p class="font-mono text-[10px] tracking-[0.16em] text-faint">ONLINE CAPABILITY</p>
+        <h3 class="mt-2 text-base font-bold tracking-[-0.02em] text-ink-strong">
+          {{ tr('What runs online', '在线能力') }}
+        </h3>
+        <ul class="mt-4 space-y-3 text-sm leading-6 text-muted">
           <li class="flex gap-2">
-            <span class="text-cyan-300">✓</span
+            <span class="text-brand-ink">✓</span
             ><span
-              ><span class="text-slate-200">DOCX</span>:
+              ><span class="text-ink">DOCX</span>:
               {{ tr('headings, paragraphs, lists, tables and links', '标题、段落、列表、表格与链接') }}</span
             >
           </li>
           <li class="flex gap-2">
-            <span class="text-cyan-300">✓</span
+            <span class="text-brand-ink">✓</span
             ><span
-              ><span class="text-slate-200">PDF</span>:
+              ><span class="text-ink">PDF</span>:
               {{
                 tr('text layer; scanned pages are pointed to local OCR', '提取文本层；扫描页会提示改用本地 OCR')
               }}</span
             >
           </li>
           <li class="flex gap-2">
-            <span class="text-cyan-300">✓</span
+            <span class="text-brand-ink">✓</span
             ><span
-              ><span class="text-slate-200">{{ tr('Images', '图片') }}</span
+              ><span class="text-ink">{{ tr('Images', '图片') }}</span
               >: {{ tr('Tesseract.js OCR (chi_sim + eng)', 'Tesseract.js OCR（chi_sim + eng）') }}</span
             >
           </li>
           <li class="flex gap-2">
-            <span class="text-slate-600">—</span
+            <span class="text-muted">—</span
             ><span
-              ><span class="text-slate-300">{{ tr('Audio / video', '音频 / 视频') }}</span
+              ><span class="text-ink-soft">{{ tr('Audio / video', '音频 / 视频') }}</span
               >:
               {{
                 tr(
@@ -314,13 +318,13 @@ function downloadMarkdown() {
       </div>
 
       <div class="card p-6">
-        <p class="font-mono text-[10px] tracking-[0.16em] text-slate-500">
+        <p class="font-mono text-[10px] tracking-[0.16em] text-faint">
           {{ tr('PRIVACY / BY DESIGN', 'PRIVACY / 隐私') }}
         </p>
-        <h3 class="mt-2 text-base font-bold tracking-[-0.02em] text-white">
+        <h3 class="mt-2 text-base font-bold tracking-[-0.02em] text-ink-strong">
           {{ tr('Files never leave your device', '文件没有离开你的设备') }}
         </h3>
-        <p class="mt-3 text-sm leading-7 text-slate-400">
+        <p class="mt-3 text-sm leading-7 text-muted">
           {{
             tr(
               'This page calls no backend. DOCX is parsed locally, PDF text is extracted in the browser, and images run OCR on your device. Image OCR downloads its model once; your file is never uploaded.',
@@ -331,14 +335,14 @@ function downloadMarkdown() {
       </div>
 
       <div class="card p-6">
-        <p class="font-mono text-[10px] tracking-[0.16em] text-slate-500">{{ tr('TRY THIS', '可以试什么') }}</p>
-        <ol class="mt-3 space-y-3 text-sm leading-6 text-slate-400">
+        <p class="font-mono text-[10px] tracking-[0.16em] text-faint">{{ tr('TRY THIS', '可以试什么') }}</p>
+        <ol class="mt-3 space-y-3 text-sm leading-6 text-muted">
           <li>
-            <span class="mr-2 font-mono text-cyan-200">01</span
+            <span class="mr-2 font-mono text-brand-ink">01</span
             >{{ tr('Download the sample .docx, then upload it back.', '下载示例 `.docx`，再上传回来。') }}
           </li>
           <li>
-            <span class="mr-2 font-mono text-cyan-200">02</span
+            <span class="mr-2 font-mono text-brand-ink">02</span
             >{{
               tr(
                 'Try a PDF with a text layer and inspect the page breaks.',
@@ -347,7 +351,7 @@ function downloadMarkdown() {
             }}
           </li>
           <li>
-            <span class="mr-2 font-mono text-cyan-200">03</span
+            <span class="mr-2 font-mono text-brand-ink">03</span
             >{{
               tr('Upload an image with text and watch the OCR progress.', '上传带文字的图片，观察 OCR 进度与结果。')
             }}

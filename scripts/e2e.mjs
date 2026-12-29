@@ -34,9 +34,10 @@ assert(
   (await page.locator('link[rel="icon"][href="/assets/brand/favicon.svg"]').count()) === 1,
   'new brand favicon is linked'
 );
+const headerWordmark = await page.locator('header img[alt="Milit"]').getAttribute('src');
 assert(
-  (await page.locator('header img[src="/assets/brand/militai-wordmark.svg"]').count()) === 1,
-  'header uses the original Milit wordmark'
+  /\/assets\/brand\/militai-wordmark(?:-light)?\.svg$/.test(headerWordmark ?? ''),
+  'header uses a theme-appropriate Milit wordmark'
 );
 assert(!(await page.locator('header').innerText()).includes('Writing'), 'top writing entry is removed in English');
 assert((await page.locator('h1').innerText()).includes('Militate against'), 'home hero renders new positioning');
@@ -185,6 +186,88 @@ assert(
   (await page.locator('body').innerText()).includes('Open to: Full-Stack AI Engineer'),
   'about page includes job intent'
 );
+
+// ------------------------------------------------------------------ theme
+const autoCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+const autoPage = await autoCtx.newPage();
+await autoPage.goto(`${base}/`, { waitUntil: 'networkidle' });
+assert(
+  (await autoPage.evaluate(() => document.documentElement.dataset.theme)) === 'light',
+  'theme defaults to the system light preference'
+);
+assert(
+  (await autoPage.evaluate(() => localStorage.getItem('militai.theme'))) === null,
+  'system-derived theme is not persisted as a manual choice'
+);
+await autoPage.emulateMedia({ colorScheme: 'dark' });
+await autoPage.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+assert(
+  (await autoPage.evaluate(() => localStorage.getItem('militai.theme'))) === null,
+  'system theme changes follow while no manual choice exists'
+);
+await autoPage.locator('header nav .theme-toggle').click();
+await autoPage.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+assert(
+  (await autoPage.evaluate(() => localStorage.getItem('militai.theme'))) === 'light',
+  'manual theme switch is stored'
+);
+await autoPage.reload({ waitUntil: 'networkidle' });
+assert(
+  (await autoPage.evaluate(() => document.documentElement.dataset.theme)) === 'light',
+  'manual theme choice survives reload'
+);
+await autoPage.emulateMedia({ colorScheme: 'light' });
+await autoPage.waitForTimeout(150);
+await autoPage.emulateMedia({ colorScheme: 'dark' });
+await autoPage.waitForTimeout(150);
+assert(
+  (await autoPage.evaluate(() => document.documentElement.dataset.theme)) === 'light',
+  'manual theme choice ignores later system changes'
+);
+await autoPage.evaluate(() => localStorage.setItem('militai.theme', 'sepia'));
+await autoPage.reload({ waitUntil: 'networkidle' });
+assert(
+  (await autoPage.evaluate(() => document.documentElement.dataset.theme)) === 'dark',
+  'invalid stored theme falls back to the system preference'
+);
+await autoCtx.close();
+
+const mobileThemeCtx = await browser.newContext({ viewport: { width: 320, height: 800 }, colorScheme: 'light' });
+const mobileThemePage = await mobileThemeCtx.newPage();
+await mobileThemePage.goto(`${base}/`, { waitUntil: 'networkidle' });
+await mobileThemePage.getByRole('button', { name: /MENU|菜单/ }).click();
+assert(await mobileThemePage.locator('#mobile-nav .theme-toggle').isVisible(), 'mobile menu exposes theme toggle');
+await mobileThemePage.locator('#mobile-nav .theme-toggle').click();
+assert(
+  (await mobileThemePage.evaluate(() => document.documentElement.dataset.theme)) === 'dark',
+  'mobile theme toggle switches the theme'
+);
+assert(
+  await mobileThemePage.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth),
+  'mobile theme control does not overflow the 320px viewport'
+);
+await mobileThemeCtx.close();
+
+const bootCtx = await browser.newContext({ colorScheme: 'light' });
+const bootPage = await bootCtx.newPage();
+await bootPage.route('**/assets/app/index-*.js', async (route) => {
+  await new Promise((resolve) => setTimeout(resolve, 1200));
+  await route.continue();
+});
+const bootNavigation = bootPage.goto(`${base}/`, { waitUntil: 'commit' });
+await bootPage.waitForFunction(
+  () => document.documentElement.dataset.theme === 'light' && document.querySelector('#app')?.childElementCount === 0
+);
+const bootState = await bootPage.evaluate(() => ({
+  theme: document.documentElement.dataset.theme,
+  background: getComputedStyle(document.documentElement).backgroundColor,
+}));
+assert(
+  bootState.theme === 'light' && bootState.background === 'rgb(231, 228, 222)',
+  'first paint receives the resolved theme before Vue mounts'
+);
+await bootNavigation;
+await bootCtx.close();
 
 if (errors.length) {
   console.error('\nBrowser errors:\n' + errors.join('\n'));
