@@ -56,8 +56,9 @@ export const writingPieces: WritingPiece[] = [
     category: 'PYTHON × C++',
     title: '用 Python 和 C++ 实现带约束的均值-方差优化',
     titleEn: 'Constrained mean-variance optimization in Python and C++',
-    excerpt: '投影梯度、FISTA 重启、双实现对拍，以及 6.41× 加速背后的条件。',
-    excerptEn: 'Projected gradients, FISTA restart, cross-language parity and the conditions behind a 6.41× speedup.',
+    excerpt: '投影梯度、FISTA 重启、双实现对拍，以及示例加速背后的适用条件。',
+    excerptEn:
+      'Projected gradients, FISTA restart, cross-language parity and the conditions behind the example speedup.',
     href: 'https://herbaria.blog/posts/401-invest-opt-engine-python-cpp/',
     accent: '#fbbf24',
   },

@@ -55,18 +55,18 @@ const principles = [
 const now = [
   {
     label: 'SHIPPING',
-    en: 'Project matrix redesign, browser-native Any2MD, unified project detail pages and bilingual UI.',
-    zh: '项目矩阵重构、Any2MD 浏览器版、统一项目详情页与中英文界面。',
+    en: 'docrag v0.6.0, invest-opt-engine v0.3.0, agent-guard v0.3.0, gateway v0.4.0, finetune-lab RTX 4090 smoke and ai-prod-bench vLLM serving results.',
+    zh: 'docrag v0.6.0、invest-opt-engine v0.3.0、agent-guard v0.3.0、gateway v0.4.0、finetune-lab RTX 4090 smoke 与 ai-prod-bench vLLM 服务实测。',
   },
   {
     label: 'IN PROGRESS',
-    en: 'Proxy forwarding and auth for militai-gateway; RTX 3070 training results for finetune-lab.',
-    zh: 'militai-gateway 的代理转发与鉴权；finetune-lab 的 GPU 训练结果。',
+    en: 'RTX 3070 reproduction for finetune-lab; Kubernetes manifests and alerting rules for militai-gateway.',
+    zh: 'finetune-lab 的 RTX 3070 复现；militai-gateway 的 Kubernetes manifests 与告警规则。',
   },
   {
     label: 'NEXT',
-    en: 'vLLM serving measurements, more downloadable starter packs and the partner maintainer program.',
-    zh: 'vLLM serving 实测、更多可下载实验包、伙伴维护机制。',
+    en: 'More downloadable starter packs and the partner maintainer program.',
+    zh: '更多可下载实验包、伙伴维护机制。',
   },
 ];
 </script>

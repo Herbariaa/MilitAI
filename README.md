@@ -37,19 +37,19 @@
 | #   | 项目                                                                    | 现场               | 状态         | 核心证据                                                                                      |
 | --- | ----------------------------------------------------------------------- | ------------------ | ------------ | --------------------------------------------------------------------------------------------- |
 | 01  | [Any2MD](https://www.militai.top/projects/any2md)                       | 浏览器内转换       | `LIVE DEMO`  | DOCX / PDF 文本层 / 图片 OCR；文件不上传                                                      |
-| 02  | [docrag](https://www.militai.top/projects/docrag)                       | 实时检索与评测     | `LIVE DEMO`  | 8 docs / 40 chunks；困难集 R@3 0.8333 → 0.9167；16 tests                                      |
-| 03  | [invest-opt-engine](https://www.militai.top/projects/invest-opt-engine) | 实时优化与前沿图   | `LIVE DEMO`  | 23 tests；Python → C++ 6.41×（8 资产示例）；KKT 残差 < 1e-9                                   |
-| 04  | [agent-guard](https://www.militai.top/projects/agent-guard)             | 审批与 trace 回放  | `LIVE DEMO`  | 27 tests；审批 fail-closed；30 / 32 条 trace 事件                                             |
-| 05  | [ai-prod-bench](https://www.militai.top/projects/ai-prod-bench)         | Benchmark 控制台   | `BENCHMARK`  | CUDA 69.80×、RAG +0.070、TensorRT 1.0014×（合成实测）；vLLM 待跑                              |
+| 02  | [docrag](https://www.militai.top/projects/docrag)                       | 实时检索与评测     | `LIVE DEMO`  | v0.6.0；54 tests；困难集 R@3 0.8333 → 0.9167；可选 Milvus 与 PDF 页码 / bbox 引用             |
+| 03  | [invest-opt-engine](https://www.militai.top/projects/invest-opt-engine) | 实时优化与前沿图   | `LIVE DEMO`  | v0.3.0；51 tests；OSQP 行业 / 换手上限；Python → C++ 6.31×（8 资产示例）                      |
+| 04  | [agent-guard](https://www.militai.top/projects/agent-guard)             | 审批与 trace 回放  | `LIVE DEMO`  | v0.3.0；74 tests；异步硬超时、幂等重试、fail-closed 审批与 LangGraph 示例                     |
+| 05  | [ai-prod-bench](https://www.militai.top/projects/ai-prod-bench)         | Benchmark 控制台   | `BENCHMARK`  | RTX 3070 / 4090 合成实测；vLLM 并发 8 达 1,882.3 tok/s；RAG +0.070；生产参考与合成分列        |
 | 06  | [militai-gateway](https://www.militai.top/projects/militai-gateway)     | Runbook 与构建状态 | `BUILDING`   | Spring Boot 3.3 / Java 17；v0.4.0；20 tests；代理、鉴权与 Prometheus / Grafana 可观测性已实现 |
-| 07  | [finetune-lab](https://www.militai.top/projects/finetune-lab)           | Runbook 与实验状态 | `EXPERIMENT` | QLoRA 4-bit NF4；5 tests；真实 GPU 结果待跑                                                   |
+| 07  | [finetune-lab](https://www.militai.top/projects/finetune-lab)           | Runbook 与实验状态 | `EXPERIMENT` | v0.2.0；32 tests；AutoDL RTX 4090 真实 smoke 已入库；RTX 3070（Issue #1）仍待跑               |
 | 08  | [Herbaria's Blog](https://www.militai.top/projects/herbariaa-blog)      | 精选文章入口       | `LIVE SITE`  | 74 篇文章；项目复盘 400–408                                                                   |
 
 ### 口径边界
 
 - **在线 Demo**：浏览器内运行，不上传文件；演示数据为合成或虚构内容。
 - **生产参考**：来自公司项目，代码与数据不公开，不能在站点上复现；CUDA 15min→2min、TensorRT 8.5→4.2ms、RAG Recall@5 0.72→0.86 属于这一类。
-- **公开合成基准**：ai-prod-bench 中的 RTX 3070 / M4 Pro 实测，使用与生产不同的合成负载；两套数字不合并、不互证。
+- **公开合成基准**：ai-prod-bench 中的 RTX 3070 / 4090 与 M4 Pro 实测，使用与生产不同的合成负载；两套数字不合并、不互证，也不是生产 SLA。
 - **in progress**：gallery 与 about 页面明确标注 `BUILDING` / `EXPERIMENT` / 待跑，不把 roadmap 写成已完成。
 
 ---

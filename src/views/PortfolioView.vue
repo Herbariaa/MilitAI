@@ -347,15 +347,15 @@ const chart = computed(() => {
             <tbody class="tabular text-slate-700">
               <tr class="border-b border-slate-50">
                 <td class="py-2">{{ tr('Python reference', 'Python 参考实现') }}</td>
-                <td class="py-2 text-right">1.310 ms</td>
+                <td class="py-2 text-right">1.116 ms</td>
               </tr>
               <tr class="border-b border-slate-50">
                 <td class="py-2">C++17（ctypes）</td>
-                <td class="py-2 text-right">0.204 ms</td>
+                <td class="py-2 text-right">0.177 ms</td>
               </tr>
               <tr>
                 <td class="py-2 font-semibold text-slate-900">{{ tr('Speedup', '加速比') }}</td>
-                <td class="py-2 text-right font-semibold text-indigo-700">6.41×</td>
+                <td class="py-2 text-right font-semibold text-indigo-700">6.31×</td>
               </tr>
             </tbody>
           </table>
@@ -595,8 +595,8 @@ const chart = computed(() => {
               ·
               {{
                 tr(
-                  'Only budget and box constraints are supported; no sector or factor-exposure constraints. The backtest is simplified and synthetic results cannot judge real-market strategy performance.',
-                  '只支持预算约束与箱约束，没有行业或因子暴露约束；回测是简化模型，合成数据上的结果不能用于判断策略在真实市场中的表现。'
+                  'This in-browser demo solves only budget and box constraints with the TypeScript FISTA port; the Python / C++ repo additionally exposes an OSQP backend for sector exposure ceilings and a total L1 turnover cap. The backtest is simplified and synthetic results cannot judge real-market strategy performance.',
+                  '本页浏览器演示只用 TypeScript FISTA 移植版求解预算与箱约束；Python / C++ 仓库另提供 OSQP 后端，可加上行业暴露上限与 L1 总换手上限。回测是简化模型，合成数据上的结果不能用于判断策略在真实市场中的表现。'
                 )
               }}
             </li>

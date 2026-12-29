@@ -28,10 +28,12 @@ const rows: BenchRow[] = [
     productionZh: '15min → 2min',
     productionNoteEn: '7.5× · RTX 4090 24GB · 100k-asset batch · VRAM 18GB→9GB · relative error <1e-6',
     productionNoteZh: '7.5× · RTX 4090 24GB · 10 万级资产 · 显存 18GB→9GB · 相对误差 <1e-6',
-    syntheticEn: '69.80×',
-    syntheticZh: '69.80×',
-    syntheticNoteEn: 'RTX 3070 8GB · 100,000×2,520×4 · CPU 412.17ms → CUDA 5.905ms · max_abs_diff 4.17e-6',
-    syntheticNoteZh: 'RTX 3070 8GB · 100,000×2,520×4 · CPU 412.17ms → CUDA 5.905ms · max_abs_diff 4.17e-6',
+    syntheticEn: '69.80× / 190.77×',
+    syntheticZh: '69.80× / 190.77×',
+    syntheticNoteEn:
+      'RTX 3070 8GB 69.80× (CPU 412.17ms → CUDA 5.905ms, max_abs_diff 4.17e-6) · RTX 4090 190.77× (CPU 655.61ms → 3.4367ms)',
+    syntheticNoteZh:
+      'RTX 3070 8GB 69.80×（CPU 412.17ms → CUDA 5.905ms，max_abs_diff 4.17e-6）· RTX 4090 190.77×（CPU 655.61ms → 3.4367ms）',
     accent: '#38bdf8',
   },
   {
@@ -44,8 +46,10 @@ const rows: BenchRow[] = [
     productionNoteZh: '≈2.0× · 64 维风险评分 MLP · batch 32 · AUC 0.892→0.891',
     syntheticEn: '1.0014×',
     syntheticZh: '1.0014×',
-    syntheticNoteEn: 'Tiny 64→128→64→1 MLP · RTX 3070 · AUC 0.890829 unchanged · kernel-launch bound',
-    syntheticNoteZh: '小型 64→128→64→1 MLP · RTX 3070 · AUC 0.890829 不变 · kernel launch 开销主导',
+    syntheticNoteEn:
+      'Tiny 64→128→64→1 MLP · RTX 3070: AUC 0.890829 unchanged, kernel-launch bound · RTX 4090 FP16 p50 0.022656ms, AUC 0.890902→0.890907',
+    syntheticNoteZh:
+      '小型 64→128→64→1 MLP · RTX 3070：AUC 0.890829 不变，kernel launch 开销主导 · RTX 4090 FP16 p50 0.022656ms，AUC 0.890902→0.890907',
     accent: '#34d399',
   },
   {
@@ -66,18 +70,18 @@ const rows: BenchRow[] = [
   {
     key: 'vllm',
     label: 'vLLM',
-    sub: 'SERVING HARNESS',
+    sub: 'SERVING MEASURED',
     productionEn: 'POC stage',
     productionZh: 'POC 阶段',
     productionNoteEn:
       'vLLM + Agent microservices, K8s, Prometheus / Grafana load tests and a latency / throughput / resource baseline report',
     productionNoteZh: 'vLLM + Agent 微服务、K8s、Prometheus / Grafana 压测与延迟/吞吐/资源基线报告',
-    syntheticEn: 'harness ready',
-    syntheticZh: 'harness ready',
+    syntheticEn: '1,882.3 tok/s',
+    syntheticZh: '1,882.3 tok/s',
     syntheticNoteEn:
-      'OpenAI-compatible /v1/chat/completions, SSE, TTFT / TPOT / throughput; mock-server tests ready, RTX 3070 result pending',
+      'RTX 3070 8GB · Qwen2.5-0.5B-Instruct · concurrency 1→8: 265.8→1,882.3 tok/s · TTFT p50 25.60ms · peak VRAM 4,132 MiB · no failures',
     syntheticNoteZh:
-      'OpenAI 兼容 /v1/chat/completions、SSE、TTFT / TPOT / 吞吐；mock-server 测试就绪，RTX 3070 结果待跑',
+      'RTX 3070 8GB · Qwen2.5-0.5B-Instruct · 并发 1→8：265.8→1,882.3 tok/s · TTFT p50 25.60ms · 峰值显存 4,132 MiB · 无失败请求',
     accent: '#c084fc',
   },
 ];
@@ -130,7 +134,9 @@ const active = computed(() => rows.find((row) => row.key === activeKey.value) ??
             <span class="h-1.5 w-1.5 rounded-full bg-amber-300"></span>
             <p class="font-mono text-[10px] tracking-[0.16em] text-amber-200/80">PRODUCTION REFERENCE</p>
           </div>
-          <p class="mt-5 font-mono text-[11px] leading-6 text-slate-500">resume / private company project</p>
+          <p class="mt-5 font-mono text-[11px] leading-6 text-slate-500">
+            private company project · production reference
+          </p>
           <p class="mt-2 text-2xl font-bold tracking-[-0.03em] text-slate-100 sm:text-3xl">
             {{ tr(active.productionEn, active.productionZh) }}
           </p>
@@ -196,8 +202,8 @@ const active = computed(() => rows.find((row) => row.key === activeKey.value) ??
     <p class="px-1 text-xs leading-6 text-slate-500">
       {{
         tr(
-          'These are the results measured or scoped in the current repo; RTX 3070 serving results are still pending. We keep the “pending” label instead of calling it done.',
-          '这是当前仓库中已经测得或已说明边界的结果；vLLM serving 的 GPU 结果仍待跑。我们保留“未完成”的标签，而不是把它写成已完成。'
+          'Public synthetic numbers are now checked in for RTX 3070 / 4090 CUDA, TensorRT, RAG and RTX 3070 vLLM serving. Production references remain private and are not comparable; synthetic results are not production SLAs.',
+          '公开合成实测已入库：RTX 3070 / 4090 的 CUDA、TensorRT、RAG 与 RTX 3070 vLLM serving。生产参考仍然私有且不可直接比较；合成结果不是生产 SLA。'
         )
       }}
     </p>

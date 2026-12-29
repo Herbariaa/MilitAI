@@ -2,6 +2,16 @@
 
 > 这是公开路线图，不是承诺清单。状态只在有可验证证据后改变。
 
+## Shipped — 2026-12-29 “Evidence sync”
+
+- [x] **docrag v0.6.0**：54 tests；可选 Milvus 向量索引、JSON 索引持久化与 PyMuPDF 版面解析（页码 / bbox 引用）
+- [x] **invest-opt-engine v0.3.0**：51 tests；OSQP 行业上限 / L1 总换手上限、协方差收缩、前沿扫描与向量化滚动回测
+- [x] **agent-guard v0.3.0**：74 tests；同步 / 异步硬超时、幂等键去重与 LangGraph interrupt 审批示例
+- [x] **ai-prod-bench**：RTX 3070 vLLM serving 与 RTX 4090 CUDA / TensorRT 复测入库
+- [x] **militai-gateway v0.4.0**：代理、API Key / HS256 JWT 鉴权、Prometheus / Grafana 与 20 tests
+- [x] **finetune-lab v0.2.0**：32 tests；公开数据适配、污染检查、BERTScore / LLM-judge 接口与 AutoDL RTX 4090 真实训练 / 评测 smoke
+- [x] 全站中英文项目数据、About、README、GitHub Profile 与网关 README 同步至可验证的最新状态
+
 ## Shipped — v0.4.0 “Bilingual / Brand”
 
 - [x] 由原 icon 重绘的 `Milit` 字标 SVG，替换 header / footer / favicon / OG
@@ -25,9 +35,8 @@
 
 ## In progress
 
-- [ ] **militai-gateway**：工具代理转发 `/api/tools/{id}/invoke`、鉴权、Prometheus 指标
-- [ ] **finetune-lab**：RTX 3070 上完成 QLoRA 训练与评测，提交真实 `results/eval.json`
-- [ ] **ai-prod-bench**：vLLM serving 在 RTX 3070 上的 TTFT / TPOT / 吞吐结果
+- [ ] **finetune-lab**：在 RTX 3070 上复现 QLoRA 训练与评测（Issue #1；当前已有 AutoDL RTX 4090 smoke，不用它替代）
+- [ ] **militai-gateway**：Kubernetes manifests 与告警规则（v0.4.0 的代理、鉴权与可观测性已入库）
 - [ ] **Any2MD**：为图片 OCR 提供更稳定的模型托管；评估扫描版 PDF 的在线 OCR 边界
 - [ ] **CI**：在 Ubuntu runner 中运行 Playwright e2e（当前 e2e 为本地可选）
 
@@ -35,7 +44,6 @@
 
 - [ ] 邀请第一批长期伙伴，明确项目 owner / reviewer / release 流程
 - [ ] 一个项目一个“可下载 starter pack”（runbook、配置、样例数据）
-- [ ] 中文 / 英文双语 About 与项目摘要
 - [ ] 更完整的内容索引：按主题、难度和证据类型组织 74 篇 field notes
 - [ ] 真实用户反馈驱动的修复：记录哪些页面/演示被使用，而不是只追新项目
 

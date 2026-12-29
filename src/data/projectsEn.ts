@@ -37,9 +37,9 @@ export const projectsEn: Record<string, Partial<Project>> = {
     categoryZh: 'RETRIEVAL',
     tagline: 'Turn “it feels better” into a measurable Recall.',
     summary:
-      'An evaluable, citation-first Chinese RAG toolkit. Chunking, BM25, vectors, RRF, reranking and cited answers can each be toggled and ablated.',
+      'An evaluable, citation-first Chinese RAG toolkit v0.6.0: heading-aware chunking, ablatable BM25 / vectors / RRF / lexical rerank, optional BGE, FAISS and Milvus, plus PDF citations with page numbers and bboxes.',
     description:
-      'docrag turns retrieval quality into an ablation experiment: heading-aware chunking, BM25 and TF-IDF hashed vectors, RRF fusion, lexical reranking, cited answers, and Recall@K / MRR on shared qrels. With an LLM, it generates answers with [n] citations; without one, or if the call fails, it falls back to extractive answers that still keep citations.',
+      'docrag turns retrieval quality into an ablation experiment: heading-aware chunking, BM25 and TF-IDF hashed vectors, RRF fusion, lexical reranking, cited answers, and Recall@K / MRR on shared qrels. v0.6.0 adds an optional Milvus vector index, JSON persistence, and optional PyMuPDF layout parsing that emits heading paths, Markdown / JSON tables, separate figure and table chunks, and citations with page, bbox, block type and caption. PDF parsing is a heuristic baseline without OCR.',
     statusNote: 'Live in-browser retrieval and evaluation; the corpus is 8 synthetic investment-research documents.',
     resources: [
       { label: 'Implementation notes', href: 'https://herbaria.blog/posts/400-docrag-rag-evaluation/', kind: 'ARTICLE' },
@@ -49,21 +49,22 @@ export const projectsEn: Record<string, Partial<Project>> = {
     metrics: [
       { label: 'Corpus', value: '8 docs / 40 chunks', note: 'Heading-aware chunks with heading paths preserved' },
       { label: 'Hard-set R@3', value: '0.8333 → 0.9167', note: 'hybrid → hybrid + lexical rerank' },
-      { label: 'Automated tests', value: '16 tests', note: 'CI passing · Python 3.12' },
+      { label: 'Automated tests', value: '54 tests', note: 'Passing · 1 FAISS test skipped when not installed' },
     ],
     notes: [
       'The hard set has only 12 queries and reranking adds one extra hit. Treat the gap as directional, not statistically significant.',
       'Reranking raises mean retrieval latency from 0.080ms to 1.288ms; lexical reranking stays the default while BGE cross-encoder is an optional A/B.',
-      'BGE + FAISS are optional dependencies; BM25 + hashed vectors run without a GPU or an API key.',
+      'BGE, FAISS, Milvus and PDF layout parsing are optional dependencies. The Milvus adapter is unit-tested with a fake client only; no recall or latency numbers from a real Milvus service are published.',
+      'PDF parsing has no OCR or multi-column reflow, and tables must be bordered grids. Scanned PDFs need OCR first. BM25 + hashed vectors still run without a GPU or an API key.',
     ],
   },
   'invest-opt-engine': {
     categoryZh: 'OPTIMIZATION',
     tagline: 'Write the business goal as an objective, then ship that objective as a service.',
     summary:
-      'A constrained mean-variance portfolio optimizer. Exact projection, FISTA with adaptive restart, Python/C++ parity checks, and a reproducible walk-forward backtest.',
+      'A constrained mean-variance optimizer v0.3.0: budget and box constraints use FISTA with Python/C++ parity, sector and turnover caps use OSQP, plus covariance shrinkage, a risk-aversion frontier and a vectorized walk-forward backtest.',
     description:
-      'invest-opt-engine connects the whole algorithm-engineering chain: box constraints are handled by exact projection, the smooth objective is solved with FISTA and adaptive restart, a Python reference and a C++17 core are cross-checked through ctypes, and FastAPI exposes the service. It does not depend on a general QP solver and does not pretend to be one.',
+      'invest-opt-engine connects the whole algorithm-engineering chain. With only budget and box constraints, the smooth objective uses FISTA with adaptive restart, and a Python reference is cross-checked against a C++17 core through ctypes. Sector exposure ceilings and a total L1 turnover cap route through an OSQP backend. v0.3.0 adds covariance shrinkage, a risk-aversion frontier scan, constraint-aware backtesting and constrained FastAPI endpoints.',
     statusNote: 'Live in-browser optimization; the 8-asset example is synthetic data with a fixed seed.',
     resources: [
       { label: 'Design notes', href: 'https://herbaria.blog/posts/401-invest-opt-engine-python-cpp/', kind: 'ARTICLE' },
@@ -75,23 +76,23 @@ export const projectsEn: Record<string, Partial<Project>> = {
       { label: 'Repository README', href: 'https://github.com/Herbariaa/invest-opt-engine#readme', kind: 'DOCS' },
     ],
     metrics: [
-      { label: 'Automated tests', value: '23 tests', note: 'API, backtest and native-backend parity' },
-      { label: 'Example speedup', value: '6.41×', note: 'Python 1.310ms → C++ 0.204ms, M4 Pro' },
-      { label: 'KKT residual', value: '< 1e-9', note: 'Random-scale parity and convergence certificate' },
+      { label: 'Automated tests', value: '51 tests', note: 'OSQP constraints, API, backtest and native parity' },
+      { label: 'Example speedup', value: '6.31×', note: 'Python 1.116ms → C++ 0.177ms, median on M4 Pro' },
+      { label: 'KKT residual', value: '< 1e-9', note: 'Random-scale FISTA parity and convergence certificate' },
     ],
     notes: [
-      'Only budget and box constraints are supported; sector exposure, factor neutrality and turnover caps are out of scope.',
-      'Across 60 random-scale problems the two backends differ by at most 2.22e-16 in weights. The 6.41× gap applies only to the 8-asset example, not universally.',
-      'The backtest is simplified: linear turnover cost, no market impact, slippage, lot sizing or tax. Synthetic data is not investment advice.',
+      'Budget and box constraints use the FISTA Python / C++ path; sector exposure ceilings and a total L1 turnover cap use OSQP, and the native backend rejects general linear constraints. Sector floors, per-asset turnover caps and multi-period costs are not implemented.',
+      'Across 60 random-scale FISTA parity problems the weights differ by at most 2.22e-16. The 6.31× median is from 300 solves of the 8-asset example on one M4 Pro machine, including validation and eigenvalue estimation; it is not universal.',
+      'The backtest uses a simplified linear cost model: no market impact, slippage, lot sizing or tax. Synthetic data is not investment advice.',
     ],
   },
   'agent-guard': {
     categoryZh: 'AGENT RUNTIME',
     tagline: 'Give every Agent tool call an auditable boundary.',
     summary:
-      'A runtime guardrail for tool-calling agents: risk tiers, fail-closed human approval, budgets, transient-only retries and redacted JSONL traces.',
+      'Runtime guardrails for tool-calling agents v0.3.0: risk tiers, fail-closed approval, budgets, async hard timeouts, idempotent retries and redacted JSONL traces.',
     description:
-      'agent-guard enforces permissions, budgets and approvals in code instead of prompting the model to behave. Every tool call goes through the registry, policy, argument validation, approval and budget before execution; every attempt lands in a redacted audit trace. Write tools are never retried automatically, and a missing, rejecting or failing approver means denial.',
+      'agent-guard enforces permissions, budgets and approvals in code instead of prompting the model to behave. Every tool call goes through the registry, policy, argument validation, approval and budget before execution; every attempt lands in a redacted audit trace. v0.3.0 adds per-tool hard timeouts to the sync and async runtimes and lets tools that explicitly opt into retries with an idempotency key deduplicate across attempts. A LangGraph interrupt approval example ships with the repo.',
     statusNote: 'Deterministic offline replay; company and evidence are fictional.',
     resources: [
       { label: 'Design notes', href: 'https://herbaria.blog/posts/402-agent-guard-tool-calling/', kind: 'ARTICLE' },
@@ -100,27 +101,32 @@ export const projectsEn: Record<string, Partial<Project>> = {
         href: 'https://github.com/Herbariaa/agent-guard/blob/main/examples/due_diligence_demo.py',
         kind: 'CODE',
       },
+      {
+        label: 'LangGraph approval example',
+        href: 'https://github.com/Herbariaa/agent-guard/blob/main/examples/langgraph_approval_demo.py',
+        kind: 'CODE',
+      },
       { label: 'Repository README', href: 'https://github.com/Herbariaa/agent-guard#readme', kind: 'DOCS' },
     ],
     metrics: [
-      { label: 'Automated tests', value: '27 tests', note: 'Approval, budgets, retries and audit traces' },
+      { label: 'Automated tests', value: '74 tests', note: '17 skipped when LangGraph is not installed' },
       { label: 'Replay events', value: '30 / 32', note: 'Trace length on denial / approval' },
       { label: 'Approval semantics', value: 'fail-closed', note: 'Missing handler, rejection or error → denied' },
     ],
     notes: [
       'A missing, rejecting or throwing approver always means denial; the approver only sees redacted arguments.',
-      'Write tools are never retried automatically; only transient errors on retryable tools retry, and every attempt counts against the budget.',
-      'Async runtime, cross-process budgets, idempotency keys, approval queues and real-LLM end-to-end evals are not implemented yet.',
+      'Write tools are never retried automatically. Only tools explicitly marked retryable=True with an idempotency key retry: same-key / same-argument calls replay the cached result without a second approval, same-key / different-argument calls raise a conflict, and every real attempt counts against the budget.',
+      'The default store is the in-process InMemoryIdempotencyStore with TTL and max-entry eviction; multi-instance deployments need shared storage. Persistent approval queues, cross-process budgets and real-LLM end-to-end evals are not implemented.',
     ],
   },
   'ai-prod-bench': {
     categoryZh: 'PERFORMANCE',
     tagline: 'Cannot publish production numbers? Publish the method.',
     summary:
-      'Reproducible synthetic benchmarks for CUDA backtesting, TensorRT FP16, Chinese RAG reranking and vLLM serving; production references and public measurements stay separate.',
+      'Reproducible synthetic benchmarks for CUDA backtesting, TensorRT FP16, Chinese RAG reranking and vLLM serving; RTX 3070 / 4090 results are checked in and production references stay separate.',
     description:
-      'ai-prod-bench breaks three production AI metrics into reproducible synthetic benchmarks: a fused CUDA kernel against a C++ CPU reference, TensorRT FP16 MLP latency and AUC regression, Chinese RAG with paired evaluation and confidence intervals, and an OpenAI-compatible TTFT / TPOT / throughput harness. It does not claim to reproduce production numbers; it reproduces the method.',
-    statusNote: 'Public synthetic measurements are checked in; RTX 3070 results for vLLM serving are still pending.',
+      'ai-prod-bench breaks production AI metrics into reproducible synthetic benchmarks: a fused CUDA kernel against a single-thread C++ CPU reference, TensorRT FP16 MLP latency and AUC regression, Chinese RAG with paired evaluation and confidence intervals, and an OpenAI-compatible TTFT / TPOT / throughput harness. RTX 3070 vLLM serving and an RTX 4090 CUDA / TensorRT rerun are checked in. It does not claim to reproduce production numbers; it reproduces the method.',
+    statusNote: 'Synthetic RTX 3070 / 4090 CUDA, TensorRT and RAG results plus RTX 3070 vLLM serving are checked in; none is a production SLA.',
     resources: [
       {
         label: 'CUDA results JSON',
@@ -137,19 +143,30 @@ export const projectsEn: Record<string, Partial<Project>> = {
         href: 'https://raw.githubusercontent.com/Herbariaa/ai-prod-bench/master/results/tensorrt_results.json',
         kind: 'DATA',
       },
+      {
+        label: 'vLLM results JSON',
+        href: 'https://raw.githubusercontent.com/Herbariaa/ai-prod-bench/master/results/serving_results.json',
+        kind: 'DATA',
+      },
+      {
+        label: 'RTX 4090 rerun results',
+        href: 'https://github.com/Herbariaa/ai-prod-bench/tree/master/results',
+        kind: 'DATA',
+      },
       { label: 'Methodology', href: 'https://github.com/Herbariaa/ai-prod-bench/blob/master/docs/methodology.md', kind: 'DOCS' },
       { label: 'CUDA article', href: 'https://herbaria.blog/posts/403-cuda-backtest-benchmark/', kind: 'ARTICLE' },
       { label: 'RAG article', href: 'https://herbaria.blog/posts/405-rag-recall-evaluation/', kind: 'ARTICLE' },
     ],
     metrics: [
-      { label: 'CUDA synthetic', value: '69.80×', note: 'RTX 3070, single-thread CPU vs fused kernel' },
+      { label: 'CUDA synthetic', value: '69.80× / 190.77×', note: 'RTX 3070 / RTX 4090 · single-thread CPU vs fused kernel' },
+      { label: 'vLLM serving measured', value: '1,882.3 tok/s', note: 'RTX 3070 · concurrency 8 · TTFT p50 25.60ms' },
       { label: 'RAG rerank gain', value: '+0.070', note: 'Recall@5, 95% CI [0.035, 0.110]' },
-      { label: 'vLLM serving', value: 'Pending', note: 'Harness and mock tests are ready' },
     ],
     notes: [
       'Production references come from a company environment and cannot be publicly reproduced: CUDA 15min→2min (7.5×), TensorRT 8.5→4.2ms, RAG Recall@5 0.72→0.86.',
-      'The public measurements use a different synthetic workload: RTX 3070 CUDA 69.80×, TensorRT 1.0014×, RAG Recall@5 0.885→0.955 (+0.070). Never mix the two sets of numbers.',
+      'The public measurements use a different synthetic workload: RTX 3070 CUDA 69.80×, TensorRT 1.0014×, RAG Recall@5 0.885→0.955 (+0.070), and vLLM output throughput 265.8→1,882.3 tok/s from concurrency 1→8. On RTX 4090, CUDA is 190.77× (CPU 655.61ms→3.4367ms), TensorRT FP16 p50 is 0.022656ms and AUC moves 0.890902→0.890907. Never mix the two sets.',
       'TensorRT’s tiny MLP is dominated by kernel-launch overhead; this result validates the measurement pipeline, not large-model speedups.',
+      'The vLLM run serves Qwen2.5-0.5B-Instruct with synthetic requests on one RTX 3070. It does not represent a production model, online SLA or H100 performance.',
     ],
   },
   'militai-gateway': {
@@ -158,7 +175,7 @@ export const projectsEn: Record<string, Partial<Project>> = {
     summary:
       'Spring Boot 3.3 gateway v0.4.0: tool registry, call records, Redis / in-memory rate limiting, tool proxying with timeouts, retries and upstream error mapping, API key / JWT auth, plus Prometheus metrics and a Grafana dashboard.',
     description:
-      'militai-gateway is the Phase 2 component of MilitAI: one place to register tools, authenticate callers, record calls, rate-limit traffic and proxy requests. v0.4.0 ships a tool registry, MySQL call records, Redis / in-memory fixed-window rate limiting, POST /api/tools/{id}/invoke forwarding with timeout / retry / upstream error mapping, API key plus HS256 JWT auth with per-key tool and operation whitelists, and Prometheus metrics with a provisioned Grafana dashboard (HTTP request rate and p95 latency, rate-limit rejections, tool outcomes, JVM heap), backed by 20 tests. The MilitAI frontend can opt in via VITE_GATEWAY_URL; the default site stays fully static.',
+      'militai-gateway is the governed entry point for multiple AI tools: register tools, authenticate callers, record calls, rate-limit traffic and proxy requests in one place. v0.4.0 ships a tool registry, MySQL call records, Redis / in-memory fixed-window rate limiting, POST /api/tools/{id}/invoke forwarding with timeout / retry / upstream error mapping, API key plus HS256 JWT auth with per-key tool and operation whitelists, and Prometheus metrics with a provisioned Grafana dashboard (HTTP request rate and p95 latency, rate-limit rejections, tool outcomes, JVM heap), backed by 20 tests. The MilitAI frontend can opt in via VITE_GATEWAY_URL; the default site stays fully static.',
     statusNote: 'v0.4.0 auth, proxy forwarding and Prometheus / Grafana observability are ready; Kubernetes manifests and alerting rules are not implemented, and the default site does not route through the gateway.',
     resources: [
       {
@@ -170,14 +187,14 @@ export const projectsEn: Record<string, Partial<Project>> = {
       { label: 'Progress notes', href: 'https://herbaria.blog/posts/408-vllm-qlora-gateway-progress/', kind: 'ARTICLE' },
     ],
     metrics: [
-      { label: 'Current version', value: 'v0.2.0', note: 'API, persistence, rate limiting and proxy work' },
-      { label: 'Integration tests', value: '11 tests', note: 'MockMvc · H2 · MockWebServer' },
-      { label: 'Rate window', value: '60 req / 60s', note: 'Keyed by caller or client IP' },
+      { label: 'Current version', value: 'v0.4.0', note: 'Proxy, auth and observability shipped' },
+      { label: 'Integration tests', value: '20 tests', note: 'MockMvc · H2 · MockWebServer' },
+      { label: 'Rate window', value: '60 req / 60s', note: 'Authenticated principal when auth is on; caller / IP fallback otherwise' },
     ],
     notes: [
-      'Implemented: GET /api/tools, POST /api/calls, GET /api/calls/stats, POST /api/tools/{id}/invoke, MySQL persistence, Redis / in-memory rate limiting, timeout / retry handling and upstream error mapping.',
-      'Not implemented: API-key / JWT auth, Prometheus metrics and Kubernetes manifests. The frontend switch defaults off, so the static site is unaffected.',
-      'caller is self-reported and not a security boundary; Redis rate-limiting failures currently fall back to allow.',
+      'Implemented: tool registry and proxy, MySQL call records, Redis / in-memory rate limiting, API key / HS256 JWT whitelist auth, and Prometheus metrics with a provisioned Grafana dashboard, covered by 20 tests.',
+      'Not implemented: Kubernetes manifests, alerting rules, key rotation / revocation, OIDC / JWKS and per-user RBAC. The frontend gateway switch defaults off, and the public static site does not route through the gateway.',
+      'With auth enabled, rate limits and call records key on the authenticated principal. Only with AUTH_ENABLED=false does it fall back to self-reported caller / X-Caller / IP, which is not a security boundary. Redis rate-limit failures still fall back to allow and need alerting and a stricter production policy.',
     ],
     commandTitle: 'run the gateway locally',
     steps: [
@@ -185,17 +202,19 @@ export const projectsEn: Record<string, Partial<Project>> = {
       { title: 'Call records', detail: 'JPA + MySQL, latest 50 calls and aggregate stats', status: 'done' },
       { title: 'Rate limiting', detail: 'Redis and in-memory fixed-window implementations', status: 'done' },
       { title: 'Tool proxy', detail: '/api/tools/{id}/invoke with timeouts, retries and status records', status: 'done' },
-      { title: 'Authentication', detail: 'API key / JWT bound to caller identity', status: 'pending' },
+      { title: 'Authentication', detail: 'API key / HS256 JWT, tool whitelists and principal-based limits', status: 'done' },
+      { title: 'Observability', detail: 'Prometheus metrics and Grafana dashboard', status: 'done' },
+      { title: 'Deployment', detail: 'Kubernetes manifests and alerting rules not implemented', status: 'pending' },
     ],
   },
   'finetune-lab': {
     categoryZh: 'MODEL LAB',
     tagline: 'Small-model fine-tuning: make the training loop reproducible first.',
     summary:
-      'A QLoRA lab for Qwen2.5-0.5B-Instruct: configs, data, answer-only loss, EM / Token F1 and an RTX 3070 runbook are ready.',
+      'A QLoRA lab for Qwen2.5-0.5B-Instruct v0.2.0: public-data adapters, contamination checks, EM / Token F1, optional BERTScore / LLM-as-judge and a completed RTX 4090 smoke run.',
     description:
-      'finetune-lab is a small, real LoRA / QLoRA lab: a consumer-GPU loop from config and data formatting through 4-bit training to adapter evaluation. Code and 5 CPU tests are ready; the real GPU run on an RTX 3070 is still pending.',
-    statusNote: 'Training and eval code is ready; real GPU results are pending and are never pre-filled.',
+      'finetune-lab is a small, real LoRA / QLoRA lab: a loop from config and data formatting through 4-bit training to adapter evaluation. v0.2.0 adds local Alpaca / Dolly adapters, exact-overlap and character n-gram Jaccard contamination checks, optional BERTScore and an LLM-judge interface, and a real training plus generation-evaluation smoke run on 16 synthetic examples on an AutoDL RTX 4090 24GB. That is not an RTX 3070 reproduction.',
+    statusNote: 'v0.2.0: 32 tests and a real AutoDL RTX 4090 training / generation-eval smoke are checked in; RTX 3070 remains pending and is not replaced by the 4090 result.',
     resources: [
       {
         label: 'RTX 3070 runbook',
@@ -212,21 +231,22 @@ export const projectsEn: Record<string, Partial<Project>> = {
     ],
     metrics: [
       { label: 'Default method', value: '4-bit NF4', note: 'QLoRA · r=8 · alpha=16' },
-      { label: 'CPU tests', value: '5 tests', note: 'Config, data, metrics, CLI and scoring' },
-      { label: 'GPU results', value: 'Pending', note: 'No training metrics are pre-filled' },
+      { label: 'Automated tests', value: '32 tests', note: '31 pass · 1 real BERTScore integration test skipped by default' },
+      { label: 'RTX 4090 real smoke', value: 'Completed', note: 'AutoDL 24GB · QLoRA + generation eval · not a 3070 result' },
     ],
     notes: [
       'Default model: Qwen2.5-0.5B-Instruct, max_seq_len=512; loss is computed on answers only.',
-      'The 16 synthetic instructions only validate the training loop and say nothing about model capability.',
-      'Real GPU training and evaluation results have not been committed yet. Available now: config checks, data validation, dry-run, CPU tests and scoring.',
+      'The 16 synthetic instructions only validate the training loop; the 4090 smoke eval scores say nothing about model capability. No real-weight BERTScore score is committed, and LLM-judge is validated only with fakes / mocks.',
+      'RTX 3070 training and evaluation remain open in Issue #1. Public Alpaca / Dolly adapters read local files only; raw datasets are not bundled.',
     ],
     commandTitle: 'plan and train',
     steps: [
       { title: 'Config', detail: 'QLoRA hyperparameter validation and JSON loading', status: 'done' },
-      { title: 'Data', detail: 'Synthetic instructions, chat template and deterministic split', status: 'done' },
-      { title: 'Training', detail: '4-bit NF4 + LoRA + answer-only loss', status: 'done' },
-      { title: 'Evaluation', detail: 'Exact Match / Token F1 and generation script', status: 'done' },
-      { title: 'GPU results', detail: 'RTX 3070 training and evaluation still pending', status: 'pending' },
+      { title: 'Data and checks', detail: 'Public adapters, contamination checks and deterministic splits', status: 'done' },
+      { title: 'Training', detail: '4-bit NF4 + LoRA + answer-only loss, code and CPU tests', status: 'done' },
+      { title: 'Evaluation', detail: 'EM / Token F1, optional BERTScore / LLM-judge interfaces', status: 'done' },
+      { title: 'RTX 4090 real smoke', detail: 'AutoDL 24GB · real QLoRA training and generation eval', status: 'done' },
+      { title: 'RTX 3070 reproduction', detail: 'Issue #1 remains open; the 4090 result is not a substitute', status: 'pending' },
     ],
   },
   'herbariaa-blog': {
