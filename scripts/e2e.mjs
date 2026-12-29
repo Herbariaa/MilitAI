@@ -256,7 +256,7 @@ await bootPage.route('**/assets/app/index-*.js', async (route) => {
 });
 const bootNavigation = bootPage.goto(`${base}/`, { waitUntil: 'commit' });
 await bootPage.waitForFunction(
-  () => document.documentElement.dataset.theme === 'light' && document.querySelector('#app')?.childElementCount === 0
+  () => document.documentElement?.dataset.theme === 'light' && document.querySelector('#app')?.childElementCount === 0
 );
 const bootState = await bootPage.evaluate(() => ({
   theme: document.documentElement.dataset.theme,
