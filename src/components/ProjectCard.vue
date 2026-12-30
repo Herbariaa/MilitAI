@@ -11,7 +11,7 @@ defineProps<{
 <template>
   <router-link
     :to="`/projects/${project.slug}`"
-    class="group flex h-full flex-col overflow-hidden rounded-[1.35rem] border border-line bg-panel-strong/90 text-inherit no-underline shadow-[var(--card-shadow)] transition duration-300 hover:-translate-y-1 hover:border-brand/35 hover:shadow-[var(--card-hover-shadow)]"
+    class="project-card group flex h-full flex-col rounded-[1.35rem] border border-line bg-panel-strong/90 text-inherit no-underline"
     :aria-label="`${tr('View project:', '查看项目：')} ${project.name} — ${project.tagline}`"
   >
     <div class="p-3 pb-0 sm:p-4 sm:pb-0">
@@ -24,8 +24,9 @@ defineProps<{
         <span class="font-mono text-[10px] tracking-[0.12em] text-brand-ink/80">{{ project.categoryZh }}</span>
       </div>
 
-      <h3 class="mt-3 text-2xl font-bold tracking-[-0.03em] text-ink-strong transition group-hover:text-brand-ink">
-        {{ project.name }}
+      <h3 class="project-title mt-3 text-2xl font-bold tracking-[-0.03em] text-ink-strong">
+        <span class="project-title-base">{{ project.name }}</span>
+        <span class="project-title-hover" aria-hidden="true">{{ project.name }}</span>
       </h3>
       <p class="mt-2 text-[15px] leading-7 text-ink-soft">{{ project.tagline }}</p>
       <p class="mt-2 line-clamp-2 text-sm leading-6 text-faint">{{ project.summary }}</p>
@@ -46,7 +47,7 @@ defineProps<{
       <div class="mt-6 flex items-center justify-between border-t border-line pt-4">
         <span class="inline-flex items-center gap-2 text-sm font-semibold text-brand-ink">
           {{ tr('Enter project', '进入项目') }}
-          <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span>
+          <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
         </span>
         <span class="font-mono text-[10px] text-faint">OPEN ↗</span>
       </div>
