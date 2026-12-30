@@ -229,7 +229,7 @@ pnpm e2e
 
 ## 协作与长期维护
 
-MilitAI 由 [杜成林（@Herbariaa）](https://github.com/Herbariaa) 发起，正在从个人作品集演进为多人维护的开源实验室。当前不虚构团队成员；伙伴计划与协作方式见 [About](https://www.militai.top/about) 与 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+MilitAI 由 [Herbariaa](https://github.com/Herbariaa) 发起，正在从个人作品集演进为多人维护的开源实验室。当前不虚构团队成员；伙伴计划与协作方式见 [About](https://www.militai.top/about) 与 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 - 提交前：`pnpm check` + `pnpm e2e`（涉及 UI 时）
 - 认领任务：GitHub Issues，优先选择有明确范围与验收标准的小任务
@@ -246,4 +246,4 @@ MilitAI 由 [杜成林（@Herbariaa）](https://github.com/Herbariaa) 发起，�
 
 ## 许可
 
-[MIT](./LICENSE) © 2026 Chenglin Du
+[MIT](./LICENSE) © 2026 Herbariaa

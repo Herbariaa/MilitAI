@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { locale, tr } from '../i18n';
+import { tr } from '../i18n';
 import { partners } from '../data/partners';
 
 const links = [
@@ -100,12 +100,10 @@ const now = [
         <div class="flex items-start justify-between gap-4">
           <div>
             <p class="eyebrow">FOUNDER / MAINTAINER</p>
-            <h2 class="mt-4 text-3xl font-bold tracking-[-0.04em] text-ink-strong">
-              {{ tr('Chenglin Du', '杜成林') }}
-            </h2>
-            <p class="mt-1 font-mono text-[11px] tracking-[0.06em] text-faint">Chenglin Du · @Herbariaa</p>
+            <h2 class="mt-4 text-3xl font-bold tracking-[-0.04em] text-ink-strong">Herbariaa</h2>
+            <p class="mt-1 font-mono text-[11px] tracking-[0.06em] text-faint">@Herbariaa</p>
           </div>
-          <div class="brand-mark h-14 w-14 rounded-2xl text-xl">{{ locale === 'zh' ? '杜' : 'CD' }}</div>
+          <div class="brand-mark h-14 w-14 rounded-2xl text-xl">H</div>
         </div>
 
         <div class="mt-6 flex flex-wrap gap-2">
@@ -185,8 +183,8 @@ const now = [
           <p class="mt-4 text-sm leading-8 text-muted">
             {{
               tr(
-                'MilitAI started as a place to collect Chenglin Du’s projects, but the long-term goal is larger: stable information architecture, projects people can join, shared definitions and a traceable engineering record. A project can be replaced; a trustworthy engineering method should outlast it.',
-                'MilitAI 起初是杜成林整理自己项目的作品集，但长期目标不止于此：它要有稳定的信息架构、可参与的项目、统一的口径和可追溯的工程记录。一个项目可以被替换，一套可信的工程方法应该留下来。'
+                'MilitAI started as a place to collect Herbariaa’s projects, but the long-term goal is larger: stable information architecture, projects people can join, shared definitions and a traceable engineering record. A project can be replaced; a trustworthy engineering method should outlast it.',
+                'MilitAI 起初是 Herbariaa 整理自己项目的作品集，但长期目标不止于此：它要有稳定的信息架构、可参与的项目、统一的口径和可追溯的工程记录。一个项目可以被替换，一套可信的工程方法应该留下来。'
               )
             }}
           </p>

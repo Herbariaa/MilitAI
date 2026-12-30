@@ -255,7 +255,7 @@ export const projectsEn: Record<string, Partial<Project>> = {
     summary:
       '74 technical essays across LLM applications, inference acceleration, backend storage and project retrospectives. Deep dives 400–408 are the second entry point to every engineering trade-off.',
     description:
-      "Herbaria's Blog is Chenglin Du’s long-running technical writing space, built with Astro 7 + Firefly + Pagefind and deployed on Cloudflare Workers. It pairs project retrospectives with engineering notes: tested conclusions sit next to hypotheses that are still open.",
+      "Herbaria's Blog is Herbariaa’s long-running technical writing space, built with Astro 7 + Firefly + Pagefind and deployed on Cloudflare Workers. It pairs project retrospectives with engineering notes: tested conclusions sit next to hypotheses that are still open.",
     statusNote: 'Synced with Obsidian; only selected essays live here. Read all 74 on herbaria.blog.',
     resources: [
       { label: 'Open the blog', href: 'https://herbaria.blog/', kind: 'SITE' },

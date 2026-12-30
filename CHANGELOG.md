@@ -12,6 +12,8 @@
 - 网关鉴权适配：`VITE_GATEWAY_API_KEY` 可选并自动作为 `X-API-Key` 发送；项目文案同步 gateway v0.3.0（API Key / JWT 鉴权与 17 个测试）。
 - 项目文案同步 gateway v0.4.0：Prometheus 指标（限流拒绝、工具调用结果、HTTP/JVM）与预置 Grafana 看板，20 个测试。
 - 全站公开材料事实同步（2026-12-29）：docrag v0.6.0（54 tests、Milvus / PDF 版面引用）、invest-opt-engine v0.3.0（51 tests、OSQP 约束、6.31×）、agent-guard v0.3.0（74 tests、异步硬超时、幂等重试、LangGraph 示例）、ai-prod-bench（RTX 3070 vLLM 与 RTX 4090 复测）、finetune-lab v0.2.0（32 tests、RTX 4090 真实 smoke；RTX 3070 仍待跑）；同步更新中英文项目数据、Benchmark / Portfolio / About 组件、README、ROADMAP 与网关 README。
+- About 页新增 Linox 伙伴资料：四川大学计算机科学与技术本科在读，附博客与 GitHub 链接。
+- 站点、项目文案与仓库文档中的个人真实姓名统一改为化名：Herbariaa；新增伙伴使用 Linox。
 
 ## [0.4.0] - 2026-12-28
 

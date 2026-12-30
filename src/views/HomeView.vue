@@ -125,8 +125,8 @@ const marqueeTokens = [...tokens, ...tokens];
           <p class="rise mt-4 max-w-xl text-[15px] leading-8 text-muted" style="animation-delay: 180ms">
             {{
               tr(
-                'MilitAI is an open-source AI engineering lab founded by Chenglin Du. No slideware — only tools, benchmarks and post-mortems, from document ingest and retrieval to optimization and Agent runtime boundaries.',
-                'MilitAI 是杜成林发起的开源 AI 工程实验室。这里不展示概念，只交付工具、基准与复盘——从文档入口到检索、优化，再到 Agent 的运行时边界。'
+                'MilitAI is an open-source AI engineering lab founded by Herbariaa. No slideware — only tools, benchmarks and post-mortems, from document ingest and retrieval to optimization and Agent runtime boundaries.',
+                'MilitAI 是 Herbariaa 发起的开源 AI 工程实验室。这里不展示概念，只交付工具、基准与复盘——从文档入口到检索、优化，再到 Agent 的运行时边界。'
               )
             }}
           </p>
