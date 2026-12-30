@@ -125,8 +125,8 @@ const marqueeTokens = [...tokens, ...tokens];
           <p class="rise mt-4 max-w-xl text-[15px] leading-8 text-muted" style="animation-delay: 180ms">
             {{
               tr(
-                'MilitAI is an open-source AI engineering lab founded by Herbariaa. No slideware — only tools, benchmarks and post-mortems, from document ingest and retrieval to optimization and Agent runtime boundaries.',
-                'MilitAI 是 Herbariaa 发起的开源 AI 工程实验室。这里不展示概念，只交付工具、基准与复盘——从文档入口到检索、优化，再到 Agent 的运行时边界。'
+                'MilitAI is where I keep my open-source projects: document tools, optimization engines, Agent runtimes and inference benchmarks. Some are demos you can try in the browser; others come with data, scripts and notes about what failed.',
+                'MilitAI 是我放开源项目的地方：文档工具、优化引擎、Agent 运行时和推理基准。有些是能直接在浏览器里试的 Demo，有些带着数据、脚本和踩坑记录。'
               )
             }}
           </p>
@@ -168,17 +168,17 @@ const marqueeTokens = [...tokens, ...tokens];
               <span class="terminal-dot bg-danger/80"></span>
               <span class="terminal-dot bg-warning/80"></span>
               <span class="terminal-dot bg-success/80"></span>
-              <span class="ml-2 font-mono text-[10px] text-faint">militai@lab — ~/projects</span>
+              <span class="ml-2 font-mono text-[10px] text-faint">militai@projects — ~/projects</span>
               <span class="ml-auto font-mono text-[9px] tracking-[0.16em] text-brand-ink/70">● ONLINE</span>
             </div>
             <div class="space-y-4 p-5 font-mono text-[12px] leading-6 sm:p-7 sm:text-[13px]">
               <div>
                 <p><span class="text-brand-ink">$</span> <span class="text-ink">whoami</span></p>
-                <p class="mt-1 pl-4 text-muted">MilitAI · open-source AI engineering lab</p>
+                <p class="mt-1 pl-4 text-muted">MilitAI · open-source projects by Herbariaa</p>
               </div>
               <div>
-                <p><span class="text-brand-ink">$</span> <span class="text-ink">cat manifesto.txt</span></p>
-                <p class="mt-1 pl-4 text-muted">build it. measure it. show the boundary.</p>
+                <p><span class="text-brand-ink">$</span> <span class="text-ink">cat principles.txt</span></p>
+                <p class="mt-1 pl-4 text-muted">run it. measure it. write down the boundary.</p>
               </div>
               <div>
                 <p><span class="text-brand-ink">$</span> <span class="text-ink">ls --live</span></p>
@@ -245,8 +245,8 @@ const marqueeTokens = [...tokens, ...tokens];
           <p class="mt-4 text-[15px] leading-7 text-muted">
             {{
               tr(
-                'From document ingest and retrieval to optimization, Agent runtime and performance benchmarks. Swipe through, then open any card for the live surface.',
-                '从文档入口、检索与优化，到 Agent 运行时与性能基准。滑动切换，点击任意卡片进入项目现场。'
+                'From document ingest and retrieval to optimization, Agent runtime and performance benchmarks. Swipe through and open any card to try the demo or read the build notes.',
+                '从文档入口、检索与优化，到 Agent 运行时与性能基准。滑动切换，点开任意卡片就能试 Demo 或看实现记录。'
               )
             }}
           </p>
@@ -274,8 +274,8 @@ const marqueeTokens = [...tokens, ...tokens];
           <p class="mt-4 text-[15px] leading-7 text-muted">
             {{
               tr(
-                'Not a pile of isolated demos — a complete AI engineering pipeline: ingest, retrieve, decide, govern.',
-                '不是孤立 Demo 的堆叠，而是一套完整的 AI 工程流水线：输入、检索、决策、执行。'
+                'Four parts of the same pipeline: ingest documents, retrieve evidence, make a decision, and keep the runtime under control.',
+                '同一条链路上的四个环节：读文档、检索证据、做决策，以及管住运行时。'
               )
             }}
           </p>
@@ -303,7 +303,7 @@ const marqueeTokens = [...tokens, ...tokens];
               <span v-for="tag in cap.tags" :key="tag" class="chip">{{ tag }}</span>
             </div>
             <span class="accent-text mt-6 inline-flex items-center gap-2 text-xs font-medium">
-              {{ tr('Enter this lane', '进入这条链路') }}
+              {{ tr('Open project', '查看项目') }}
               <span class="transition group-hover:translate-x-1" aria-hidden="true">→</span>
             </span>
           </router-link>
@@ -322,8 +322,8 @@ const marqueeTokens = [...tokens, ...tokens];
             <p class="mt-4 text-[15px] leading-7 text-muted">
               {{
                 tr(
-                  'A conclusion is only a result. What can be questioned in public is why a choice was made, how it was measured, and where the boundary lies.',
-                  '结论只是结果。公开可追问的，是为什么这样选、指标怎么测、边界在哪里。'
+                  'I write down how a project was built, what the numbers mean, and what did not work. It makes it easier to check the work later.',
+                  '我会把项目怎么搭、指标怎么测、哪里没做成写下来，方便以后回头查。'
                 )
               }}
             </p>
@@ -412,16 +412,16 @@ const marqueeTokens = [...tokens, ...tokens];
           ></div>
           <div class="relative grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>
-              <p class="eyebrow">04 / MANIFESTO</p>
+              <p class="eyebrow">04 / HOW I WORK</p>
               <p class="display mt-6 max-w-3xl text-4xl leading-[1.04] text-ink-strong sm:text-5xl lg:text-6xl">
-                We don't ship slides.<br />
-                <span class="gradient-text">We ship systems.</span>
+                If it runs, you can try it.<br />
+                <span class="gradient-text">If I measured it, you can check it.</span>
               </p>
               <p class="mt-6 max-w-xl text-[15px] leading-8 text-muted">
                 {{
                   tr(
-                    'No mystique around AI. We use runnable demos, repeatable metrics, public source and clearly stated boundaries to fight the illusion that everything looks right.',
-                    '不把 AI 说得多玄。用可运行的 Demo、可重复的指标、公开的源码和写清楚的边界，去对抗“看起来都对”的幻觉。'
+                    'I try to keep projects small enough to understand, and document the setup, the results and the parts that did not work. Demos are demos, benchmarks are benchmarks, and the difference is written down.',
+                    '项目尽量做到能看懂、能跑起来，也会把测试口径、结果和没做成的部分写下来。Demo 是 Demo，基准是基准，区别会标清楚。'
                   )
                 }}
               </p>
@@ -430,20 +430,21 @@ const marqueeTokens = [...tokens, ...tokens];
               <div class="flex items-start gap-3 border-b border-line-soft pb-3">
                 <span class="font-mono text-[10px] text-brand-ink/70">01</span>
                 <p class="text-sm text-muted">
-                  <span class="text-ink">{{ tr('Runnable', '可运行') }}</span> &gt; {{ tr('Talkable', '可讲述') }}
+                  <span class="text-ink">{{ tr('Working demo', '能跑的 Demo') }}</span> &gt;
+                  {{ tr('Slide deck', '一页 PPT') }}
                 </p>
               </div>
               <div class="flex items-start gap-3 border-b border-line-soft pb-3">
                 <span class="font-mono text-[10px] text-brand-2-ink/70">02</span>
                 <p class="text-sm text-muted">
-                  <span class="text-ink">{{ tr('Reproducible', '可复现') }}</span> &gt;
-                  {{ tr('Screenshot-only', '只截图') }}
+                  <span class="text-ink">{{ tr('Data + scripts', '数据和脚本') }}</span> &gt;
+                  {{ tr('Screenshot only', '只放截图') }}
                 </p>
               </div>
               <div class="flex items-start gap-3">
                 <span class="font-mono text-[10px] text-brand-3-ink/70">03</span>
                 <p class="text-sm text-muted">
-                  <span class="text-ink">{{ tr('Clear boundaries', '边界清楚') }}</span> &gt;
+                  <span class="text-ink">{{ tr('Known limits', '写清边界') }}</span> &gt;
                   {{ tr('Overpromises', '过度承诺') }}
                 </p>
               </div>
@@ -452,7 +453,7 @@ const marqueeTokens = [...tokens, ...tokens];
                   >GitHub ↗</a
                 >
                 <a href="mailto:dclls@foxmail.com" class="btn btn-secondary btn-sm">{{
-                  tr("Let's build something long-term", '一起做点长期的事')
+                  tr('Talk about a project', '聊聊项目')
                 }}</a>
               </div>
             </div>

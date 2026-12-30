@@ -61,6 +61,6 @@ pnpm check        # verify + typecheck + lint + format:check + build
 
 - Path alias `@/*` -> `src/*` (vite + tsconfig).
 - UI copy and comments are in Chinese; brand line is English (`MilitAI | Militate against the odds`). User-facing copy is bilingual via `tr`.
-- Home is the public lab narrative; personal job-intent / history only belongs on `/about`. Don't add phone, birth date or raw resume PDF to the public site.
+- Home is the public project narrative; founder background and maintenance notes only belong on `/about`. Don't add phone, birth date, job-seeking copy or raw resume PDF to the public site.
 - Never merge production company metrics and synthetic benchmark numbers. Use labels like `PRODUCTION REFERENCE`, `PUBLIC SYNTHETIC BENCHMARK`, `BUILDING`, `EXPERIMENT`, `待跑`.
 - Git workflow: short-lived branches, rebase onto `origin/main`, squash-merge PRs, linear history; see `CONTRIBUTING.md`.
