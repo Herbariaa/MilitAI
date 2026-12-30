@@ -327,7 +327,6 @@ textarea {
   color: var(--text-soft);
   background: var(--secondary-bg);
   border-color: color-mix(in srgb, var(--muted) 24%, transparent);
-  backdrop-filter: blur(12px);
 }
 .btn-secondary:hover:not(:disabled) {
   border-color: color-mix(in srgb, var(--brand-bright) 52%, transparent);
@@ -360,7 +359,6 @@ textarea {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--card-shadow);
-  backdrop-filter: blur(16px);
 }
 .card-hover {
   transition:
@@ -573,6 +571,7 @@ textarea {
   z-index: 50;
   border-bottom: 1px solid color-mix(in srgb, var(--muted) 14%, transparent);
   background: var(--header-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
   backdrop-filter: blur(20px) saturate(140%);
 }
 .site-header::after {
