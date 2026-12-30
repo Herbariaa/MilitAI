@@ -445,7 +445,7 @@ export const projects: Project[] = [
     summary:
       '74 篇技术文章，覆盖 LLM 应用、推理加速、后端存储与项目复盘。项目深潜 400–408 是理解每条工程取舍的第二入口。',
     description:
-      "Herbaria's Blog 是 Chenglin Du 的长期技术写作空间，使用 Astro 7 + Firefly 主题 + Pagefind 构建并部署在 Cloudflare Workers。项目复盘与工程笔记并存，既有通过公开测试的结论，也有尚未完成的假设。",
+      "Herbaria's Blog 是 Herbariaa 的长期技术写作空间，使用 Astro 7 + Firefly 主题 + Pagefind 构建并部署在 Cloudflare Workers。项目复盘与工程笔记并存，既有通过公开测试的结论，也有尚未完成的假设。",
     stack: ['Astro 7', 'TypeScript', 'Svelte', 'Pagefind', 'Cloudflare Workers'],
     status: 'writing',
     statusLabel: 'LIVE SITE',

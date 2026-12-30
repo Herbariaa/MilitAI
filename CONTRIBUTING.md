@@ -93,4 +93,4 @@ MilitAI 下一阶段会邀请长期伙伴共同维护，但不提前虚构成员
 2. 在 PR 中说明你负责的范围与后续维护承诺；
 3. 维护者确认后，会在 About 与 release note 中致谢/署名。
 
-维护者：杜成林（[@Herbariaa](https://github.com/Herbariaa)）。
+维护者：[Herbariaa](https://github.com/Herbariaa)。
