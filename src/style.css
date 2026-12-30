@@ -913,21 +913,80 @@ textarea {
   scroll-snap-align: center;
   opacity: 0.48;
   transform: scale(0.93);
-  filter: saturate(0.66);
   transition:
     transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
-    opacity 0.45s ease,
-    filter 0.45s ease;
+    opacity 0.3s ease;
 }
 .project-slide.is-active {
   opacity: 1;
   transform: scale(1);
-  filter: none;
 }
 .project-slide:hover {
   opacity: 0.9;
 }
 .project-slide.is-active:hover {
+  opacity: 1;
+}
+/* Desaturate only the cover on inactive slides so the text layer stays filter-free. */
+.project-slide:not(.is-active) .project-cover {
+  filter: saturate(0.66);
+}
+/* Hover lift only animates compositor-friendly properties; shadows fade on
+   pseudo-elements so the card text is never re-rasterized mid-lift. */
+.project-card {
+  position: relative;
+  will-change: transform;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Cross-fade the hover title on two pre-composited layers so the colour
+   change never repaints the card layer while it is lifting. */
+.project-title {
+  position: relative;
+}
+.project-title-base,
+.project-title-hover {
+  display: block;
+  will-change: opacity;
+}
+.project-title-hover {
+  position: absolute;
+  inset: 0;
+  color: var(--brand-ink);
+  opacity: 0.001;
+  pointer-events: none;
+  user-select: none;
+  transition: opacity 0.3s ease;
+}
+.project-card:hover .project-title-hover {
+  opacity: 1;
+}
+.project-card:hover {
+  transform: translateY(-0.25rem);
+  border-color: color-mix(in srgb, var(--cyan) 35%, transparent);
+}
+.project-card::before,
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  will-change: opacity;
+}
+.project-card::before {
+  box-shadow: var(--card-shadow);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+.project-card::after {
+  box-shadow: var(--card-hover-shadow);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.project-card:hover::before {
+  opacity: 0;
+}
+.project-card:hover::after {
   opacity: 1;
 }
 .carousel-viewport {
