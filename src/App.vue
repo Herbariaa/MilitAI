@@ -158,8 +158,8 @@ function toggleMenu() {
           <p class="mt-5 text-sm leading-7 text-faint">
             {{
               tr(
-                'A long-horizon open-source AI engineering lab. We turn mathematical models, algorithm engineering and LLM applications into systems that can be run, measured and reproduced.',
-                '一个长期主义的开源 AI 工程实验室。把数学模型、算法工程与 LLM 应用做成可运行、可评测、可复现的作品。'
+                'Open-source projects by Herbariaa: document tools, optimization engines, Agent runtimes and inference benchmarks. Some are live demos; others include data, scripts and notes.',
+                'Herbariaa 的开源项目集合：文档工具、优化引擎、Agent 运行时和推理基准。有些能在线试，有些附数据、脚本和记录。'
               )
             }}
           </p>

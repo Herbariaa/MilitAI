@@ -29,7 +29,7 @@
 - [x] 8 个项目详情页：指标、故事、资源、边界、GitHub / 文章链接
 - [x] Any2MD 在线版改为浏览器内转换（DOCX / PDF 文本层 / 图片 OCR），移除 Render 依赖
 - [x] ai-prod-bench 的 Benchmark Console（生产参考 ↔ 公开合成实测）
-- [x] About 页：发起人、教育背景、工作经历、求职意向、伙伴计划
+- [x] About 页：发起人简介、维护状态、做项目的习惯、技能分组与伙伴计划
 - [x] 历史 Hash 链接兼容；Cloudflare Pages SPA fallback
 - [x] README / CONTRIBUTING / CODE_OF_CONDUCT / CHANGELOG / issue 模板
 
@@ -53,4 +53,4 @@
 - 不把生产公司数据、客户名、权重或私有指标放上站点。
 - 不把未跑出的训练/基准数字预填成“结果”。
 - 不为了数量堆 Demo；每个新增项目必须先说明它证明了什么、如何复现、边界在哪里。
-- 不在首页放个人求职叙事；保持“开源实验室”的公共定位，求职信息只在 About。
+- 不在首页放个人求职叙事；个人背景与维护说明只放在 About，首页保持项目公共叙事。

@@ -611,6 +611,26 @@ textarea {
     0 0 0 1px var(--mark-ring),
     0 0 28px -8px var(--mark-glow);
 }
+.founder-mark {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.95) 0 6%, transparent 7%),
+    linear-gradient(135deg, #06b6d4 0%, #4f46e5 48%, #ec4899 100%);
+  box-shadow:
+    0 0 0 2px rgba(255, 255, 255, 0.65),
+    0 0 0 5px rgba(99, 102, 241, 0.18),
+    0 18px 36px -12px rgba(99, 102, 241, 0.85);
+  transform: rotate(-4deg);
+  transition: transform 0.2s ease;
+}
+.founder-mark:hover {
+  transform: rotate(0deg) scale(1.04);
+}
 .brand-ai {
   display: inline-flex;
   align-items: center;
@@ -1052,15 +1072,26 @@ textarea {
 
 /* ------------------------------------------------------------------- misc */
 .scroll-thin::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: color-mix(in srgb, var(--muted) 60%, transparent);
+  border: 3px solid transparent;
   border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 62%, transparent);
+  background-clip: padding-box;
+}
+.scroll-thin::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--brand-ink) 55%, var(--muted));
+  background-clip: padding-box;
+}
+.scroll-thin {
+  scrollbar-color: color-mix(in srgb, var(--muted) 62%, transparent) transparent;
+  scrollbar-width: thin;
 }
 .scroll-thin::-webkit-scrollbar-track {
-  background: transparent;
+  background: color-mix(in srgb, var(--muted) 7%, transparent);
+  border-radius: 999px;
 }
 
 /* ----------------------------------------------------------- brand & accents */

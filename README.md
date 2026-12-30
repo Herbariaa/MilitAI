@@ -9,7 +9,7 @@
 
 > 把 AI 做成能被运行、评测与复现的系统。
 
-**MilitAI** 是一个长期主义的开源 AI 工程实验室。它把数学模型、算法工程与 LLM 应用做成可在线验证的作品：一个暗色项目矩阵、八个项目子页、四个浏览器内 Demo，以及一份把生产参考与公开合成基准分开写的性能记录。网站默认英文，右上角 `EN / 中` 可随时切换中文。
+**MilitAI** 是 Herbariaa 的开源项目集合。这里放文档工具、优化引擎、Agent 运行时和推理基准：一个暗色项目矩阵、八个项目子页、四个浏览器内 Demo，以及一份把生产参考与公开合成基准分开写的性能记录。网站默认英文，右上角 `EN / 中` 可随时切换中文。
 
 在线地址：**[www.militai.top](https://www.militai.top/)**
 
@@ -19,12 +19,12 @@
 
 ## 从这里开始
 
-| 入口     | 链接                                                         | 你会看到                             |
-| -------- | ------------------------------------------------------------ | ------------------------------------ |
-| 项目矩阵 | [www.militai.top/projects](https://www.militai.top/projects) | 8 个项目的卡片索引与状态筛选         |
-| 首页     | [www.militai.top](https://www.militai.top/)                  | 卡片滑动切换、能力链路、精选写作     |
-| 关于我们 | [www.militai.top/about](https://www.militai.top/about)       | 发起人、求职方向、工作方式与伙伴计划 |
-| GitHub   | [github.com/Herbariaa](https://github.com/Herbariaa)         | 源码、issues、benchmark 原始数据     |
+| 入口     | 链接                                                         | 你会看到                                 |
+| -------- | ------------------------------------------------------------ | ---------------------------------------- |
+| 项目矩阵 | [www.militai.top/projects](https://www.militai.top/projects) | 8 个项目的卡片索引与状态筛选             |
+| 首页     | [www.militai.top](https://www.militai.top/)                  | 卡片滑动切换、能力链路、精选写作         |
+| 关于我们 | [www.militai.top/about](https://www.militai.top/about)       | 发起人、维护状态、做项目的习惯与伙伴计划 |
+| GitHub   | [github.com/Herbariaa](https://github.com/Herbariaa)         | 源码、issues、benchmark 原始数据         |
 
 旧版 Hash 链接（如 `/#/tools/docrag`）仍会在浏览器中重定向到新路径；无需改收藏夹。
 
@@ -223,13 +223,13 @@ pnpm e2e
 2. **可复现 > 只截图**：数据、脚本、口径与失败分析一起公开；生产与合成不混写。
 3. **长期维护 > 一次性发布**：内容有版本，接口有 contract，贡献有流程。
 
-视觉上使用暗色实验室、终端与网格语言，与 [GitHub 主页](https://github.com/Herbariaa) 的工程展示保持同一套气质。品牌字标来自原 icon，按深色场景重绘为 SVG；页面上的姓名、求职方向与经历只放在“关于我们”，首页保持项目实验室的公共叙事。语言默认英文，切换按钮在顶部导航中替代了旧的写作入口；写作入口保留在页脚与首页 Field Notes。
+视觉上使用暗色实验室、终端与网格语言，与 [GitHub 主页](https://github.com/Herbariaa) 的工程展示保持同一套气质。品牌字标来自原 icon，按深色场景重绘为 SVG；2026-12 起 favicon 改为更醒目的渐变 M 标记。页面上的姓名与个人经历只放在“关于我们”，首页保持项目公共叙事。语言默认英文，切换按钮在顶部导航中替代了旧的写作入口；写作入口保留在页脚与首页 Field Notes。
 
 ---
 
 ## 协作与长期维护
 
-MilitAI 由 [Herbariaa](https://github.com/Herbariaa) 发起，正在从个人作品集演进为多人维护的开源实验室。当前不虚构团队成员；伙伴计划与协作方式见 [About](https://www.militai.top/about) 与 [CONTRIBUTING.md](./CONTRIBUTING.md)。
+MilitAI 由 [Herbariaa](https://github.com/Herbariaa) 发起并维护，欢迎愿意长期参与的伙伴一起分担项目、文档、设计与基础设施。已加入的伙伴会列在 About 的伙伴区；参与方式见 [About](https://www.militai.top/about) 与 [CONTRIBUTING.md](./CONTRIBUTING.md)。
 
 - 提交前：`pnpm check` + `pnpm e2e`（涉及 UI 时）
 - 认领任务：GitHub Issues，优先选择有明确范围与验收标准的小任务

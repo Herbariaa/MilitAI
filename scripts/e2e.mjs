@@ -183,9 +183,41 @@ await page.goto(`${base}/about`, { waitUntil: 'networkidle' });
 await page.waitForSelector('h1:has-text("Build in the open")');
 assert((await page.locator('h1').innerText()).includes('Build in the open'), 'about page renders');
 assert(
-  (await page.locator('body').innerText()).includes('Open to: Full-Stack AI Engineer'),
-  'about page includes job intent'
+  (await page.locator('body').innerText()).includes('Open-source maintainer'),
+  'about page shows maintainer status'
 );
+assert(
+  !(await page.locator('body').innerText()).includes('Open to: Full-Stack AI Engineer'),
+  'about page no longer carries job-seeking copy'
+);
+const aboutLayout = await page.evaluate(() => {
+  const section = Array.from(document.querySelectorAll('main section')).find((el) =>
+    el.textContent?.includes('FOUNDER / MAINTAINER')
+  );
+  if (!section) return null;
+  const left = section.children[0];
+  const right = section.children[1];
+  const rightCards = Array.from(right.children);
+  const rect = (el) => el.getBoundingClientRect();
+  const scrollables = Array.from(section.querySelectorAll('.scroll-thin'));
+  return {
+    leftBottom: rect(left).bottom,
+    rightBottom: rect(right).bottom,
+    rightCardBottoms: rightCards.map((el) => rect(el).bottom),
+    scrollableCount: scrollables.filter((el) => el.scrollHeight > el.clientHeight + 1).length,
+  };
+});
+assert(
+  aboutLayout && Math.abs(aboutLayout.leftBottom - aboutLayout.rightBottom) <= 1,
+  'about right column aligns with founder card'
+);
+assert(
+  aboutLayout &&
+    aboutLayout.rightCardBottoms.length >= 2 &&
+    Math.abs(aboutLayout.rightCardBottoms.at(-1) - aboutLayout.rightBottom) <= 1,
+  'about right cards fill the column and align at the bottom'
+);
+assert(aboutLayout && aboutLayout.scrollableCount >= 1, 'about detail cards are internally scrollable');
 
 // ------------------------------------------------------------------ theme
 const autoCtx = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
