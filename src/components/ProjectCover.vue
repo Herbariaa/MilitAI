@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { Project } from '../data/projects';
+import ProjectCoverArt from './ProjectCoverArt.vue';
 
 defineProps<{
   project: Project;
@@ -14,6 +15,9 @@ defineProps<{
     :style="{ '--accent': project.accent, '--accent-2': project.accent2 }"
     aria-hidden="true"
   >
+    <div class="project-cover-art">
+      <ProjectCoverArt :slug="project.slug" />
+    </div>
     <div class="relative z-10 flex h-full flex-col justify-between p-4 sm:p-5">
       <div class="flex items-start justify-between gap-3">
         <div class="flex items-center gap-2">
@@ -31,12 +35,6 @@ defineProps<{
       </div>
 
       <div class="relative flex flex-1 items-center">
-        <div
-          class="accent-border pointer-events-none absolute right-[-1.2rem] top-1/2 h-36 w-36 -translate-y-1/2 rounded-full border opacity-60 sm:h-48 sm:w-48"
-        ></div>
-        <div
-          class="accent-border pointer-events-none absolute right-[6%] top-1/2 h-24 w-24 -translate-y-1/2 rounded-full border border-dashed opacity-40 sm:h-32 sm:w-32"
-        ></div>
         <div class="relative">
           <p class="font-mono text-[10px] uppercase tracking-[0.26em] text-muted">{{ project.coverNote }}</p>
           <p class="cover-mark mt-2 text-[4.3rem] leading-none sm:text-[6rem]">{{ project.mark }}</p>
